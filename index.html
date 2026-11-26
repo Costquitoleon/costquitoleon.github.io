@@ -1842,15 +1842,13 @@
         function openProductWhatsApp(productId) {
             const p = PRODUCTS.find(item => item.id === productId);
             if (!p) return;
-            const zone = ZONE_CONFIG[selectedZone];
             const tipo = p.stockStatus === 'stock' ? 'En Stock' : 'Por Encargo';
-            const msg = `¡Hola Costquito! 👋 Me interesa pedir este producto:\n\n🛍️ *${p.name}*\n📦 Presentación: ${p.unit}\n💵 Precio: $${p.price} MXN (${tipo})\n📍 Mi zona: ${zone.name} (${zone.costLabel})\n\n¿Me confirmas disponibilidad y entrega?`;
+            const msg = `Hola Costquito León 👋 Me interesa pedir este producto:\n\n🛍️ *${p.name}*\n📦 Presentación: ${p.unit}\n💵 Precio: $${p.price} MXN (${tipo})\n\n¿Me confirmas disponibilidad y entrega?`;
             openWhatsAppWithText(msg);
         }
 
         function openDirectWhatsAppChat() {
-            const zone = ZONE_CONFIG[selectedZone];
-            const msg = `¡Hola Costquito! 👋 Vengo de tu página web y quiero hacer un pedido o consultar productos de Costco / Sam's.\n📍 Mi zona: ${zone.name} (${zone.costLabel}).`;
+            const msg = `Hola Costquito León`;
             openWhatsAppWithText(msg);
         }
 
@@ -1862,8 +1860,7 @@
             const itemNotes = document.getElementById('customItemNotes')?.value.trim();
             if (!itemName) return;
 
-            const zone = ZONE_CONFIG[selectedZone];
-            let msg = `¡Hola Costquito! 🌟 Quiero preguntar / cotizar un *Encargo Especial*:\n\n🔎 Producto: *${itemName}*\n🏪 Tienda: ${itemStore}\n🔢 Cantidad: ${itemQty}\n📍 Mi zona: ${zone.name} (${zone.costLabel})`;
+            let msg = `Hola Costquito León 🌟 Quiero preguntar / cotizar un *Encargo Especial*:\n\n🔎 Producto: *${itemName}*\n🏪 Tienda: ${itemStore}\n🔢 Cantidad: ${itemQty}`;
             if (itemNotes) msg += `\n📝 Detalles: ${itemNotes}`;
             msg += `\n\n¿Me ayudas a conseguirlo?`;
 
@@ -1973,7 +1970,7 @@
             let customBtnHtml = '';
             if (response.showWhatsAppFallback) {
                 customBtnHtml = `
-                    <button onclick="openWhatsAppWithText('¡Hola Costquito! 👋 Busco esto en Costco o Sam\\'s: ${escapeJs(userText)}. ¿Me lo puedes conseguir?')" class="mt-2.5 w-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+                    <button onclick="openWhatsAppWithText('Hola Costquito León 👋 Busco esto en Costco o Sam\\'s: ${escapeJs(userText)}. ¿Me lo puedes conseguir?')" class="mt-2.5 w-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Preguntar por WhatsApp (55 2677 9158)
                     </button>
                 `;
