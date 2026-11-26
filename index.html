@@ -201,25 +201,25 @@
     </div>
 
     <!-- ==========================================
-         BARRA DE NAVEGACIÓN PRINCIPAL (BLANCA)
+         BARRA DE NAVEGACIÓN PRINCIPAL (BLANCA - OPTIMIZADA MÓVIL)
     =========================================== -->
     <header class="sticky top-0 z-40 glass-header">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
             
             <!-- LOGO OFICIAL COSTQUITO / MEMBER'S MARK -->
-            <div class="flex items-center gap-3">
-                <a href="#" onclick="replayIntroAnimation(event)" title="Haz clic para repetir la animación de entrada" class="flex items-center gap-2 group focus:outline-none">
-                    <div class="relative h-12 sm:h-16 w-auto flex items-center justify-center group-hover:scale-[1.03] transition-transform">
+            <div class="flex items-center shrink-0">
+                <a href="#" onclick="replayIntroAnimation(event)" title="Haz clic para repetir la animación de entrada" class="flex items-center group focus:outline-none">
+                    <div class="relative h-9 sm:h-14 w-auto flex items-center justify-center group-hover:scale-[1.03] transition-transform">
                         <img 
                             id="headerLogoImg" 
                             src="Gemini_Generated_Image_tt5o5ftt5o5ftt5o.jpeg" 
                             alt="Costquito Member's Mark" 
-                            class="h-12 sm:h-16 w-auto object-contain hidden"
+                            class="h-9 sm:h-14 w-auto object-contain hidden"
                             onload="this.classList.remove('hidden'); document.getElementById('headerLogoFallback').classList.add('hidden');"
                             onerror="if(this.src.indexOf('logo.png')===-1){this.src='logo.png';}else{this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');}"
                         >
                         <!-- Réplica Vectorial Exacta de tu Logo COSTQUITO / MEMBER'S MARK -->
-                        <svg id="headerLogoFallback" class="h-12 sm:h-16 w-auto overflow-visible drop-shadow-sm" viewBox="0 0 560 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg id="headerLogoFallback" class="h-9 sm:h-14 w-auto overflow-visible drop-shadow-sm" viewBox="0 0 560 155" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <filter id="costquitoShadow" x="-10%" y="-10%" width="120%" height="130%">
                                     <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.18"/>
@@ -252,7 +252,7 @@
             </div>
 
             <!-- BUSCADOR RÁPIDO CENTRAL (Desktop) -->
-            <div class="hidden lg:flex flex-1 max-w-md mx-4">
+            <div class="hidden lg:flex flex-1 max-w-md mx-3">
                 <div class="relative w-full">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
                     <input 
@@ -271,23 +271,24 @@
                 </div>
             </div>
 
-            <!-- BOTONES DE ACCIÓN DERECHA (SIN CARRITO, PURO WHATSAPP) -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- Selector rápido de Zona de Envío -->
+            <!-- BOTONES DE ACCIÓN DERECHA (1 SOLA LÍNEA EN MÓVIL + INSTAGRAM) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Selector rápido de Zona de Envío (Solo tablet/desktop) -->
                 <button 
                     onclick="openZoneModal()" 
-                    class="hidden sm:flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 px-3 py-2 rounded-2xl text-xs transition">
+                    class="hidden xl:flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 px-3 py-2 rounded-2xl text-xs transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-location-dot text-emerald-600 text-sm"></i>
                     <div class="text-left">
-                        <div class="text-[10px] text-slate-500 font-semibold leading-none">Tu zona de envío:</div>
+                        <div class="text-[10px] text-slate-500 font-semibold leading-none">Tu zona:</div>
                         <div id="headerZoneLabel" class="font-extrabold text-emerald-700 leading-tight">Col. Manantiales (GRATIS)</div>
                     </div>
                 </button>
 
-                <!-- Botón Avatar Buscador (Osito Tierno Costquito) -->
+                <!-- Botón Avatar Buscador (Compacto en móvil) -->
                 <button 
                     onclick="toggleAvatarAssistant(true)"
-                    class="relative bg-sky-50 hover:bg-sky-100 border border-sky-200 text-costco-blue px-3 py-2 rounded-2xl flex items-center gap-2 transition shadow-sm">
+                    title="Pregúntale a tu vecino Costquito"
+                    class="relative bg-sky-50 hover:bg-sky-100 border border-sky-200 text-costco-blue p-1.5 sm:px-3 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-2 transition shadow-sm shrink-0 whitespace-nowrap">
                     <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-white border border-sky-200 overflow-hidden shadow-sm">
                         <svg viewBox="0 0 120 120" class="w-7 h-7">
                             <circle cx="60" cy="60" r="60" fill="#EFF6FF"/>
@@ -311,37 +312,49 @@
                         </svg>
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-30"></span>
                     </span>
-                    <span class="text-xs font-extrabold hidden md:inline">Pregúntale a Costquito</span>
+                    <span class="text-xs font-extrabold hidden md:inline">Costquito</span>
                 </button>
 
-                <!-- Botón Directo a WhatsApp -->
+                <!-- Botón Instagram @costquitoleon -->
+                <a 
+                    href="https://www.instagram.com/costquitoleon/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    title="Síguenos en Instagram @costquitoleon"
+                    class="bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-extrabold h-10 w-10 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl flex items-center justify-center gap-1.5 shadow-md shadow-pink-500/20 transition transform active:scale-95 shrink-0 whitespace-nowrap">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span class="text-xs font-extrabold hidden md:inline">@costquitoleon</span>
+                </a>
+
+                <!-- Botón Directo a WhatsApp (Sin saltos de línea en móvil) -->
                 <button 
                     onclick="openDirectWhatsAppChat()"
-                    class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-3.5 sm:px-4 py-2.5 rounded-2xl flex items-center gap-2 shadow-lg shadow-emerald-500/25 transition transform active:scale-95">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <div class="text-left leading-tight">
-                        <span class="text-[10px] block font-semibold opacity-95 hidden sm:block">Mandar WhatsApp</span>
-                        <span class="text-xs sm:text-sm font-extrabold">55 2677 9158</span>
+                    class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold h-10 sm:h-auto px-3 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 shadow-md shadow-emerald-500/25 transition transform active:scale-95 shrink-0 whitespace-nowrap">
+                    <i class="fa-brands fa-whatsapp text-lg shrink-0"></i>
+                    <span class="text-xs font-extrabold sm:hidden">Pedir</span>
+                    <div class="hidden sm:block text-left leading-tight">
+                        <span class="text-[10px] block font-semibold opacity-95">WhatsApp</span>
+                        <span class="text-sm font-extrabold">55 2677 9158</span>
                     </div>
                 </button>
             </div>
         </div>
 
         <!-- Buscador Móvil -->
-        <div class="lg:hidden px-4 pb-3">
+        <div class="lg:hidden px-3 pb-2.5">
             <div class="relative w-full">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                 <input 
                     id="mobileSearchInput"
                     type="text" 
                     placeholder="¿Qué buscas de Costco o Sam's hoy?" 
-                    class="w-full bg-slate-100 border border-slate-200 text-sm text-slate-900 rounded-xl pl-10 pr-32 py-2.5 focus:outline-none focus:bg-white focus:border-costco-blue"
+                    class="w-full bg-slate-100 border border-slate-200 text-sm text-slate-900 rounded-xl pl-10 pr-24 py-2.5 focus:outline-none focus:bg-white focus:border-costco-blue"
                     oninput="handleSearchInput(this.value)"
                 >
                 <button 
                     onclick="toggleAvatarAssistant(true)"
-                    class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-gradient-to-r from-costco-red to-costco-blue text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
-                    🐻 ¿No sabes el nombre?
+                    class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-gradient-to-r from-costco-red to-costco-blue text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 whitespace-nowrap">
+                    🐻 Ayuda
                 </button>
             </div>
         </div>
@@ -404,13 +417,16 @@
                     </div>
 
                     <!-- Botones de Acción Principal -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                        <a href="#catalogo" class="dual-gradient-bg text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:opacity-95 transition flex items-center gap-2 text-sm sm:text-base">
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2">
+                        <a href="#catalogo" class="dual-gradient-bg text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 text-sm sm:text-base whitespace-nowrap">
                             <i class="fa-solid fa-bag-shopping"></i> Ver Productos Disponibles
                         </a>
-                        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-2 text-sm sm:text-base">
+                        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 text-sm sm:text-base whitespace-nowrap">
                             <i class="fa-brands fa-whatsapp text-lg"></i> Pedir por WhatsApp
                         </button>
+                        <a href="https://www.instagram.com/costquitoleon/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-extrabold px-5 py-3.5 rounded-2xl shadow-lg shadow-pink-500/20 transition flex items-center justify-center gap-2 text-sm sm:text-base whitespace-nowrap">
+                            <i class="fa-brands fa-instagram text-lg"></i> @costquitoleon
+                        </a>
                     </div>
                 </div>
 
@@ -542,127 +558,127 @@
     =========================================== -->
     <section class="pt-10 pb-2 max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-3xl mx-auto mb-7">
-            <span class="bg-rose-50 text-costco-red border border-rose-200 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
-                ✨ Tu Tiempo y tu Ahorro Valen Más
-            </span>
-            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-                Olvídate del caos, sin filas ni vueltas innecesarias: <span class="dual-gradient-text">tú eliges y nosotros vamos por ti</span>
-            </h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            <!-- Beneficio 1 -->
-            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-costco-red shadow-md hover:shadow-xl transition group">
-                <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
-                    ⏳
-                </div>
-                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
-                    Sin Pasar Horas Formado
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Olvídate de las filas interminables para pagar en caja y de volver a formarte para que revisen tu ticket en la salida.
-                </p>
-            </div>
-
-            <!-- Beneficio 2 -->
-            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-costco-blue shadow-md hover:shadow-xl transition group">
-                <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
-                    ⛽
-                </div>
-                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
-                    Ahorra Tiempo, Gasolina y Tráfico
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    No gastes gasolina ni pierdas tu tarde en el tráfico o dando vueltas buscando lugar en el estacionamiento lleno.
-                </p>
-            </div>
-
-            <!-- Beneficio 3 -->
-            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-emerald-500 shadow-md hover:shadow-xl transition group">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
-                    💳
-                </div>
-                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
-                    Ahorra las 2 Membresías
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Disfruta lo mejor de <strong>Costco y Sam's Club</strong> al mismo tiempo sin tener que pagar más de $1,500 al año en membresías.
-                </p>
-            </div>
-
-            <!-- Beneficio 4 -->
-            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-amber-500 shadow-md hover:shadow-xl transition group">
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
-                    💪
-                </div>
-                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
-                    Sin Cargar Bultos Pesados
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Pacas de papel, botes de detergente, cajas grandes o pasteles delicados: todo llega directo hasta la puerta de tu casa.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================
-         SECCIÓN DE CATÁLOGO INTERACTIVO POR DEPARTAMENTOS
-    =========================================== -->
-    <section id="catalogo" class="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
-        
-        <!-- Encabezado de Catálogo y Filtros -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-            <div>
-                <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-costco-red mb-1">
-                    <i class="fa-solid fa-tags"></i> Catálogo Costquito
-                </div>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    Explora por <span class="dual-gradient-text">Departamento</span>
-                </h2>
-                <p class="text-slate-600 text-sm mt-1">
-                    Toca el botón verde de <strong>WhatsApp</strong> en cualquier artículo para pedirlo al instante al <strong>55 2677 9158</strong>.
-                </p>
-            </div>
-
-            <!-- Filtros de Stock y Tienda -->
+            <!-- Filtros de Stock, Tienda y Ordenamiento (Optimizados para Celular) -->
             <div class="flex flex-wrap items-center gap-2">
-                <div class="bg-white p-1 rounded-2xl border border-slate-200 shadow-sm flex items-center text-xs font-bold">
-                    <button onclick="setStockFilter('all')" id="stockBtn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition">
+                <div class="bg-white p-1 rounded-2xl border border-slate-200 shadow-sm flex items-center text-xs font-bold overflow-x-auto no-scrollbar max-w-full">
+                    <button onclick="setStockFilter('all')" id="stockBtn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition whitespace-nowrap">
                         Todos
                     </button>
-                    <button onclick="setStockFilter('stock')" id="stockBtn-stock" class="px-3.5 py-2 rounded-xl text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
+                    <button onclick="setStockFilter('stock')" id="stockBtn-stock" class="px-3.5 py-2 rounded-xl text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1 whitespace-nowrap">
                         ⚡ En Stock Hoy
                     </button>
-                    <button onclick="setStockFilter('encargo')" id="stockBtn-encargo" class="px-3.5 py-2 rounded-xl text-amber-700 hover:bg-slate-100 transition flex items-center gap-1">
+                    <button onclick="setStockFilter('encargo')" id="stockBtn-encargo" class="px-3.5 py-2 rounded-xl text-amber-700 hover:bg-slate-100 transition flex items-center gap-1 whitespace-nowrap">
                         🛒 Por Encargo
                     </button>
                 </div>
 
                 <div class="bg-white p-1 rounded-2xl border border-slate-200 shadow-sm flex items-center text-xs font-bold">
-                    <button onclick="setStoreFilter('all')" id="storeBtn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition">
+                    <button onclick="setStoreFilter('all')" id="storeBtn-all" class="px-3 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition whitespace-nowrap">
                         Ambos
                     </button>
-                    <button onclick="setStoreFilter('Costco')" id="storeBtn-Costco" class="px-3.5 py-2 rounded-xl text-costco-red hover:bg-slate-100 transition">
+                    <button onclick="setStoreFilter('Costco')" id="storeBtn-Costco" class="px-3 py-2 rounded-xl text-costco-red hover:bg-slate-100 transition whitespace-nowrap">
                         Costco
                     </button>
-                    <button onclick="setStoreFilter('Sams')" id="storeBtn-Sams" class="px-3.5 py-2 rounded-xl text-costco-blue hover:bg-slate-100 transition">
+                    <button onclick="setStoreFilter('Sams')" id="storeBtn-Sams" class="px-3 py-2 rounded-xl text-costco-blue hover:bg-slate-100 transition whitespace-nowrap">
                         Sam's
                     </button>
                 </div>
 
                 <!-- Selector de Ordenamiento -->
-                <div class="bg-white px-3 py-1.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 text-xs font-bold">
+                <div class="bg-white px-3 py-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 text-xs font-bold w-full sm:w-auto">
                     <i class="fa-solid fa-arrow-down-wide-short text-slate-400"></i>
                     <select 
                         id="sortOrderSelect"
                         onchange="setSortOrder(this.value)"
-                        class="bg-transparent text-slate-800 font-extrabold focus:outline-none cursor-pointer pr-1">
+                        class="bg-transparent text-slate-800 font-extrabold focus:outline-none cursor-pointer pr-1 w-full sm:w-auto">
                         <option value="stock-price-asc">⚡ En Stock + Menor precio</option>
                         <option value="price-asc">💲 Precio: Menor a mayor</option>
                         <option value="price-desc">💎 Precio: Mayor a menor</option>
                         <option value="name-asc">🔤 Nombre: A - Z</option>
                     </select>
                 </div>
+            </div>
+        </div>
+
+        <!-- Pestañas de Departamentos -->
+        <div id="departmentTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-2"></div>
+
+        <!-- Banner de Búsqueda Activa -->
+        <div id="activeSearchBanner" class="hidden mb-5 bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-costco-blue">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span id="activeSearchText">Mostrando resultados</span>
+            </div>
+            <button onclick="resetAllFilters()" class="text-xs font-extrabold text-costco-red hover:underline">
+                Limpiar búsqueda
+            </button>
+        </div>
+
+        <!-- Cuadrícula de Productos -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Estado Vacío cuando no hay coincidencias -->
+        <div id="emptyCatalogState" class="hidden bg-white rounded-3xl p-8 sm:p-10 text-center border-2 border-dashed border-slate-200 my-4">
+            <div class="text-5xl mb-3">🐻🔎</div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900">¿No encuentras lo que buscas aquí?</h3>
+            <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">
+                ¡No te preocupes! Si no ves algo que quieres, pregúntanos y te lo conseguimos por encargo directo de Costco o Sam's.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mt-5">
+                <button onclick="prefillCustomOrderFromSearch()" class="dual-gradient-bg text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md">
+                    🌟 Pedir por Encargo Especial
+                </button>
+                <button onclick="resetAllFilters()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl">
+                    Ver todo el catálogo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN DE ENCARGOS ESPECIALES
+    =========================================== -->
+    <section id="encargo-especial" class="py-6 sm:py-10 max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 shadow-lg relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                    🌟 Encargos a tu Medida
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    ¿Quieres algo especial? <span class="dual-gradient-text">¡Te lo conseguimos!</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                    Si no ves algo que quieres, ¡pregúntanos! Cuéntanos qué artículo de <strong>Costco o Sam's Club</strong> necesitas y te confirmamos precio y entrega directo por WhatsApp.
+                </p>
+
+                <form onsubmit="sendCustomOrderDirectWhatsApp(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 mt-5">
+                    <div class="sm:col-span-6">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">¿Qué producto buscas? *</label>
+                        <input id="customItemName" type="text" required placeholder="Ej: Papel Kirkland, pastel de chocolate, detergente..." class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-costco-blue rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">Tienda</label>
+                        <select id="customItemStore" class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-costco-blue rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none">
+                            <option value="Costco o Sam's">Cualquiera</option>
+                            <option value="Costco">Costco</option>
+                            <option value="Sam's Club">Sam's Club</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">Cantidad</label>
+                        <input id="customItemQty" type="number" min="1" value="1" class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-costco-blue rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-8">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">Detalles adicionales (opcional)</label>
+                        <input id="customItemNotes" type="text" placeholder="Sabor, tamaño, marca o para qué día lo necesitas..." class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-costco-blue rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-4 flex items-end">
+                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Cotizar por WhatsApp
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </section>
@@ -747,14 +763,14 @@
                 <div>
                     <p class="text-xs text-slate-500 mt-1">
                         Tus productos favoritos de Costco y Sam's sin membresía • Envío Gratis en Col. Manantiales.
-                    </p>
-                </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm">
-                    <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: 55 2677 9158
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a href="https://www.instagram.com/costquitoleon/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm whitespace-nowrap">
+                    <i class="fa-brands fa-instagram text-base"></i> @costquitoleon
+                </a>
+                <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm whitespace-nowrap">
+                    <i class="fa-brands fa-whatsapp text-base"></i> 55 2677 9158
                 </button>
-                <button onclick="openZoneModal()" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl">
+                <button onclick="openZoneModal()" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl whitespace-nowrap">
                     📍 Zonas de Envío
                 </button>
             </div>
@@ -764,20 +780,20 @@
     <!-- ==========================================
          BARRA INFERIOR FIJA PARA CELULAR (MOBILE FIRST)
     =========================================== -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden glass-header border-t border-slate-200 px-3 py-2 flex items-center justify-around">
-        <a href="#catalogo" class="flex flex-col items-center text-[11px] font-bold text-slate-700">
+    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden glass-header border-t border-slate-200 px-2 py-2 flex items-center justify-around gap-1">
+        <a href="#catalogo" class="flex flex-col items-center text-[11px] font-bold text-slate-700 px-2">
             <i class="fa-solid fa-store text-base text-costco-red mb-0.5"></i>
             <span>Catálogo</span>
         </a>
-        <button onclick="toggleAvatarAssistant(true)" class="flex flex-col items-center text-[11px] font-bold text-costco-blue">
+        <button onclick="toggleAvatarAssistant(true)" class="flex flex-col items-center text-[11px] font-bold text-costco-blue px-2">
             <span class="text-base leading-none mb-0.5">🐻</span>
             <span>Costquito</span>
         </button>
-        <a href="#encargo-especial" class="flex flex-col items-center text-[11px] font-bold text-amber-600">
-            <i class="fa-solid fa-star text-base mb-0.5"></i>
-            <span>Encargos</span>
+        <a href="https://www.instagram.com/costquitoleon/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center text-[11px] font-bold text-pink-600 px-2">
+            <i class="fa-brands fa-instagram text-base mb-0.5"></i>
+            <span>Instagram</span>
         </a>
-        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] text-white font-extrabold px-4 py-2 rounded-xl flex items-center gap-1.5 text-xs shadow-md">
+        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] text-white font-extrabold px-3.5 py-2 rounded-xl flex items-center gap-1.5 text-xs shadow-md whitespace-nowrap shrink-0">
             <i class="fa-brands fa-whatsapp text-base"></i>
             <span>WhatsApp</span>
         </button>
