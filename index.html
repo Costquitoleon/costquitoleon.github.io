@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costquito | Lo mejor de Costco y Sam's sin Membresía hasta tu casa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        costco: {
+                            red: '#E31837',
+                            blue: '#005DAA',
+                            light: '#FFF1F3'
+                        },
+                        sams: {
+                            blue: '#004B8D',
+                            green: '#00A862',
+                            light: '#EFF6FF'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 15px 35px -5px rgba(227, 24, 55, 0.18), 0 10px 25px -5px rgba(0, 93, 170, 0.15)' },
+                            '50%': { boxShadow: '0 20px 45px -5px rgba(0, 168, 98, 0.25), 0 15px 30px -5px rgba(227, 24, 55, 0.22)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Fondos blancos cristalinos modernos */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Ventanas de productos con Efecto Resaltante en Tema Blanco */
+        .product-card {
+            background: #FFFFFF;
+            border: 2px solid #F1F5F9;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.06);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.7),
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: 0.65s;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .product-card:hover::before {
+            left: 140%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-9px) scale(1.015);
+        }
+
+        .card-costco-glow:hover {
+            border-color: #E31837;
+            box-shadow: 0 22px 40px -12px rgba(227, 24, 55, 0.25), 0 0 0 3px rgba(227, 24, 55, 0.1);
+        }
+
+        .card-sams-glow:hover {
+            border-color: #005DAA;
+            box-shadow: 0 22px 40px -12px rgba(0, 93, 170, 0.25), 0 0 0 3px rgba(0, 168, 98, 0.12);
+        }
+
+        /* Gradientes oficiales Costco + Sam's */
+        .dual-gradient-bg {
+            background: linear-gradient(135deg, #E31837 0%, #005DAA 55%, #00A862 100%);
+        }
+
+        .dual-gradient-text {
+            background: linear-gradient(90deg, #E31837 0%, #005DAA 55%, #00A862 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scrollbar limpia */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* Animación de ojos del Avatar */
+        .avatar-eye {
+            animation: blink 4.5s infinite;
+            transform-origin: center;
+        }
+        @keyframes blink {
+            0%, 94%, 98%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-costco-red selection:text-white pb-20 md:pb-0">
+
+    <!-- ==========================================
+         ANIMACIÓN DE ENTRADA (VIDEO 3D FRAGMENTOS + DESTELLO DORADO)
+    =========================================== -->
+    <div id="introSplashModal" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center transition-opacity duration-700 overflow-hidden select-none">
+        <!-- Reproductor para tu archivo de video (soporta el nombre original de tu video o intro.mp4) -->
+        <video 
+            id="introSplashVideo" 
+            class="w-full h-full object-contain bg-white max-h-screen hidden relative z-20" 
+            autoplay 
+            muted 
+            playsinline>
+            <source src="gemini_generated_video_b163ac3b.mp4" type="video/mp4">
+            <source src="intro.mp4" type="video/mp4">
+        </video>
+
+        <!-- Animación 3D en vivo (se muestra de inmediato en la vista previa y entra sola a la página al terminar) -->
+        <canvas id="intro3DCanvas" class="absolute inset-0 w-full h-full z-10 block"></canvas>
+
+        <!-- Barra inferior de progreso de la intro -->
+        <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2">
+            <div class="w-48 h-1.5 bg-slate-200/80 rounded-full overflow-hidden shadow-inner">
+                <div id="introProgressBar" class="h-full dual-gradient-bg w-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         BARRA DE NAVEGACIÓN PRINCIPAL (BLANCA)
+    =========================================== -->
+    <header class="sticky top-0 z-40 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            
+            <!-- LOGO OFICIAL COSTQUITO / MEMBER'S MARK -->
+            <div class="flex items-center gap-3">
+                <a href="#" onclick="replayIntroAnimation(event)" title="Haz clic para repetir la animación de entrada" class="flex items-center gap-2 group focus:outline-none">
+                    <div class="relative h-12 sm:h-16 w-auto flex items-center justify-center group-hover:scale-[1.03] transition-transform">
+                        <img 
+                            id="headerLogoImg" 
+                            src="Gemini_Generated_Image_tt5o5ftt5o5ftt5o.jpeg" 
+                            alt="Costquito Member's Mark" 
+                            class="h-12 sm:h-16 w-auto object-contain hidden"
+                            onload="this.classList.remove('hidden'); document.getElementById('headerLogoFallback').classList.add('hidden');"
+                            onerror="if(this.src.indexOf('logo.png')===-1){this.src='logo.png';}else{this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');}"
+                        >
+                        <!-- Réplica Vectorial Exacta de tu Logo COSTQUITO / MEMBER'S MARK -->
+                        <svg id="headerLogoFallback" class="h-12 sm:h-16 w-auto overflow-visible drop-shadow-sm" viewBox="0 0 560 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <filter id="costquitoShadow" x="-10%" y="-10%" width="120%" height="130%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.18"/>
+                                </filter>
+                            </defs>
+                            <!-- Diamante Azul de Sam's Club sobre la letra I -->
+                            <g transform="translate(425, 4) scale(0.95)">
+                                <path d="M18 0 L36 18 L18 36 L0 18 Z" fill="none" stroke="#005DAA" stroke-width="6.5"/>
+                                <line x1="18" y1="-3" x2="18" y2="39" stroke="#FFFFFF" stroke-width="4.5"/>
+                            </g>
+                            <!-- Texto Principal COSTQUITO con borde blanco y relleno Rojo Costco -->
+                            <g filter="url(#costquitoShadow)">
+                                <text x="16" y="102" font-family="'Arial Black', 'Plus Jakarta Sans', Impact, sans-serif" font-weight="900" font-style="italic" font-size="78" letter-spacing="-2" fill="#E31837" stroke="#FFFFFF" stroke-width="7" paint-order="stroke fill">COSTQUITO</text>
+                            </g>
+                            <!-- 3 Líneas Horizontales Azules a la izquierda -->
+                            <rect x="20" y="116" width="228" height="4.8" fill="#005DAA" rx="1"/>
+                            <rect x="20" y="124.5" width="228" height="4.8" fill="#005DAA" rx="1"/>
+                            <rect x="20" y="133" width="228" height="4.8" fill="#005DAA" rx="1"/>
+                            <!-- Emblema M de Member's Mark -->
+                            <g transform="translate(256, 108)">
+                                <path d="M0 32 V4 L16 19 L32 4 V32" stroke="#005DAA" stroke-width="3.2" fill="none"/>
+                                <path d="M4.5 32 V10 L16 21 L27.5 10 V32" stroke="#005DAA" stroke-width="2.4" fill="none"/>
+                                <path d="M9 32 V16 L16 23 L23 16 V32" stroke="#005DAA" stroke-width="2" fill="none"/>
+                            </g>
+                            <!-- Texto EMBER'S MARK -->
+                            <text x="294" y="137" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="0.5" fill="#005DAA">EMBER'S MARK</text>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+
+            <!-- BUSCADOR RÁPIDO CENTRAL (Desktop) -->
+            <div class="hidden lg:flex flex-1 max-w-md mx-4">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        id="desktopSearchInput"
+                        type="text" 
+                        placeholder="Busca papas, queso, leche, café o pregúntale a Costquito..." 
+                        class="w-full bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-slate-200 focus:border-costco-blue text-sm text-slate-900 rounded-2xl pl-11 pr-24 py-2.5 focus:outline-none focus:ring-4 focus:ring-costco-blue/10 transition"
+                        oninput="handleSearchInput(this.value)"
+                    >
+                    <button 
+                        onclick="openAvatarModalWithPrompt()"
+                        class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-gradient-to-r from-costco-red to-costco-blue text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:opacity-95 transition flex items-center gap-1 shadow-sm"
+                        title="Pregúntale a tu vecino Costquito si no sabes cómo se llama">
+                        <i class="fa-solid fa-bag-shopping text-[11px]"></i> Ayuda
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN DERECHA (SIN CARRITO, PURO WHATSAPP) -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Selector rápido de Zona de Envío -->
+                <button 
+                    onclick="openZoneModal()" 
+                    class="hidden sm:flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 px-3 py-2 rounded-2xl text-xs transition">
+                    <i class="fa-solid fa-location-dot text-emerald-600 text-sm"></i>
+                    <div class="text-left">
+                        <div class="text-[10px] text-slate-500 font-semibold leading-none">Tu zona de envío:</div>
+                        <div id="headerZoneLabel" class="font-extrabold text-emerald-700 leading-tight">Col. Manantiales (GRATIS)</div>
+                    </div>
+                </button>
+
+                <!-- Botón Avatar Buscador (Osito Tierno Costquito) -->
+                <button 
+                    onclick="toggleAvatarAssistant(true)"
+                    class="relative bg-sky-50 hover:bg-sky-100 border border-sky-200 text-costco-blue px-3 py-2 rounded-2xl flex items-center gap-2 transition shadow-sm">
+                    <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-white border border-sky-200 overflow-hidden shadow-sm">
+                        <svg viewBox="0 0 120 120" class="w-7 h-7">
+                            <circle cx="60" cy="60" r="60" fill="#EFF6FF"/>
+                            <circle cx="30" cy="34" r="14" fill="#D99B66"/>
+                            <circle cx="30" cy="34" r="8" fill="#FDE8D7"/>
+                            <circle cx="90" cy="34" r="14" fill="#D99B66"/>
+                            <circle cx="90" cy="34" r="8" fill="#FDE8D7"/>
+                            <path d="M24 120 C26 94, 42 88, 60 88 C78 88, 94 94, 96 120 Z" fill="#D99B66"/>
+                            <path d="M36 90 L60 107 L84 90 Q60 96 36 90 Z" fill="#E31837"/>
+                            <path d="M60 94 L84 90 L60 107 Z" fill="#005DAA"/>
+                            <circle cx="60" cy="61" r="34" fill="#D99B66"/>
+                            <ellipse cx="60" cy="70" rx="14" ry="11" fill="#FFF3E6"/>
+                            <circle cx="46" cy="57" r="5.5" fill="#2D1B14"/>
+                            <circle cx="44.2" cy="55" r="2" fill="#FFFFFF"/>
+                            <circle cx="74" cy="57" r="5.5" fill="#2D1B14"/>
+                            <circle cx="72.2" cy="55" r="2" fill="#FFFFFF"/>
+                            <ellipse cx="38" cy="66" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.7"/>
+                            <ellipse cx="82" cy="66" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.7"/>
+                            <ellipse cx="60" cy="65.5" rx="4.8" ry="3.3" fill="#3B2316"/>
+                            <path d="M54 72 Q57 76 60 72.5 Q63 76 66 72" stroke="#3B2316" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-30"></span>
+                    </span>
+                    <span class="text-xs font-extrabold hidden md:inline">Pregúntale a Costquito</span>
+                </button>
+
+                <!-- Botón Directo a WhatsApp -->
+                <button 
+                    onclick="openDirectWhatsAppChat()"
+                    class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-3.5 sm:px-4 py-2.5 rounded-2xl flex items-center gap-2 shadow-lg shadow-emerald-500/25 transition transform active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <div class="text-left leading-tight">
+                        <span class="text-[10px] block font-semibold opacity-95 hidden sm:block">Mandar WhatsApp</span>
+                        <span class="text-xs sm:text-sm font-extrabold">55 2677 9158</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Buscador Móvil -->
+        <div class="lg:hidden px-4 pb-3">
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input 
+                    id="mobileSearchInput"
+                    type="text" 
+                    placeholder="¿Qué buscas de Costco o Sam's hoy?" 
+                    class="w-full bg-slate-100 border border-slate-200 text-sm text-slate-900 rounded-xl pl-10 pr-32 py-2.5 focus:outline-none focus:bg-white focus:border-costco-blue"
+                    oninput="handleSearchInput(this.value)"
+                >
+                <button 
+                    onclick="toggleAvatarAssistant(true)"
+                    class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-gradient-to-r from-costco-red to-costco-blue text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+                    🐻 ¿No sabes el nombre?
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION EN BLANCO CON TOQUES COSTCO & SAM'S
+    =========================================== -->
+    <section class="relative pt-6 pb-12 md:py-14 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70">
+        <!-- Destellos suaves de color en fondo blanco -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-costco-red/10 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="absolute top-10 right-0 w-96 h-96 bg-costco-blue/10 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-sams-green/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Columna Izquierda: Propuesta de Valor -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white border border-slate-200 rounded-full px-4 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-costco-red text-white font-extrabold">COSTCO</span>
+                        <span class="text-slate-400">+</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sams-blue text-white font-extrabold">SAM'S CLUB</span>
+                        <span class="text-emerald-700 font-extrabold ml-1">✨ Sin membresía, sin filas y sin salir de casa</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+                        Tus Favoritos de <span class="text-costco-red underline decoration-costco-red/30">Costco</span> y <span class="text-costco-blue underline decoration-costco-blue/30">Sam's</span> <span class="dual-gradient-text">directo a tu puerta</span>
+                    </h1>
+
+                    <p class="text-slate-800 font-bold text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
+                        Sin membresía, sin filas y sin salir de casa.
+                    </p>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Tenemos artículos <strong>⚡ en stock</strong> listos para entrega hoy mismo y también buscamos lo que necesites <strong>🛒 por encargo</strong>. ¡Pídelo fácil y rápido por Whats!
+                    </p>
+
+                    <!-- Tarjetas de Tarifas de Envío Claras -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div onclick="selectDeliveryZone('manantiales')" id="heroZone-manantiales" class="cursor-pointer bg-white p-4 rounded-2xl border-2 border-emerald-500 shadow-md hover:scale-[1.02] transition text-left relative overflow-hidden">
+                            <div class="absolute top-2 right-2 bg-emerald-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">TU VECINO</div>
+                            <div class="text-emerald-600 font-extrabold text-xl">$0 GRATIS</div>
+                            <div class="font-extrabold text-sm text-slate-900 mt-0.5">Col. Manantiales</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Envío sin costo dentro de nuestra colonia.</p>
+                        </div>
+
+                        <div onclick="selectDeliveryZone('aledanas')" id="heroZone-aledanas" class="cursor-pointer bg-white p-4 rounded-2xl border-2 border-slate-200 hover:border-costco-blue shadow-sm hover:scale-[1.02] transition text-left">
+                            <div class="text-costco-blue font-extrabold text-xl">$15 Pesos</div>
+                            <div class="font-extrabold text-sm text-slate-900 mt-0.5">Colonias Aledañas</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">A solo $15 pesitos en colonias vecinas.</p>
+                        </div>
+
+                        <div onclick="selectDeliveryZone('lejos')" id="heroZone-lejos" class="cursor-pointer bg-white p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 shadow-sm hover:scale-[1.02] transition text-left">
+                            <div class="text-amber-600 font-extrabold text-xl">A Cotizar</div>
+                            <div class="font-extrabold text-sm text-slate-900 mt-0.5">Más Lejos</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Te cotizamos tu envío por WhatsApp.</p>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Principal -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#catalogo" class="dual-gradient-bg text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:opacity-95 transition flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-bag-shopping"></i> Ver Productos Disponibles
+                        </a>
+                        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Pedir por WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Avatar Interactivo "Costquito" -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200/90 relative animate-pulse-glow">
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-costco-blue bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                Soy tu vecino Costquito
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">¡Pregúntame lo que sea!</span>
+                        </div>
+
+                        <!-- Avatar Visual + Burbuja de Diálogo -->
+                        <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 border border-slate-200/80 p-4 rounded-2xl">
+                            <div class="relative w-24 h-24 flex-shrink-0 cursor-pointer group" onclick="toggleAvatarAssistant(true)">
+                                <div class="absolute inset-0 dual-gradient-bg rounded-full blur-md opacity-35 group-hover:opacity-75 transition"></div>
+                                <div class="relative w-24 h-24 rounded-full bg-sky-50 border-2 border-white flex items-center justify-center overflow-hidden shadow-md ring-2 ring-costco-blue/20">
+                                    <svg viewBox="0 0 120 120" class="w-24 h-24 animate-float">
+                                        <circle cx="60" cy="60" r="60" fill="#EFF6FF"/>
+                                        <circle cx="30" cy="34" r="14" fill="#D99B66"/>
+                                        <circle cx="30" cy="34" r="8" fill="#FDE8D7"/>
+                                        <circle cx="90" cy="34" r="14" fill="#D99B66"/>
+                                        <circle cx="90" cy="34" r="8" fill="#FDE8D7"/>
+                                        <path d="M24 122 C26 92, 42 86, 60 86 C78 86, 94 92, 96 122 Z" fill="#D99B66"/>
+                                        <ellipse cx="60" cy="112" rx="18" ry="14" fill="#FFF3E6"/>
+                                        <path d="M35 89 Q60 97 85 89 L60 110 Z" fill="#E31837"/>
+                                        <path d="M60 93 Q73 93 85 89 L60 110 Z" fill="#005DAA"/>
+                                        <polygon points="60,95 64.5,99.5 60,104 55.5,99.5" fill="#FFFFFF"/>
+                                        <ellipse cx="94" cy="96" rx="9" ry="11" transform="rotate(20 94 96)" fill="#D99B66"/>
+                                        <circle cx="95" cy="96" r="4" fill="#FDE8D7"/>
+                                        <circle cx="60" cy="60" r="34" fill="#D99B66"/>
+                                        <path d="M55 27 Q60 20 64 26 Q68 21 69 28" fill="#D99B66"/>
+                                        <ellipse cx="60" cy="70" rx="15" ry="11.5" fill="#FFF3E6"/>
+                                        <g class="avatar-eye">
+                                            <circle cx="46" cy="56" r="5.8" fill="#2D1B14"/>
+                                            <circle cx="44" cy="54" r="2.2" fill="#FFFFFF"/>
+                                            <circle cx="48" cy="58" r="1" fill="#FFFFFF"/>
+                                            <circle cx="74" cy="56" r="5.8" fill="#2D1B14"/>
+                                            <circle cx="72" cy="54" r="2.2" fill="#FFFFFF"/>
+                                            <circle cx="76" cy="58" r="1" fill="#FFFFFF"/>
+                                        </g>
+                                        <ellipse cx="37" cy="65" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.72"/>
+                                        <ellipse cx="83" cy="65" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.72"/>
+                                        <ellipse cx="60" cy="65" rx="5" ry="3.5" fill="#3B2316"/>
+                                        <ellipse cx="58.5" cy="64" rx="1.6" ry="0.9" fill="#FFFFFF" opacity="0.65"/>
+                                        <path d="M60 68.5 L60 72" stroke="#3B2316" stroke-width="2.2" stroke-linecap="round"/>
+                                        <path d="M53.5 71.5 Q56.8 76 60 72 Q63.2 76 66.5 71.5" stroke="#3B2316" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                                    </svg>
+                                </div>
+                                <span class="absolute -bottom-1 right-0 bg-costco-red text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                                    ¡Háblame!
+                                </span>
+                            </div>
+
+                            <div class="text-center sm:text-left">
+                                <h3 class="font-display font-extrabold text-lg text-slate-900">¡Hola! Soy tu vecino <span class="text-costco-red">Costquito</span> 👋</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    "¿No sabes cómo se llama lo que buscas o no ves lo que quieres? <strong>Dime cómo es</strong> y yo te ayudo a encontrarlo o pedirlo por Whats."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Botones de pruebas rápidas -->
+                        <div class="mt-4">
+                            <p class="text-xs font-bold text-slate-500 mb-2">💡 Toca una opción o escríbeme abajo:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="askAvatarPreset('Quiero las papas grandes de sal del himalaya')" class="text-xs bg-slate-100 hover:bg-rose-50 hover:text-costco-red hover:border-costco-red border border-slate-200 font-semibold text-slate-700 px-3 py-1.5 rounded-xl transition">
+                                    🥔 "Papas Kettle"
+                                </button>
+                                <button onclick="askAvatarPreset('Qué cacahuates o botanas tienes disponibles')" class="text-xs bg-slate-100 hover:bg-sky-50 hover:text-costco-blue hover:border-costco-blue border border-slate-200 font-semibold text-slate-700 px-3 py-1.5 rounded-xl transition">
+                                    🥜 "Cacahuates y botanas"
+                                </button>
+                                <button onclick="askAvatarPreset('Qué tienes en stock para entregar hoy mismo')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-400 border border-slate-200 font-semibold text-slate-700 px-3 py-1.5 rounded-xl transition">
+                                    ⚡ "¿Qué tienes en stock hoy?"
+                                </button>
+                                <button onclick="askAvatarPreset('Tienes leche, café o pasteles cheesecake')" class="text-xs bg-slate-100 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-400 border border-slate-200 font-semibold text-slate-700 px-3 py-1.5 rounded-xl transition">
+                                    🍰 "Leche, café y pasteles"
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Input directo al Avatar desde el Hero -->
+                        <form onsubmit="submitHeroAvatarQuestion(event)" class="mt-4 flex gap-2">
+                            <input 
+                                id="heroAvatarInput"
+                                type="text" 
+                                placeholder="Ej: Leche deslactosada, cheesecake, café o galletas..." 
+                                class="flex-1 bg-slate-100 focus:bg-white border border-slate-300 focus:border-costco-blue rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none"
+                            >
+                            <button type="submit" class="bg-costco-blue hover:bg-sky-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0 shadow-sm">
+                                <span>Buscar</span>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BANDA ANIMADA DE VENTAJAS (ESTILO CLUB)
+    =========================================== -->
+    <div class="bg-white border-y border-slate-200 py-3 overflow-hidden shadow-sm">
+        <div class="flex whitespace-nowrap animate-marquee gap-10 text-xs sm:text-sm font-extrabold text-slate-700">
+            <span>⚡ ARTÍCULOS EN STOCK: Entrega el mismo día</span>
+            <span class="text-costco-red">🚫 CERO FILAS ETERNAS EN CAJAS Y SALIDA</span>
+            <span class="text-emerald-600">🏡 COLONIA MANANTIALES: ¡ENVÍO 100% GRATIS!</span>
+            <span class="text-costco-blue">⛽ AHORRA EN TIEMPO, GASOLINA, TRÁFICO Y LUGAR DE ESTACIONAMIENTO</span>
+            <span>🛵 COLONIAS ALEDAÑAS: Envío a solo $15 pesitos</span>
+            <span class="text-costco-red">💳 SIN PAGAR MEMBRESÍA DE COSTCO NI DE SAM'S</span>
+            <span class="text-emerald-600">💬 PEDIDOS DIRECTOS POR WHATSAPP: 55 2677 9158</span>
+            <!-- Duplicado para loop continuo -->
+            <span>⚡ ARTÍCULOS EN STOCK: Entrega el mismo día</span>
+            <span class="text-costco-red">🚫 CERO FILAS ETERNAS EN CAJAS Y SALIDA</span>
+            <span class="text-emerald-600">🏡 COLONIA MANANTIALES: ¡ENVÍO 100% GRATIS!</span>
+            <span class="text-costco-blue">⛽ AHORRA EN TIEMPO, GASOLINA, TRÁFICO Y LUGAR DE ESTACIONAMIENTO</span>
+            <span>🛵 COLONIAS ALEDAÑAS: Envío a solo $15 pesitos</span>
+            <span class="text-costco-red">💳 SIN PAGAR MEMBRESÍA DE COSTCO NI DE SAM'S</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN DE BENEFICIOS Y GANCHOS
+    =========================================== -->
+    <section class="pt-10 pb-2 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-7">
+            <span class="bg-rose-50 text-costco-red border border-rose-200 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
+                ✨ Tu Tiempo y tu Ahorro Valen Más
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                Olvídate del caos, sin filas ni vueltas innecesarias: <span class="dual-gradient-text">tú eliges y nosotros vamos por ti</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Beneficio 1 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-costco-red shadow-md hover:shadow-xl transition group">
+                <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    ⏳
+                </div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
+                    Sin Pasar Horas Formado
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Olvídate de las filas interminables para pagar en caja y de volver a formarte para que revisen tu ticket en la salida.
+                </p>
+            </div>
+
+            <!-- Beneficio 2 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-costco-blue shadow-md hover:shadow-xl transition group">
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    ⛽
+                </div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
+                    Ahorra Tiempo, Gasolina y Tráfico
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    No gastes gasolina ni pierdas tu tarde en el tráfico o dando vueltas buscando lugar en el estacionamiento lleno.
+                </p>
+            </div>
+
+            <!-- Beneficio 3 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-emerald-500 shadow-md hover:shadow-xl transition group">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    💳
+                </div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
+                    Ahorra las 2 Membresías
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Disfruta lo mejor de <strong>Costco y Sam's Club</strong> al mismo tiempo sin tener que pagar más de $1,500 al año en membresías.
+                </p>
+            </div>
+
+            <!-- Beneficio 4 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-amber-500 shadow-md hover:shadow-xl transition group">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    💪
+                </div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">
+                    Sin Cargar Bultos Pesados
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Pacas de papel, botes de detergente, cajas grandes o pasteles delicados: todo llega directo hasta la puerta de tu casa.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN DE CATÁLOGO INTERACTIVO POR DEPARTAMENTOS
+    =========================================== -->
+    <section id="catalogo" class="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+        
+        <!-- Encabezado de Catálogo y Filtros -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-costco-red mb-1">
+                    <i class="fa-solid fa-tags"></i> Catálogo Costquito
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    Explora por <span class="dual-gradient-text">Departamento</span>
+                </h2>
+                <p class="text-slate-600 text-sm mt-1">
+                    Toca el botón verde de <strong>WhatsApp</strong> en cualquier artículo para pedirlo al instante al <strong>55 2677 9158</strong>.
+                </p>
+            </div>
+
+            <!-- Filtros de Stock y Tienda -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="bg-white p-1 rounded-2xl border border-slate-200 shadow-sm flex items-center text-xs font-bold">
+                    <button onclick="setStockFilter('all')" id="stockBtn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition">
+                        Todos
+                    </button>
+                    <button onclick="setStockFilter('stock')" id="stockBtn-stock" class="px-3.5 py-2 rounded-xl text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
+                        ⚡ En Stock Hoy
+                    </button>
+                    <button onclick="setStockFilter('encargo')" id="stockBtn-encargo" class="px-3.5 py-2 rounded-xl text-amber-700 hover:bg-slate-100 transition flex items-center gap-1">
+                        🛒 Por Encargo
+                    </button>
+                </div>
+
+                <div class="bg-white p-1 rounded-2xl border border-slate-200 shadow-sm flex items-center text-xs font-bold">
+                    <button onclick="setStoreFilter('all')" id="storeBtn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition">
+                        Ambos
+                    </button>
+                    <button onclick="setStoreFilter('Costco')" id="storeBtn-Costco" class="px-3.5 py-2 rounded-xl text-costco-red hover:bg-slate-100 transition">
+                        Costco
+                    </button>
+                    <button onclick="setStoreFilter('Sams')" id="storeBtn-Sams" class="px-3.5 py-2 rounded-xl text-costco-blue hover:bg-slate-100 transition">
+                        Sam's
+                    </button>
+                </div>
+
+                <!-- Selector de Ordenamiento -->
+                <div class="bg-white px-3 py-1.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 text-xs font-bold">
+                    <i class="fa-solid fa-arrow-down-wide-short text-slate-400"></i>
+                    <select 
+                        id="sortOrderSelect"
+                        onchange="setSortOrder(this.value)"
+                        class="bg-transparent text-slate-800 font-extrabold focus:outline-none cursor-pointer pr-1">
+                        <option value="stock-price-asc">⚡ En Stock + Menor precio</option>
+                        <option value="price-asc">💲 Precio: Menor a mayor</option>
+                        <option value="price-desc">💎 Precio: Mayor a menor</option>
+                        <option value="name-asc">🔤 Nombre: A - Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CÓMO FUNCIONA EN 3 PASOS
+    =========================================== -->
+    <section class="py-10 max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sams-green">Sin Complicaciones</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                    Pide directo por WhatsApp en 3 pasos
+                </h3>
+
+                <div class="space-y-4 mt-5">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-costco-red text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">1</div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Mira qué se te antoja o pregúntale a tu vecino Costquito 🐻</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Revisa los artículos <strong>⚡ en stock</strong> (entrega inmediata) o pide <strong>🛒 por encargo</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-costco-blue text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">2</div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Toca el botón de "Pedir por WhatsApp"</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">No necesitas crear cuenta ni llenar carritos complicados; el botón abre tu WhatsApp listo con el nombre del producto.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-sams-green text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Recibe en tu puerta en Col. Manantiales o alrededores</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Te confirmamos al instante desde nuestro número <strong>55 2677 9158</strong> y te lo llevamos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-slate-600">
+                    WhatsApp de Atención: <strong class="text-slate-900">55 2677 9158</strong>
+                </div>
+                <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Enviar Mensaje Ahora
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-slate-200 bg-white py-10 text-center sm:text-left mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <img 
+                    id="footerLogoImg" 
+                    src="Gemini_Generated_Image_tt5o5ftt5o5ftt5o.jpeg" 
+                    alt="Logo Costquito" 
+                    class="h-14 w-auto object-contain hidden" 
+                    onload="this.classList.remove('hidden'); document.getElementById('footerLogoFallback').classList.add('hidden');" 
+                    onerror="if(this.src.indexOf('logo.png')===-1){this.src='logo.png';}else{this.classList.add('hidden'); document.getElementById('footerLogoFallback').classList.remove('hidden');}"
+                >
+                <svg id="footerLogoFallback" class="h-12 w-auto overflow-visible" viewBox="0 0 560 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(425, 4) scale(0.95)">
+                        <path d="M18 0 L36 18 L18 36 L0 18 Z" fill="none" stroke="#005DAA" stroke-width="6.5"/>
+                        <line x1="18" y1="-3" x2="18" y2="39" stroke="#FFFFFF" stroke-width="4.5"/>
+                    </g>
+                    <text x="16" y="102" font-family="'Arial Black', 'Plus Jakarta Sans', Impact, sans-serif" font-weight="900" font-style="italic" font-size="78" letter-spacing="-2" fill="#E31837" stroke="#FFFFFF" stroke-width="6" paint-order="stroke fill">COSTQUITO</text>
+                    <rect x="20" y="116" width="228" height="4.8" fill="#005DAA" rx="1"/>
+                    <rect x="20" y="124.5" width="228" height="4.8" fill="#005DAA" rx="1"/>
+                    <rect x="20" y="133" width="228" height="4.8" fill="#005DAA" rx="1"/>
+                    <g transform="translate(256, 108)">
+                        <path d="M0 32 V4 L16 19 L32 4 V32" stroke="#005DAA" stroke-width="3.2" fill="none"/>
+                        <path d="M4.5 32 V10 L16 21 L27.5 10 V32" stroke="#005DAA" stroke-width="2.4" fill="none"/>
+                        <path d="M9 32 V16 L16 23 L23 16 V32" stroke="#005DAA" stroke-width="2" fill="none"/>
+                    </g>
+                    <text x="294" y="137" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="0.5" fill="#005DAA">EMBER'S MARK</text>
+                </svg>
+                <div>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Tus productos favoritos de Costco y Sam's sin membresía • Envío Gratis en Col. Manantiales.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: 55 2677 9158
+                </button>
+                <button onclick="openZoneModal()" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl">
+                    📍 Zonas de Envío
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BARRA INFERIOR FIJA PARA CELULAR (MOBILE FIRST)
+    =========================================== -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden glass-header border-t border-slate-200 px-3 py-2 flex items-center justify-around">
+        <a href="#catalogo" class="flex flex-col items-center text-[11px] font-bold text-slate-700">
+            <i class="fa-solid fa-store text-base text-costco-red mb-0.5"></i>
+            <span>Catálogo</span>
+        </a>
+        <button onclick="toggleAvatarAssistant(true)" class="flex flex-col items-center text-[11px] font-bold text-costco-blue">
+            <span class="text-base leading-none mb-0.5">🐻</span>
+            <span>Costquito</span>
+        </button>
+        <a href="#encargo-especial" class="flex flex-col items-center text-[11px] font-bold text-amber-600">
+            <i class="fa-solid fa-star text-base mb-0.5"></i>
+            <span>Encargos</span>
+        </a>
+        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] text-white font-extrabold px-4 py-2 rounded-xl flex items-center gap-1.5 text-xs shadow-md">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>WhatsApp</span>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         MODAL DEL AVATAR "COSTQUITO"
+    =========================================== -->
+    <div id="avatarModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            
+            <!-- Cabecera del Avatar -->
+            <div class="dual-gradient-bg p-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 border-2 border-white/80 flex items-center justify-center overflow-hidden shadow">
+                        <svg viewBox="0 0 120 120" class="w-12 h-12">
+                            <circle cx="60" cy="60" r="60" fill="#EFF6FF"/>
+                            <circle cx="30" cy="34" r="14" fill="#D99B66"/>
+                            <circle cx="30" cy="34" r="8" fill="#FDE8D7"/>
+                            <circle cx="90" cy="34" r="14" fill="#D99B66"/>
+                            <circle cx="90" cy="34" r="8" fill="#FDE8D7"/>
+                            <path d="M24 122 C26 92, 42 86, 60 86 C78 86, 94 92, 96 122 Z" fill="#D99B66"/>
+                            <path d="M35 89 Q60 97 85 89 L60 110 Z" fill="#E31837"/>
+                            <path d="M60 93 Q73 93 85 89 L60 110 Z" fill="#005DAA"/>
+                            <circle cx="60" cy="60" r="34" fill="#D99B66"/>
+                            <ellipse cx="60" cy="70" rx="15" ry="11.5" fill="#FFF3E6"/>
+                            <circle cx="46" cy="56" r="5.8" fill="#2D1B14"/>
+                            <circle cx="44" cy="54" r="2.2" fill="#FFFFFF"/>
+                            <circle cx="74" cy="56" r="5.8" fill="#2D1B14"/>
+                            <circle cx="72" cy="54" r="2.2" fill="#FFFFFF"/>
+                            <ellipse cx="37" cy="65" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.72"/>
+                            <ellipse cx="83" cy="65" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.72"/>
+                            <ellipse cx="60" cy="65" rx="5" ry="3.5" fill="#3B2316"/>
+                            <path d="M53.5 71.5 Q56.8 76 60 72 Q63.2 76 66.5 71.5" stroke="#3B2316" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-display font-extrabold text-white text-lg">Soy tu vecino Costquito</h3>
+                            <span class="bg-emerald-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">EN LÍNEA</span>
+                        </div>
+                        <p class="text-xs text-white/90">Dime qué buscas y te doy el link directo a WhatsApp</p>
+                    </div>
+                </div>
+                <button onclick="toggleAvatarAssistant(false)" class="w-9 h-9 rounded-xl bg-black/20 hover:bg-black/40 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Historial de Conversación del Avatar -->
+            <div id="avatarChatHistory" class="p-4 overflow-y-auto space-y-3 flex-1 bg-slate-50">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-sky-50 border border-sky-300 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                        <svg viewBox="0 0 120 120" class="w-8 h-8">
+                            <circle cx="60" cy="60" r="60" fill="#EFF6FF"/>
+                            <circle cx="30" cy="34" r="14" fill="#D99B66"/>
+                            <circle cx="30" cy="34" r="8" fill="#FDE8D7"/>
+                            <circle cx="90" cy="34" r="14" fill="#D99B66"/>
+                            <circle cx="90" cy="34" r="8" fill="#FDE8D7"/>
+                            <path d="M24 122 C26 92, 42 86, 60 86 C78 86, 94 92, 96 122 Z" fill="#D99B66"/>
+                            <path d="M35 89 Q60 97 85 89 L60 110 Z" fill="#E31837"/>
+                            <path d="M60 93 Q73 93 85 89 L60 110 Z" fill="#005DAA"/>
+                            <circle cx="60" cy="60" r="34" fill="#D99B66"/>
+                            <ellipse cx="60" cy="70" rx="15" ry="11.5" fill="#FFF3E6"/>
+                            <circle cx="46" cy="56" r="5.8" fill="#2D1B14"/>
+                            <circle cx="44" cy="54" r="2.2" fill="#FFFFFF"/>
+                            <circle cx="74" cy="56" r="5.8" fill="#2D1B14"/>
+                            <circle cx="72" cy="54" r="2.2" fill="#FFFFFF"/>
+                            <ellipse cx="37" cy="65" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.72"/>
+                            <ellipse cx="83" cy="65" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.72"/>
+                            <ellipse cx="60" cy="65" rx="5" ry="3.5" fill="#3B2316"/>
+                            <path d="M53.5 71.5 Q56.8 76 60 72 Q63.2 76 66.5 71.5" stroke="#3B2316" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-700 shadow-sm space-y-2">
+                        <p>¡Hola! 👋 Soy tu vecino <strong>Costquito</strong>. Si no ves lo que buscas o no sabes cómo se llama un producto de Costco o Sam's, escríbeme con tus palabras.</p>
+                        <p class="text-costco-blue font-bold">Por ejemplo: "las papas de sal rosa", "leche deslactosada", "cheesecake", "galletas danesas" o "qué tienes en stock hoy".</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sugerencias rápidas -->
+            <div class="px-4 py-2.5 bg-white border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="sendAvatarMessage('¿Qué tienes en stock para entrega hoy?')" class="shrink-0 text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                    ⚡ Stock hoy
+                </button>
+                <button onclick="sendAvatarMessage('Papas Kettle y cacahuates para botana')" class="shrink-0 text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-costco-red px-2.5 py-1 rounded-lg border border-rose-200">
+                    🥔 Papas y Botanas
+                </button>
+                <button onclick="sendAvatarMessage('Cheesecake, galletas y café en grano')" class="shrink-0 text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 px-2.5 py-1 rounded-lg border border-amber-200">
+                    🍰 Postres y Café
+                </button>
+                <button onclick="sendAvatarMessage('¿Cómo funciona el envío a Manantiales?')" class="shrink-0 text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-costco-blue px-2.5 py-1 rounded-lg border border-sky-200">
+                    🚚 Envío Gratis
+                </button>
+            </div>
+
+            <!-- Input del Chat del Avatar -->
+            <form onsubmit="handleAvatarFormSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+                <input 
+                    id="avatarModalInput"
+                    type="text" 
+                    placeholder="Descríbeme qué buscas o qué se te antoja..." 
+                    class="flex-1 bg-slate-100 focus:bg-white border border-slate-300 focus:border-costco-blue rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
+                >
+                <button type="submit" class="dual-gradient-bg text-white font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 shadow-sm">
+                    <span>Buscar</span>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL DE SELECCIÓN DE ZONA DE ENVÍO
+    =========================================== -->
+    <div id="zoneModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-3xl p-6 border border-slate-200 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-xl text-slate-900">📍 Tarifas de Envío Costquito</h3>
+                <button onclick="closeZoneModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Elige tu ubicación para que cuando nos mandes WhatsApp ya vaya indicada tu zona de entrega:
+            </p>
+            <div class="space-y-2.5">
+                <button onclick="selectDeliveryZone('manantiales'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 hover:bg-emerald-100/70 transition flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold text-slate-900 text-sm">🏡 Colonia Manantiales</div>
+                        <div class="text-xs text-emerald-700 font-semibold">Vecinos de la misma colonia</div>
+                    </div>
+                    <span class="font-display font-extrabold text-emerald-600 text-lg">GRATIS</span>
+                </button>
+                <button onclick="selectDeliveryZone('aledanas'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-costco-blue transition flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold text-slate-900 text-sm">🛵 Colonias Aledañas / Vecinas</div>
+                        <div class="text-xs text-slate-500">Alrededores cercanos a Manantiales</div>
+                    </div>
+                    <span class="font-display font-extrabold text-costco-blue text-lg">$15 MXN</span>
+                </button>
+                <button onclick="selectDeliveryZone('lejos'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-amber-500 transition flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold text-slate-900 text-sm">🚗 Más Lejos / Otras Zonas</div>
+                        <div class="text-xs text-slate-500">Se cotiza económico según distancia</div>
+                    </div>
+                    <span class="font-display font-extrabold text-amber-600 text-sm">Por Cotizar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NOTIFICACIÓN FLOTANTE (TOAST)
+    =========================================== -->
+    <div id="toastNotification" class="fixed top-20 right-4 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 max-w-xs transition-all">
+        <div class="w-7 h-7 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold shrink-0 text-xs">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div id="toastMessage" class="text-xs font-bold">Zona actualizada</div>
+    </div>
+
+    <!-- ==========================================
+         LÓGICA DE CATÁLOGO, AVATAR IA Y WHATSAPP DIRECTO
+    =========================================== -->
+    <script>
+        /* =========================================================
+           ⚙️ CONFIGURACIÓN DE ARCHIVOS Y WHATSAPP
+        ========================================================= */
+        const CONFIG_SITIO = {
+            // Tu número de WhatsApp oficial de Costquito
+            whatsappNumber: "525526779158",
+            // Ruta de tu logo
+            logoUrl: "Gemini_Generated_Image_tt5o5ftt5o5ftt5o.jpeg",
+            // Ruta de tu video de entrada
+            videoUrl: "gemini_generated_video_b163ac3b.mp4",
+            // Duración exacta antes de entrar automático a la tienda (5200 = 5.2 segundos)
+            introDurationMs: 5200
+        };
+
+        const WHATSAPP_NUMBER = CONFIG_SITIO.whatsappNumber;
+
+        /* =========================================================
+           ZONAS DE ENVÍO, DEPARTAMENTOS Y CATÁLOGO DE PRODUCTOS
+        ========================================================= */
+        const ZONE_CONFIG = {
+            manantiales: {
+                name: 'Colonia Manantiales',
+                cost: 0,
+                costLabel: 'Envío GRATIS ($0)',
+                headerText: 'Col. Manantiales (GRATIS)'
+            },
+            aledanas: {
+                name: 'Colonias Aledañas',
+                cost: 15,
+                costLabel: 'Envío $15 MXN',
+                headerText: 'Col. Aledañas ($15)'
+            },
+            lejos: {
+                name: 'Zona más lejana',
+                cost: null,
+                costLabel: 'Envío a cotizar',
+                headerText: 'Otra Zona (A cotizar)'
+            }
+        };
+
+        const DEPARTMENTS = [
+            { id: 'all', name: '🔥 Todo el Catálogo' },
+            { id: 'snacks', name: '🍿 Botanas, Papas y Cacahuates' },
+            { id: 'comida', name: '🥛 Lácteos y Quesos' },
+            { id: 'panaderia', name: '🍰 Panadería, Pasteles y Helados' },
+            { id: 'despensa', name: '☕ Café y Despensa' }
+        ];
+
+        const PRODUCTS = [
+            {
+                id: 'prod-papas-kettle',
+                name: 'Papas Kettle Krinkle Cut Sal del Himalaya',
+                store: 'Costco',
+                brand: 'Kirkland / Kettle',
+                department: 'snacks',
+                price: 200,
+                unit: 'Bolsa gigante 907 g (2 lb)',
+                stockStatus: 'stock',
+                badge: '🔥 Favoritas del Club',
+                image: 'https://i.ibb.co/1JrDkL0b/Screenshot-2026-11-25-13-05-40.png',
+                emoji: '🥔',
+                description: 'Papas fritas corte ondulado (Krinkle Cut) sazonadas con sal rosa del Himalaya, sin gluten (Gluten-Free) y verificadas Non-GMO. Bolsa familiar de 907 g.',
+                keywords: ['papas', 'kettle', 'sal', 'himalaya', 'rosa', 'botana', 'chips', 'onduladas', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-queso-cheddar',
+                name: 'Queso Cheddar Suave Kirkland',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'comida',
+                price: 160,
+                unit: 'Barra familiar 907 g',
+                stockStatus: 'stock',
+                badge: '🧀 100% Leche de Vaca',
+                image: 'https://i.ibb.co/235SCBK1/Screenshot-2026-11-25-13-08-36.png',
+                emoji: '🧀',
+                description: 'Queso Cheddar suave de leche entera pasteurizada de vaca, hecho con ingredientes naturales y sin hormonas artificiales (rBST). Empaque abre fácil de 907 g.',
+                keywords: ['queso', 'cheddar', 'suave', 'barra', 'amarillo', 'lacteos', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-cacahuates-kirkland',
+                name: 'Cacahuates Grandes Tostados y Salados',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'snacks',
+                price: 200,
+                unit: 'Lata metálica 1.13 kg',
+                stockStatus: 'stock',
+                badge: '🥜 Variedad Virginia',
+                image: 'https://i.ibb.co/zhSG50z5/Screenshot-2026-11-25-13-12-49.png',
+                emoji: '🥜',
+                description: 'Cacahuates grandes variedad de Virginia, súper crujientes, tostados y salados en su punto exacto. Lata gigante de 1.13 kg.',
+                keywords: ['cacahuates', 'cacahuate', 'grandes', 'salados', 'lata', 'botana', 'virginia', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-cacahuate-japones-mm',
+                name: 'Cacahuate Japonés Member\'s Mark',
+                store: 'Sams',
+                brand: 'Member\'s Mark',
+                department: 'snacks',
+                price: 140,
+                unit: 'Bolsa resellable 850 g',
+                stockStatus: 'stock',
+                badge: '💙 Súper Crujiente',
+                image: 'https://i.ibb.co/j9mjSNBP/Screenshot-2026-11-25-13-14-20.png',
+                emoji: '🥜',
+                description: 'Cacahuate estilo japonés cubierto con deliciosa y crujiente capa de salsa de soya. Bolsa grande resellable de 850 g.',
+                keywords: ['cacahuate', 'cacahuates', 'japones', 'soya', 'botana', 'members mark', 'sams']
+            },
+            {
+                id: 'prod-cacahuate-enchilado-mm',
+                name: 'Surtido Selecto Enchilado Member\'s Mark',
+                store: 'Sams',
+                brand: 'Member\'s Mark',
+                department: 'snacks',
+                price: 150,
+                unit: 'Bolsa resellable 850 g',
+                stockStatus: 'stock',
+                badge: '🌶️ Con Pepita',
+                image: 'https://i.ibb.co/bgZx3NvZ/Screenshot-2026-11-25-13-16-47.png',
+                emoji: '🌶️',
+                description: 'Mezcla picosita de cacahuate enchilado, cacahuate español y pepita de calabaza, sin glutamato monosódico. Bolsa familiar de 850 g.',
+                keywords: ['cacahuate', 'enchilado', 'picoso', 'pepita', 'surtido', 'botana', 'members mark', 'sams']
+            },
+            {
+                id: 'prod-cacahuate-mafer',
+                name: 'Cacahuate Japonés Clásico Mafer',
+                store: 'Sams',
+                brand: 'Mafer',
+                department: 'snacks',
+                price: 140,
+                unit: 'Bolsa familiar 790 g',
+                stockStatus: 'stock',
+                badge: '🐘 Clásico desde 1952',
+                image: 'https://i.ibb.co/d067KN9K/Screenshot-2026-11-25-13-18-55.png',
+                emoji: '🥜',
+                description: 'El tradicional cacahuate estilo japonés Mafer súper crujiente, ideal para reuniones, películas y botanas en familia. Bolsa de 790 g.',
+                keywords: ['cacahuate', 'japones', 'mafer', 'clasico', 'botana', 'sams']
+            },
+            {
+                id: 'prod-paleta-magnum',
+                name: 'Paleta Helada Tipo Magnum (Vainilla y Almendra)',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'panaderia',
+                price: 25,
+                unit: '1 pieza individual',
+                stockStatus: 'stock',
+                badge: '🍦 Antojo del Día',
+                image: 'https://i.ibb.co/XrZ5fhR0/Screenshot-2026-11-25-13-34-51.png',
+                emoji: '🍦',
+                description: 'Cremoso helado de vainilla cubierto con una gruesa capa de chocolate con leche y trocitos crujientes de almendra tostada.',
+                keywords: ['paleta', 'magnum', 'helado', 'nieve', 'chocolate', 'almendras', 'vainilla', 'postre', 'frio', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-leche-deslactosada-light',
+                name: 'Leche Deslactosada Light Kirkland',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'comida',
+                price: 30,
+                unit: '1 Litro (Ultrapasteurizada)',
+                stockStatus: 'stock',
+                badge: '💗 Baja en Grasa',
+                image: 'https://i.ibb.co/NgNc81zB/Screenshot-2026-11-25-15-32-19.png',
+                emoji: '🥛',
+                description: 'Leche parcialmente descremada deslactosada ultrapasteurizada, adicionada con vitaminas A y D, sin hormonas añadidas (STBr), 10 g/L de grasa y certificación Kosher.',
+                keywords: ['leche', 'deslactosada', 'light', 'rosa', 'kirkland', 'costco', 'lacteos', 'litro']
+            },
+            {
+                id: 'prod-leche-entera',
+                name: 'Leche Entera Kirkland',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'comida',
+                price: 30,
+                unit: '1 Litro (Ultrapasteurizada)',
+                stockStatus: 'stock',
+                badge: '💙 Clásica Entera',
+                image: 'https://i.ibb.co/GLqRmFB/Screenshot-2026-11-25-15-30-45.png',
+                emoji: '🥛',
+                description: 'Leche entera ultrapasteurizada adicionada con vitaminas A y D, sin hormonas añadidas (STBr), 33 g/L de grasa y certificación Kosher.',
+                keywords: ['leche', 'entera', 'azul', 'kirkland', 'costco', 'lacteos', 'litro']
+            },
+            {
+                id: 'prod-leche-deslactosada',
+                name: 'Leche Deslactosada Kirkland',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'comida',
+                price: 30,
+                unit: '1 Litro (Ultrapasteurizada)',
+                stockStatus: 'stock',
+                badge: '💜 Fácil Digestión',
+                image: 'https://i.ibb.co/Ld2rZFtx/Screenshot-2026-11-25-15-30-05.png',
+                emoji: '🥛',
+                description: 'Leche semidescremada deslactosada ultrapasteurizada, reducida en grasa (18 g/L), adicionada con vitaminas A y D, sin hormona añadida y Kosher.',
+                keywords: ['leche', 'deslactosada', 'morada', 'kirkland', 'costco', 'lacteos', 'litro']
+            },
+            {
+                id: 'prod-galletas-chispas',
+                name: 'Galletas con Chispas de Chocolate',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'panaderia',
+                price: 220,
+                unit: 'Charola con 24 piezas (1 kg)',
+                stockStatus: 'encargo',
+                badge: '🍪 Recién Horneadas',
+                image: 'https://i.ibb.co/tMmFcq5s/Screenshot-2026-11-25-15-28-21.png',
+                emoji: '🍪',
+                description: 'Las famosas galletas suaves y crujientes de panadería Costco con abundantes chispas de chocolate. Charola familiar con 24 piezas (1 kg).',
+                keywords: ['galletas', 'galleta', 'chispas', 'chocolate', 'panaderia', 'postre', 'costco', 'kirkland']
+            },
+            {
+                id: 'prod-mantequilla-ghee',
+                name: 'Mantequilla Clarificada GHEE Kirkland',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'despensa',
+                price: 320,
+                unit: 'Frasco grande 765 g (27 oz)',
+                stockStatus: 'encargo',
+                badge: '🧈 100% Clarificada',
+                image: 'https://i.ibb.co/9HY1mJ5y/Screenshot-2026-11-25-15-26-55.png',
+                emoji: '🧈',
+                description: 'Mantequilla clarificada Ghee de alta calidad (Kosher), ideal para cocinar a altas temperaturas, dieta keto o dar un toque gourmet a tus recetas.',
+                keywords: ['mantequilla', 'ghee', 'clarificada', 'keto', 'cocina', 'despensa', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-aceite-coco',
+                name: 'Aceite de Coco Extra Virgen Orgánico',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'despensa',
+                price: 350,
+                unit: 'Bote gigante 2.48 L',
+                stockStatus: 'encargo',
+                badge: '🥥 USDA Organic',
+                image: 'https://i.ibb.co/W4yjDDt4/Screenshot-2026-11-25-15-25-26.png',
+                emoji: '🥥',
+                description: 'Aceite comestible puro de coco extra virgen orgánico, prensado en frío, sin refinar y Kosher. Bote súper rendidor de 2.48 litros.',
+                keywords: ['aceite', 'coco', 'organico', 'extra virgen', 'prensado en frio', 'despensa', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-cafe-tostado-medio',
+                name: 'Café de Grano Gourmet Tostado Medio (Azul)',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'despensa',
+                price: 370,
+                unit: 'Bolsa de 1 kg (Café puro en grano)',
+                stockStatus: 'encargo',
+                badge: '☕ Selección de la Casa',
+                image: 'https://i.ibb.co/S4pZyRr6/Screenshot-2026-11-25-15-24-51.png',
+                emoji: '☕',
+                description: 'Café gourmet puro en grano Selección de la Casa (bolsa azul), tostado medio balanceado y súper aromático para moler fresco cada mañana.',
+                keywords: ['cafe', 'grano', 'gourmet', 'tostado medio', 'azul', 'casa', 'despensa', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-cafe-tostado-frances',
+                name: 'Café en Grano Gourmet Tostado Francés',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'despensa',
+                price: 380,
+                unit: 'Bolsa de 1 kg (Café puro en grano)',
+                stockStatus: 'encargo',
+                badge: '🔥 Tostado Oscuro',
+                image: 'https://i.ibb.co/KpSDchyC/Screenshot-2026-11-25-15-24-11.png',
+                emoji: '☕',
+                description: 'Café gourmet puro en grano con tostado oscuro estilo francés (bolsa roja), sabor intenso y con gran cuerpo. Presentación de 1 kg.',
+                keywords: ['cafe', 'grano', 'gourmet', 'tostado frances', 'oscuro', 'rojo', 'despensa', 'kirkland', 'costco']
+            },
+            {
+                id: 'prod-cheesecake-zarzamora',
+                name: 'Cheesecake de Zarzamora',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'panaderia',
+                price: 290,
+                unit: 'Pastel completo en domo',
+                stockStatus: 'encargo',
+                badge: '🫐 Favorito de Panadería',
+                image: 'https://i.ibb.co/CKMRjZWV/Screenshot-2026-11-25-15-22-30.png',
+                emoji: '🍰',
+                description: 'Suave y cremoso cheesecake de panadería cubierto con deliciosa mermelada de zarzamora y decorado con crema batida alrededor.',
+                keywords: ['cheesecake', 'pastel', 'pay', 'queso', 'zarzamora', 'postre', 'panaderia', 'fiesta', 'costco']
+            },
+            {
+                id: 'prod-cheesecake-tortuga',
+                name: 'Cheesecake de Tortuga (Nuez y Caramelo)',
+                store: 'Costco',
+                brand: 'Kirkland Signature',
+                department: 'panaderia',
+                price: 290,
+                unit: 'Pastel completo en domo',
+                stockStatus: 'encargo',
+                badge: '🐢 Nuez y Caramelo',
+                image: 'https://i.ibb.co/xtmf8jnp/Screenshot-2026-11-25-15-21-50.png',
+                emoji: '🍰',
+                description: 'Irresistible cheesecake cremoso cubierto con abundante nuez troceada, chocolate y líneas de caramelo estilo tortuga. Ideal para compartir.',
+                keywords: ['cheesecake', 'tortuga', 'pastel', 'pay', 'queso', 'nuez', 'caramelo', 'chocolate', 'postre', 'panaderia', 'costco']
+            },
+            {
+                id: 'prod-galletas-danesas',
+                name: 'Galletas Danesas de Mantequilla',
+                store: 'Costco',
+                brand: 'Selección del Club',
+                department: 'panaderia',
+                price: 150,
+                unit: 'Lata individual',
+                stockStatus: 'encargo',
+                badge: '🍪 Clásicas de Mantequilla',
+                image: 'https://i.ibb.co/CpK9GXkK/Screenshot-2026-11-26-07-55-15.png',
+                emoji: '🍪',
+                description: 'Deliciosas galletas danesas tradicionales de mantequilla, crujientes y perfectas para acompañar el café, té o para regalar. Presentación individual.',
+                keywords: ['galletas', 'galleta', 'danesas', 'mantequilla', 'lata', 'postre', 'panaderia', 'cafe', 'regalo', 'costco']
+            }
+        ];
+
+        /* =========================================================
+           ESTADO GLOBAL DE LA APLICACIÓN
+        ========================================================= */
+        let selectedZone = 'manantiales';
+        let activeDepartment = 'all';
+        let activeStockFilter = 'all';
+        let activeStoreFilter = 'all';
+        let activeSortOrder = 'stock-price-asc';
+        let activeSearchQuery = '';
+        let introTimer = null;
+        let introAnimFrame = null;
+        let toastTimeout = null;
+
+        /* =========================================================
+           ANIMACIÓN 3D DE ENTRADA Y VIDEO AUTOMÁTICO
+        ========================================================= */
+        function initOwnerMediaConfig() {
+            const modal = document.getElementById('introSplashModal');
+            const video = document.getElementById('introSplashVideo');
+            const canvas = document.getElementById('intro3DCanvas');
+            if (!modal || !canvas) return;
+
+            modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            modal.style.opacity = '1';
+
+            let videoPlayed = false;
+
+            if (video) {
+                video.oncanplay = () => {
+                    if (videoPlayed) return;
+                    videoPlayed = true;
+                    if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+                    canvas.classList.add('hidden');
+                    video.classList.remove('hidden');
+                    video.play().catch(() => {
+                        video.classList.add('hidden');
+                        canvas.classList.remove('hidden');
+                        run3DIntroCanvas();
+                    });
+                };
+
+                video.onended = () => {
+                    closeIntroSplash();
+                };
+
+                video.onerror = () => {
+                    video.classList.add('hidden');
+                    canvas.classList.remove('hidden');
+                };
+            }
+
+            // Arranca la animación 3D de inmediato para evitar pantalla en blanco
+            run3DIntroCanvas();
+
+            // Seguro para cerrar automáticamente la intro al terminar
+            clearTimeout(introTimer);
+            introTimer = setTimeout(() => {
+                closeIntroSplash();
+            }, CONFIG_SITIO.introDurationMs + 300);
+        }
+
+        function run3DIntroCanvas() {
+            const canvas = document.getElementById('intro3DCanvas');
+            const progressBar = document.getElementById('introProgressBar');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function resize() {
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+
+            const duration = CONFIG_SITIO.introDurationMs;
+            const startTime = performance.now();
+
+            // Fragmentos 3D en rojo Costco, azul Sam's y plateado
+            const shards = [];
+            const colors = ['#E31837', '#005DAA', '#CBD5E1', '#00A862', '#B91C1C', '#0284C7'];
+            for (let i = 0; i < 48; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 260 + Math.random() * 480;
+                shards.push({
+                    startX: Math.cos(angle) * dist,
+                    startY: Math.sin(angle) * dist,
+                    targetX: (Math.random() - 0.5) * 260,
+                    targetY: (Math.random() - 0.5) * 65,
+                    size: 8 + Math.random() * 18,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    color: colors[i % colors.length]
+                });
+            }
+
+            // Partículas del destello dorado final
+            const sparkles = [];
+            for (let i = 0; i < 36; i++) {
+                sparkles.push({
+                    offset: Math.random(),
+                    yOffset: (Math.random() - 0.5) * 90,
+                    radius: 1.5 + Math.random() * 3
+                });
+            }
+
+            function drawFrame(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const cx = w / 2;
+                const cy = h / 2;
+
+                if (progressBar) {
+                    progressBar.style.width = `${Math.round(t * 100)}%`;
+                }
+
+                // Fondo de estudio blanco con luz radial suave
+                const bgGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, Math.max(w, h) * 0.7);
+                bgGrad.addColorStop(0, '#FFFFFF');
+                bgGrad.addColorStop(1, '#E2E8F0');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Fase 1 (0 -> 0.45): Fragmentos volando al centro
+                const shardPhase = Math.min(t / 0.45, 1);
+                const easeOut = 1 - Math.pow(1 - shardPhase, 3);
+                const shardAlpha = t < 0.45 ? 1 : Math.max(0, 1 - (t - 0.45) / 0.18);
+
+                if (shardAlpha > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = shardAlpha;
+                    shards.forEach(s => {
+                        const x = cx + s.startX * (1 - easeOut) + s.targetX * easeOut;
+                        const y = cy + s.startY * (1 - easeOut) + s.targetY * easeOut;
+                        ctx.save();
+                        ctx.translate(x, y);
+                        ctx.rotate(s.rot + s.rotSpeed * easeOut);
+                        ctx.fillStyle = s.color;
+                        ctx.beginPath();
+                        ctx.moveTo(-s.size, -s.size * 0.45);
+                        ctx.lineTo(s.size, -s.size * 0.15);
+                        ctx.lineTo(s.size * 0.4, s.size * 0.55);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                    ctx.restore();
+                }
+
+                // Fase 2 (0.28 -> 1.0): Ensamble del Logo COSTQUITO / MEMBER'S MARK
+                if (t > 0.25) {
+                    const logoT = Math.min((t - 0.25) / 0.28, 1);
+                    const logoEase = 1 - Math.pow(1 - logoT, 3);
+                    const scale = Math.min(w / 620, 1.05) * (0.78 + 0.22 * logoEase);
+
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.scale(scale, scale);
+                    ctx.globalAlpha = logoEase;
+
+                    // Diamante azul superior
+                    ctx.save();
+                    ctx.translate(0, -108);
+                    ctx.strokeStyle = '#005DAA';
+                    ctx.lineWidth = 10;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -34);
+                    ctx.lineTo(34, 0);
+                    ctx.lineTo(0, 34);
+                    ctx.lineTo(-34, 0);
+                    ctx.closePath();
+                    ctx.stroke();
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -38);
+                    ctx.lineTo(0, 38);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Texto COSTQUITO
+                    ctx.font = "italic 900 84px 'Arial Black', 'Plus Jakarta Sans', sans-serif";
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.lineJoin = 'round';
+                    ctx.lineWidth = 12;
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+                    ctx.shadowBlur = 14;
+                    ctx.shadowOffsetY = 5;
+                    ctx.strokeText('COSTQUITO', 0, -6);
+
+                    ctx.shadowColor = 'transparent';
+                    ctx.fillStyle = '#E31837';
+                    ctx.fillText('COSTQUITO', 0, -6);
+
+                    // 3 Barras azules a la izquierda
+                    ctx.fillStyle = '#005DAA';
+                    ctx.fillRect(-255, 42, 200, 6);
+                    ctx.fillRect(-255, 52, 200, 6);
+                    ctx.fillRect(-255, 62, 200, 6);
+
+                    // Texto MEMBER'S MARK
+                    ctx.font = "italic 800 30px 'Plus Jakarta Sans', 'Arial Black', sans-serif";
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#005DAA';
+                    ctx.fillText("MEMBER'S MARK", -42, 57);
+
+                    // Fase 3 (0.55 -> 0.92): Destello dorado mágico recorriendo el logo
+                    if (t > 0.55 && t < 0.95) {
+                        const sweepT = (t - 0.55) / 0.4;
+                        const sweepX = -320 + sweepT * 640;
+
+                        const glow = ctx.createRadialGradient(sweepX, 0, 5, sweepX, 0, 110);
+                        glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+                        glow.addColorStop(0.4, 'rgba(250, 204, 21, 0.35)');
+                        glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                        ctx.fillStyle = glow;
+                        ctx.beginPath();
+                        ctx.arc(sweepX, 0, 110, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        sparkles.forEach(sp => {
+                            const px = sweepX - sp.offset * 140;
+                            const py = sp.yOffset + Math.sin(sweepT * 8 + sp.offset * 10) * 14;
+                            ctx.fillStyle = 'rgba(250, 204, 21, 0.85)';
+                            ctx.beginPath();
+                            ctx.arc(px, py, sp.radius, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    }
+
+                    ctx.restore();
+                }
+
+                if (t < 1) {
+                    introAnimFrame = requestAnimationFrame(drawFrame);
+                } else {
+                    closeIntroSplash();
+                }
+            }
+
+            if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+            introAnimFrame = requestAnimationFrame(drawFrame);
+        }
+
+        function closeIntroSplash() {
+            const modal = document.getElementById('introSplashModal');
+            const video = document.getElementById('introSplashVideo');
+            if (!modal || modal.classList.contains('hidden')) return;
+
+            clearTimeout(introTimer);
+            if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+            if (video) {
+                try { video.pause(); } catch (e) {}
+            }
+
+            modal.style.opacity = '0';
+            modal.classList.add('pointer-events-none');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 650);
+        }
+
+        function replayIntroAnimation(event) {
+            if (event) event.preventDefault();
+            initOwnerMediaConfig();
+        }
+
+        /* =========================================================
+           RENDERIZADO DE DEPARTAMENTOS Y PRODUCTOS
+        ========================================================= */
+        function renderDepartments() {
+            const container = document.getElementById('departmentTabs');
+            if (!container) return;
+
+            container.innerHTML = DEPARTMENTS.map(dept => {
+                const isActive = activeDepartment === dept.id;
+                const count = dept.id === 'all'
+                    ? PRODUCTS.length
+                    : PRODUCTS.filter(p => p.department === dept.id).length;
+
+                return `
+                    <button 
+                        onclick="setDepartmentFilter('${dept.id}')"
+                        class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 border ${
+                            isActive
+                                ? 'dual-gradient-bg text-white border-transparent shadow-md scale-[1.02]'
+                                : 'bg-white text-slate-700 border-slate-200 hover:border-costco-blue hover:text-costco-blue shadow-sm'
+                        }">
+                        <span>${dept.name}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function normalizeText(str) {
+            return (str || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function getFilteredProducts() {
+            const q = normalizeText(activeSearchQuery.trim());
+            const filtered = PRODUCTS.filter(p => {
+                if (activeDepartment !== 'all' && p.department !== activeDepartment) return false;
+                if (activeStockFilter !== 'all' && p.stockStatus !== activeStockFilter) return false;
+                if (activeStoreFilter !== 'all' && p.store !== activeStoreFilter) return false;
+                if (q) {
+                    const haystack = normalizeText(`${p.name} ${p.brand} ${p.store} ${p.description} ${p.unit} ${(p.keywords || []).join(' ')}`);
+                    return haystack.includes(q);
+                }
+                return true;
+            });
+
+            // Ordenar resultados según la selección activa
+            return filtered.sort((a, b) => {
+                if (activeSortOrder === 'price-asc') {
+                    return a.price - b.price;
+                }
+                if (activeSortOrder === 'price-desc') {
+                    return b.price - a.price;
+                }
+                if (activeSortOrder === 'name-asc') {
+                    return a.name.localeCompare(b.name, 'es');
+                }
+                // Por defecto ('stock-price-asc'): primero En Stock Hoy, luego Por Encargo, y dentro de cada uno de menor a mayor precio
+                const stockRankA = a.stockStatus === 'stock' ? 0 : 1;
+                const stockRankB = b.stockStatus === 'stock' ? 0 : 1;
+                if (stockRankA !== stockRankB) return stockRankA - stockRankB;
+                return a.price - b.price;
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyCatalogState');
+            const searchBanner = document.getElementById('activeSearchBanner');
+            const searchBannerText = document.getElementById('activeSearchText');
+            if (!grid) return;
+
+            const filtered = getFilteredProducts();
+
+            if (activeSearchQuery.trim()) {
+                searchBanner.classList.remove('hidden');
+                searchBannerText.textContent = `Mostrando ${filtered.length} resultado(s) para "${activeSearchQuery.trim()}"`;
+            } else {
+                searchBanner.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const isCostco = p.store === 'Costco';
+                const glowClass = isCostco ? 'card-costco-glow' : 'card-sams-glow';
+                const storeBadgeClass = isCostco
+                    ? 'bg-costco-red text-white'
+                    : 'bg-sams-blue text-white';
+                const storeLabel = isCostco ? 'COSTCO' : "SAM'S CLUB";
+                const isStock = p.stockStatus === 'stock';
+
+                return `
+                    <article class="product-card ${glowClass} rounded-3xl flex flex-col justify-between p-4">
+                        <div>
+                            <!-- Cabecera de etiquetas -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="${storeBadgeClass} text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide shadow-sm">
+                                    ${storeLabel}
+                                </span>
+                                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full border ${
+                                    isStock
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                        : 'bg-amber-50 text-amber-700 border-amber-200'
+                                }">
+                                    ${isStock ? '⚡ En Stock Hoy' : '🛒 Por Encargo'}
+                                </span>
+                            </div>
+
+                            <!-- Imagen real del producto -->
+                            <div class="relative h-52 w-full bg-white rounded-2xl border border-slate-100 flex items-center justify-center p-3 mb-3 overflow-hidden">
+                                <img 
+                                    src="${p.image}" 
+                                    alt="${p.name}"
+                                    loading="lazy"
+                                    class="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
+                                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <div class="hidden text-6xl select-none">${p.emoji}</div>
+                                <span class="absolute bottom-2 left-2 bg-white/95 backdrop-blur border border-slate-200 text-slate-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
+                                    ${p.badge}
+                                </span>
+                            </div>
+
+                            <!-- Información -->
+                            <div class="space-y-1.5">
+                                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">${p.brand}</div>
+                                <h3 class="font-display font-extrabold text-slate-900 text-base leading-snug">
+                                    ${p.name}
+                                </h3>
+                                <div class="inline-block bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-lg">
+                                    📦 ${p.unit}
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed pt-1">
+                                    ${p.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Precio y botón directo a WhatsApp -->
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-end justify-between mb-3">
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase block">Precio Costquito</span>
+                                    <span class="font-display text-2xl font-extrabold text-slate-900">$${p.price}</span>
+                                    <span class="text-xs font-bold text-slate-500">MXN</span>
+                                </div>
+                                <span class="text-[11px] font-bold ${selectedZone === 'manantiales' ? 'text-emerald-600' : 'text-costco-blue'}">
+                                    ${ZONE_CONFIG[selectedZone].costLabel}
+                                </span>
+                            </div>
+
+                            <button 
+                                onclick="openProductWhatsApp('${p.id}')"
+                                class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold py-3 px-4 rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>${isStock ? 'Pedir por WhatsApp' : 'Encargar por WhatsApp'}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           FILTROS Y BÚSQUEDA
+        ========================================================= */
+        function setDepartmentFilter(deptId) {
+            activeDepartment = deptId;
+            renderDepartments();
+            renderProducts();
+        }
+
+        function setStockFilter(status) {
+            activeStockFilter = status;
+            ['all', 'stock', 'encargo'].forEach(key => {
+                const btn = document.getElementById(`stockBtn-${key}`);
+                if (!btn) return;
+                if (key === status) {
+                    btn.className = 'px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition flex items-center gap-1';
+                } else {
+                    const colorClass = key === 'stock' ? 'text-emerald-700' : (key === 'encargo' ? 'text-amber-700' : 'text-slate-700');
+                    btn.className = `px-3.5 py-2 rounded-xl ${colorClass} hover:bg-slate-100 transition flex items-center gap-1`;
+                }
+            });
+            renderProducts();
+        }
+
+        function setStoreFilter(store) {
+            activeStoreFilter = store;
+            ['all', 'Costco', 'Sams'].forEach(key => {
+                const btn = document.getElementById(`storeBtn-${key}`);
+                if (!btn) return;
+                if (key === store) {
+                    btn.className = 'px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold transition';
+                } else {
+                    const colorClass = key === 'Costco' ? 'text-costco-red' : (key === 'Sams' ? 'text-costco-blue' : 'text-slate-700');
+                    btn.className = `px-3.5 py-2 rounded-xl ${colorClass} hover:bg-slate-100 transition`;
+                }
+            });
+            renderProducts();
+        }
+
+        function setSortOrder(order) {
+            activeSortOrder = order;
+            renderProducts();
+        }
+
+        function handleSearchInput(val) {
+            activeSearchQuery = val;
+            const dInput = document.getElementById('desktopSearchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderProducts();
+        }
+
+        function resetAllFilters() {
+            activeDepartment = 'all';
+            activeStockFilter = 'all';
+            activeStoreFilter = 'all';
+            activeSortOrder = 'stock-price-asc';
+            activeSearchQuery = '';
+            const dInput = document.getElementById('desktopSearchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            const sortSelect = document.getElementById('sortOrderSelect');
+            if (dInput) dInput.value = '';
+            if (mInput) mInput.value = '';
+            if (sortSelect) sortSelect.value = 'stock-price-asc';
+            setStockFilter('all');
+            setStoreFilter('all');
+            renderDepartments();
+            renderProducts();
+        }
+
+        /* =========================================================
+           ZONAS DE ENVÍO
+        ========================================================= */
+        function selectDeliveryZone(zoneKey) {
+            if (!ZONE_CONFIG[zoneKey]) return;
+            selectedZone = zoneKey;
+
+            const headerLabel = document.getElementById('headerZoneLabel');
+            if (headerLabel) headerLabel.textContent = ZONE_CONFIG[zoneKey].headerText;
+
+            ['manantiales', 'aledanas', 'lejos'].forEach(k => {
+                const card = document.getElementById(`heroZone-${k}`);
+                if (!card) return;
+                if (k === zoneKey) {
+                    const border = k === 'manantiales' ? 'border-emerald-500' : (k === 'aledanas' ? 'border-costco-blue' : 'border-amber-500');
+                    card.classList.remove('border-slate-200', 'border-emerald-500', 'border-costco-blue', 'border-amber-500');
+                    card.classList.add(border, 'shadow-md');
+                } else {
+                    card.classList.remove('border-emerald-500', 'border-costco-blue', 'border-amber-500', 'shadow-md');
+                    card.classList.add('border-slate-200', 'shadow-sm');
+                }
+            });
+
+            renderProducts();
+            showToast(`Zona seleccionada: ${ZONE_CONFIG[zoneKey].name} (${ZONE_CONFIG[zoneKey].costLabel})`);
+        }
+
+        function openZoneModal() {
+            const modal = document.getElementById('zoneModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeZoneModal() {
+            const modal = document.getElementById('zoneModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        /* =========================================================
+           CONEXIÓN DIRECTA A WHATSAPP (55 2677 9158)
+        ========================================================= */
+        function openWhatsAppWithText(message) {
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openProductWhatsApp(productId) {
+            const p = PRODUCTS.find(item => item.id === productId);
+            if (!p) return;
+            const zone = ZONE_CONFIG[selectedZone];
+            const tipo = p.stockStatus === 'stock' ? 'En Stock' : 'Por Encargo';
+            const msg = `¡Hola Costquito! 👋 Me interesa pedir este producto:\n\n🛍️ *${p.name}*\n📦 Presentación: ${p.unit}\n💵 Precio: $${p.price} MXN (${tipo})\n📍 Mi zona: ${zone.name} (${zone.costLabel})\n\n¿Me confirmas disponibilidad y entrega?`;
+            openWhatsAppWithText(msg);
+        }
+
+        function openDirectWhatsAppChat() {
+            const zone = ZONE_CONFIG[selectedZone];
+            const msg = `¡Hola Costquito! 👋 Vengo de tu página web y quiero hacer un pedido o consultar productos de Costco / Sam's.\n📍 Mi zona: ${zone.name} (${zone.costLabel}).`;
+            openWhatsAppWithText(msg);
+        }
+
+        function sendCustomOrderDirectWhatsApp(event) {
+            event.preventDefault();
+            const itemName = document.getElementById('customItemName')?.value.trim();
+            const itemStore = document.getElementById('customItemStore')?.value || "Costco o Sam's";
+            const itemQty = document.getElementById('customItemQty')?.value || '1';
+            const itemNotes = document.getElementById('customItemNotes')?.value.trim();
+            if (!itemName) return;
+
+            const zone = ZONE_CONFIG[selectedZone];
+            let msg = `¡Hola Costquito! 🌟 Quiero preguntar / cotizar un *Encargo Especial*:\n\n🔎 Producto: *${itemName}*\n🏪 Tienda: ${itemStore}\n🔢 Cantidad: ${itemQty}\n📍 Mi zona: ${zone.name} (${zone.costLabel})`;
+            if (itemNotes) msg += `\n📝 Detalles: ${itemNotes}`;
+            msg += `\n\n¿Me ayudas a conseguirlo?`;
+
+            openWhatsAppWithText(msg);
+            showToast('Abriendo WhatsApp con tu encargo...');
+        }
+
+        function prefillCustomOrderFromSearch() {
+            const nameInput = document.getElementById('customItemName');
+            if (nameInput && activeSearchQuery.trim()) {
+                nameInput.value = activeSearchQuery.trim();
+            }
+            const section = document.getElementById('encargo-especial');
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => nameInput?.focus(), 400);
+        }
+
+        /* =========================================================
+           AVATAR INTERACTIVO "SOY TU VECINO COSTQUITO"
+        ========================================================= */
+        function toggleAvatarAssistant(open) {
+            const modal = document.getElementById('avatarModal');
+            if (!modal) return;
+            if (open) {
+                modal.classList.remove('hidden');
+                setTimeout(() => document.getElementById('avatarModalInput')?.focus(), 120);
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function openAvatarModalWithPrompt() {
+            const dInput = document.getElementById('desktopSearchInput');
+            toggleAvatarAssistant(true);
+            if (dInput && dInput.value.trim()) {
+                sendAvatarMessage(dInput.value.trim());
+            }
+        }
+
+        function askAvatarPreset(text) {
+            toggleAvatarAssistant(true);
+            sendAvatarMessage(text);
+        }
+
+        function submitHeroAvatarQuestion(event) {
+            event.preventDefault();
+            const input = document.getElementById('heroAvatarInput');
+            const text = input?.value.trim();
+            toggleAvatarAssistant(true);
+            if (text) {
+                sendAvatarMessage(text);
+                input.value = '';
+            }
+        }
+
+        function handleAvatarFormSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('avatarModalInput');
+            const text = input?.value.trim();
+            if (!text) return;
+            input.value = '';
+            sendAvatarMessage(text);
+        }
+
+        function sendAvatarMessage(userText) {
+            const history = document.getElementById('avatarChatHistory');
+            if (!history) return;
+
+            // Burbuja del usuario
+            const userBubble = document.createElement('div');
+            userBubble.className = 'flex justify-end';
+            userBubble.innerHTML = `
+                <div class="bg-costco-blue text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-xs sm:text-sm font-medium max-w-[82%] shadow-sm">
+                    ${escapeHtml(userText)}
+                </div>
+            `;
+            history.appendChild(userBubble);
+
+            const response = getCostquitoSmartResponse(userText);
+
+            // Burbuja de respuesta de Costquito
+            const botWrapper = document.createElement('div');
+            botWrapper.className = 'flex items-start gap-2.5';
+
+            let productsHtml = '';
+            if (response.products && response.products.length > 0) {
+                productsHtml = `
+                    <div class="space-y-2 mt-2.5">
+                        ${response.products.slice(0, 4).map(p => `
+                            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <img src="${p.image}" alt="${p.name}" class="w-10 h-10 object-contain rounded-lg bg-white border border-slate-100 p-0.5 shrink-0" onerror="this.style.display='none'">
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-extrabold text-slate-900 truncate">${p.name}</div>
+                                        <div class="text-[11px] font-bold text-slate-500">$${p.price} MXN • ${p.stockStatus === 'stock' ? '⚡ En Stock' : '🛒 Por Encargo'}</div>
+                                    </div>
+                                </div>
+                                <button onclick="openProductWhatsApp('${p.id}')" class="bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg shrink-0 flex items-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Pedir
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            let customBtnHtml = '';
+            if (response.showWhatsAppFallback) {
+                customBtnHtml = `
+                    <button onclick="openWhatsAppWithText('¡Hola Costquito! 👋 Busco esto en Costco o Sam\\'s: ${escapeJs(userText)}. ¿Me lo puedes conseguir?')" class="mt-2.5 w-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Preguntar por WhatsApp (55 2677 9158)
+                    </button>
+                `;
+            }
+
+            botWrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-sky-50 border border-sky-300 flex items-center justify-center shrink-0 text-sm shadow-sm">🐻</div>
+                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-700 shadow-sm max-w-[85%]">
+                    <p>${response.text}</p>
+                    ${productsHtml}
+                    ${customBtnHtml}
+                </div>
+            `;
+            history.appendChild(botWrapper);
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function getCostquitoSmartResponse(rawQuery) {
+            const q = normalizeText(rawQuery);
+
+            // Preguntas sobre envío / zonas
+            if (q.includes('envio') || q.includes('manantiales') || q.includes('cuanto cuesta llevar') || q.includes('entrega')) {
+                return {
+                    text: '¡Claro vecino! 🏡 En la <strong>Colonia Manantiales el envío es 100% GRATIS ($0)</strong>. En <strong>colonias aledañas son solo $15 pesos</strong>, y si estás un poco más lejos te cotizamos económico por WhatsApp al <strong>55 2677 9158</strong>.',
+                    products: [],
+                    showWhatsAppFallback: true
+                };
+            }
+
+            // Preguntas sobre qué hay en stock hoy
+            if (q.includes('stock') || q.includes('hoy') || q.includes('inmediata') || q.includes('ahorita')) {
+                const inStock = PRODUCTS.filter(p => p.stockStatus === 'stock');
+                return {
+                    text: `¡Tengo <strong>${inStock.length} artículos ⚡ en stock listos para entregarte hoy mismo</strong>! Aquí te muestro algunos favoritos (o cierra esta ventana y toca el filtro "⚡ En Stock Hoy"):`,
+                    products: inStock.slice(0, 4),
+                    showWhatsAppFallback: false
+                };
+            }
+
+            // Preguntas sobre encargos
+            if (q.includes('encargo') || q.includes('pastel') || q.includes('cheesecake') || q.includes('galleta') || q.includes('cafe') || q.includes('coco') || q.includes('ghee')) {
+                const words = q.split(/\s+/).filter(w => w.length >= 3);
+                const matches = PRODUCTS.filter(p => {
+                    const hay = normalizeText(`${p.name} ${p.brand} ${p.description} ${(p.keywords || []).join(' ')}`);
+                    return words.some(w => hay.includes(w));
+                });
+                if (matches.length > 0) {
+                    return {
+                        text: `¡Mira vecino! Encontré estas opciones disponibles en <strong>Costquito</strong> para ti:`,
+                        products: matches,
+                        showWhatsAppFallback: false
+                    };
+                }
+            }
+
+            // Búsqueda general inteligente por palabras clave
+            const stopWords = ['quiero', 'tienes', 'tienen', 'busco', 'como', 'llama', 'para', 'unos', 'unas', 'donde', 'cual', 'hola', 'favor', 'porfa'];
+            const words = q.split(/\s+/).filter(w => w.length >= 3 && !stopWords.includes(w));
+
+            const scored = PRODUCTS.map(p => {
+                const hay = normalizeText(`${p.name} ${p.brand} ${p.store} ${p.description} ${(p.keywords || []).join(' ')}`);
+                let score = 0;
+                words.forEach(w => {
+                    if (hay.includes(w)) score += 1;
+                });
+                return { product: p, score };
+            }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+
+            if (scored.length > 0) {
+                return {
+                    text: `¡Listo vecino! 🐻 Encontré <strong>${scored.length} producto(s)</strong> que coinciden con lo que buscas. Toca <strong>Pedir</strong> para mandar tu WhatsApp directo:`,
+                    products: scored.map(s => s.product),
+                    showWhatsAppFallback: false
+                };
+            }
+
+            return {
+                text: `Aún no tengo "<strong>${escapeHtml(rawQuery)}</strong>" subido aquí en el catálogo, pero <strong>¡te lo conseguimos por encargo!</strong> Mándanos un WhatsApp al <strong>55 2677 9158</strong> y te confirmamos precio y fecha de entrega.`,
+                products: [],
+                showWhatsAppFallback: true
+            };
+        }
+
+        /* =========================================================
+           UTILIDADES Y ARRANQUE AUTOMÁTICO
+        ========================================================= */
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function escapeJs(str) {
+            return String(str).replace(/['"\\]/g, '');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const text = document.getElementById('toastMessage');
+            if (!toast || !text) return;
+            text.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function bootCostquitoApp() {
+            renderDepartments();
+            renderProducts();
+            initOwnerMediaConfig();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootCostquitoApp);
+        } else {
+            bootCostquitoApp();
+        }
+    </script>
+</body>
+</html>
