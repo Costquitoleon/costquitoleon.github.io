@@ -192,6 +192,13 @@
         <!-- Animación 3D en vivo (se muestra de inmediato en la vista previa y entra sola a la página al terminar) -->
         <canvas id="intro3DCanvas" class="absolute inset-0 w-full h-full z-10 block"></canvas>
 
+        <!-- Botón discreto por si el visitante desea entrar de inmediato -->
+        <button 
+            onclick="closeIntroSplash()" 
+            class="absolute top-4 right-4 z-30 bg-slate-100/90 hover:bg-slate-200 text-slate-600 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm transition">
+            Entrar <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+
         <!-- Barra inferior de progreso de la intro -->
         <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2">
             <div class="w-48 h-1.5 bg-slate-200/80 rounded-full overflow-hidden shadow-inner">
@@ -279,8 +286,8 @@
                     class="hidden xl:flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 px-3 py-2 rounded-2xl text-xs transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-location-dot text-emerald-600 text-sm"></i>
                     <div class="text-left">
-                        <div class="text-[10px] text-slate-500 font-semibold leading-none">Tu zona:</div>
-                        <div id="headerZoneLabel" class="font-extrabold text-emerald-700 leading-tight">Col. Manantiales (GRATIS)</div>
+                        <div class="text-[10px] text-slate-500 font-semibold leading-none">Envíos:</div>
+                        <div id="headerZoneLabel" class="font-extrabold text-emerald-700 leading-tight">Manantiales y alrededores (GRATIS)</div>
                     </div>
                 </button>
 
@@ -361,77 +368,60 @@
     </header>
 
     <!-- ==========================================
-         HERO SECTION EN BLANCO CON TOQUES COSTCO & SAM'S
+         HERO SECTION COMPACTO (ACCESO RÁPIDO AL CATÁLOGO EN CELULAR)
     =========================================== -->
-    <section class="relative pt-6 pb-12 md:py-14 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70">
+    <section class="relative pt-4 pb-5 md:py-12 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70">
         <!-- Destellos suaves de color en fondo blanco -->
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-costco-red/10 rounded-full blur-[110px] pointer-events-none"></div>
         <div class="absolute top-10 right-0 w-96 h-96 bg-costco-blue/10 rounded-full blur-[110px] pointer-events-none"></div>
         <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-sams-green/10 rounded-full blur-[100px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 
-                <!-- Columna Izquierda: Propuesta de Valor -->
-                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <!-- Columna Izquierda: Propuesta de Valor Compacta -->
+                <div class="lg:col-span-7 space-y-3 sm:space-y-4 text-center lg:text-left">
                     
-                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white border border-slate-200 rounded-full px-4 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
-                        <span class="px-2.5 py-0.5 rounded-full bg-costco-red text-white font-extrabold">COSTCO</span>
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 bg-white border border-slate-200 rounded-full px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">
+                        <span class="px-2 py-0.5 rounded-full bg-costco-red text-white font-extrabold">COSTCO</span>
                         <span class="text-slate-400">+</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-sams-blue text-white font-extrabold">SAM'S CLUB</span>
-                        <span class="text-emerald-700 font-extrabold ml-1">✨ Sin membresía, sin filas y sin salir de casa</span>
+                        <span class="px-2 py-0.5 rounded-full bg-sams-blue text-white font-extrabold">SAM'S</span>
+                        <span class="text-emerald-700 font-extrabold">✨ Sin membresía ni filas</span>
                     </div>
 
-                    <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+                    <h1 class="font-display text-2xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
                         Tus Favoritos de <span class="text-costco-red underline decoration-costco-red/30">Costco</span> y <span class="text-costco-blue underline decoration-costco-blue/30">Sam's</span> <span class="dual-gradient-text">directo a tu puerta</span>
                     </h1>
 
-                    <p class="text-slate-800 font-bold text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
-                        Sin membresía, sin filas y sin salir de casa.
+                    <p class="text-slate-600 text-xs sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Sin membresía, sin filas y sin salir de casa. Artículos <strong>⚡ en stock</strong> hoy mismo y <strong>🛒 por encargo</strong> directo por Whats.
                     </p>
 
-                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Tenemos artículos <strong>⚡ en stock</strong> listos para entrega hoy mismo y también buscamos lo que necesites <strong>🛒 por encargo</strong>. ¡Pídelo fácil y rápido por Whats!
-                    </p>
+                    <!-- Banda Compacta de Envíos (Sin ocupar espacio vertical extra en móvil) -->
+                    <button 
+                        onclick="openZoneModal()"
+                        class="w-full sm:w-auto inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200 rounded-2xl px-3.5 py-2 text-xs text-left transition shadow-sm">
+                        <span class="font-extrabold text-emerald-700">🏡 Envío GRATIS en Manantiales y alrededores</span>
+                        <span class="text-slate-300 hidden sm:inline">|</span>
+                        <span class="font-bold text-slate-600">📍 Otras zonas: pregunta para cotizar</span>
+                    </button>
 
-                    <!-- Tarjetas de Tarifas de Envío Claras -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                        <div onclick="selectDeliveryZone('manantiales')" id="heroZone-manantiales" class="cursor-pointer bg-white p-4 rounded-2xl border-2 border-emerald-500 shadow-md hover:scale-[1.02] transition text-left relative overflow-hidden">
-                            <div class="absolute top-2 right-2 bg-emerald-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">TU VECINO</div>
-                            <div class="text-emerald-600 font-extrabold text-xl">$0 GRATIS</div>
-                            <div class="font-extrabold text-sm text-slate-900 mt-0.5">Col. Manantiales</div>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Envío sin costo dentro de nuestra colonia.</p>
-                        </div>
-
-                        <div onclick="selectDeliveryZone('aledanas')" id="heroZone-aledanas" class="cursor-pointer bg-white p-4 rounded-2xl border-2 border-slate-200 hover:border-costco-blue shadow-sm hover:scale-[1.02] transition text-left">
-                            <div class="text-costco-blue font-extrabold text-xl">$15 Pesos</div>
-                            <div class="font-extrabold text-sm text-slate-900 mt-0.5">Colonias Aledañas</div>
-                            <p class="text-[11px] text-slate-500 mt-0.5">A solo $15 pesitos en colonias vecinas.</p>
-                        </div>
-
-                        <div onclick="selectDeliveryZone('lejos')" id="heroZone-lejos" class="cursor-pointer bg-white p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 shadow-sm hover:scale-[1.02] transition text-left">
-                            <div class="text-amber-600 font-extrabold text-xl">A Cotizar</div>
-                            <div class="font-extrabold text-sm text-slate-900 mt-0.5">Más Lejos</div>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Te cotizamos tu envío por WhatsApp.</p>
-                        </div>
-                    </div>
-
-                    <!-- Botones de Acción Principal -->
-                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2">
-                        <a href="#catalogo" class="dual-gradient-bg text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 text-sm sm:text-base whitespace-nowrap">
-                            <i class="fa-solid fa-bag-shopping"></i> Ver Productos Disponibles
+                    <!-- Botones de Acción Principal (En fila compacta en celular) -->
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
+                        <a href="#catalogo" class="dual-gradient-bg text-white font-extrabold px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl shadow-md hover:opacity-95 transition flex items-center justify-center gap-1.5 text-xs sm:text-sm whitespace-nowrap">
+                            <i class="fa-solid fa-bag-shopping"></i> Ver Catálogo
                         </a>
-                        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 text-sm sm:text-base whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp text-lg"></i> Pedir por WhatsApp
+                        <button onclick="openDirectWhatsAppChat()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-1.5 text-xs sm:text-sm whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Pedir por Whats
                         </button>
-                        <a href="https://www.instagram.com/costquitoleon/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-extrabold px-5 py-3.5 rounded-2xl shadow-lg shadow-pink-500/20 transition flex items-center justify-center gap-2 text-sm sm:text-base whitespace-nowrap">
-                            <i class="fa-brands fa-instagram text-lg"></i> @costquitoleon
+                        <a href="https://www.instagram.com/costquitoleon/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-extrabold px-5 py-3 rounded-2xl shadow-md shadow-pink-500/20 transition items-center justify-center gap-2 text-sm whitespace-nowrap">
+                            <i class="fa-brands fa-instagram text-base"></i> @costquitoleon
                         </a>
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Avatar Interactivo "Costquito" -->
-                <div class="lg:col-span-5">
+                <!-- Columna Derecha: Avatar Interactivo "Costquito" (Solo Desktop para no empujar el catálogo en celular) -->
+                <div class="hidden lg:block lg:col-span-5">
                     <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200/90 relative animate-pulse-glow">
                         
                         <div class="flex items-center justify-between mb-4">
@@ -534,91 +524,38 @@
     <!-- ==========================================
          BANDA ANIMADA DE VENTAJAS (ESTILO CLUB)
     =========================================== -->
-    <div class="bg-white border-y border-slate-200 py-3 overflow-hidden shadow-sm">
+    <div class="bg-white border-y border-slate-200 py-2 overflow-hidden shadow-sm">
         <div class="flex whitespace-nowrap animate-marquee gap-10 text-xs sm:text-sm font-extrabold text-slate-700">
             <span>⚡ ARTÍCULOS EN STOCK: Entrega el mismo día</span>
             <span class="text-costco-red">🚫 CERO FILAS ETERNAS EN CAJAS Y SALIDA</span>
-            <span class="text-emerald-600">🏡 COLONIA MANANTIALES: ¡ENVÍO 100% GRATIS!</span>
+            <span class="text-emerald-600">🏡 MANANTIALES Y ALREDEDORES: ¡ENVÍO 100% GRATIS!</span>
             <span class="text-costco-blue">⛽ AHORRA EN TIEMPO, GASOLINA, TRÁFICO Y LUGAR DE ESTACIONAMIENTO</span>
-            <span>🛵 COLONIAS ALEDAÑAS: Envío a solo $15 pesitos</span>
+            <span>📍 OTRAS ZONAS: PREGUNTA PARA COTIZAR TU ENVÍO</span>
             <span class="text-costco-red">💳 SIN PAGAR MEMBRESÍA DE COSTCO NI DE SAM'S</span>
             <span class="text-emerald-600">💬 PEDIDOS DIRECTOS POR WHATSAPP: 55 2677 9158</span>
             <!-- Duplicado para loop continuo -->
             <span>⚡ ARTÍCULOS EN STOCK: Entrega el mismo día</span>
             <span class="text-costco-red">🚫 CERO FILAS ETERNAS EN CAJAS Y SALIDA</span>
-            <span class="text-emerald-600">🏡 COLONIA MANANTIALES: ¡ENVÍO 100% GRATIS!</span>
+            <span class="text-emerald-600">🏡 MANANTIALES Y ALREDEDORES: ¡ENVÍO 100% GRATIS!</span>
             <span class="text-costco-blue">⛽ AHORRA EN TIEMPO, GASOLINA, TRÁFICO Y LUGAR DE ESTACIONAMIENTO</span>
-            <span>🛵 COLONIAS ALEDAÑAS: Envío a solo $15 pesitos</span>
+            <span>📍 OTRAS ZONAS: PREGUNTA PARA COTIZAR TU ENVÍO</span>
             <span class="text-costco-red">💳 SIN PAGAR MEMBRESÍA DE COSTCO NI DE SAM'S</span>
         </div>
     </div>
 
     <!-- ==========================================
-         SECCIÓN DE BENEFICIOS Y GANCHOS
+         CATÁLOGO DE PRODUCTOS REALES (PRIMERO Y SIN SCROLL EN CELULAR)
     =========================================== -->
-    <section class="pt-10 pb-2 max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto mb-7">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-costco-blue bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
-                ✨ Tu Tiempo y tu Ahorro Valen Más
-            </span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-                Olvídate del caos, sin filas ni vueltas innecesarias: <span class="dual-gradient-text">tú eliges y nosotros vamos por ti</span>
-            </h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-2xl bg-rose-50 text-costco-red flex items-center justify-center text-xl mb-3">
-                    <i class="fa-solid fa-id-card-clip"></i>
-                </div>
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Sin Pagar Membresía</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Disfruta tus favoritos de Costco y Sam's sin gastar $500+ al año en renovaciones.
-                </p>
-            </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-3">
-                    <i class="fa-solid fa-bolt"></i>
-                </div>
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Stock Listo Hoy Mismo</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Botanas, lácteos, quesos y antojos listos para entrega inmediata en tu puerta.
-                </p>
-            </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-2xl bg-sky-50 text-costco-blue flex items-center justify-center text-xl mb-3">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </div>
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Encargos a la Medida</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Pasteles, croquetas, limpieza o despensa grande: nos dices qué quieres y vamos por ti.
-                </p>
-            </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Trato Directo de Vecino</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Sin registros ni apps raras. Pides directo por WhatsApp y recibes rápido y seguro.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================
-         CATÁLOGO DE PRODUCTOS REALES
-    =========================================== -->
-    <section id="catalogo" class="py-10 max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+    <section id="catalogo" class="pt-5 pb-10 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
             <div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-costco-red bg-rose-50 border border-rose-200 px-3 py-1 rounded-full mb-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-costco-red bg-rose-50 border border-rose-200 px-3 py-0.5 sm:py-1 rounded-full mb-1.5 sm:mb-2">
                     🛍️ Catálogo Oficial Costquito
                 </span>
-                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">
+                <h2 class="font-display text-xl sm:text-4xl font-extrabold text-slate-900">
                     Elige tus favoritos <span class="dual-gradient-text">y pídelos al instante</span>
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 sm:mt-1 hidden sm:block">
                     Artículos <strong>⚡ En Stock</strong> para entrega hoy mismo y <strong>🛒 Por Encargo</strong> directo de Costco y Sam's.
                 </p>
             </div>
@@ -749,6 +686,59 @@
     </section>
 
     <!-- ==========================================
+         SECCIÓN DE BENEFICIOS Y GANCHOS
+    =========================================== -->
+    <section class="pt-6 pb-2 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-6">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-costco-blue bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
+                ✨ Tu Tiempo y tu Ahorro Valen Más
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Olvídate del caos, sin filas ni vueltas innecesarias: <span class="dual-gradient-text">tú eliges y nosotros vamos por ti</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-2xl bg-rose-50 text-costco-red flex items-center justify-center text-xl mb-3">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Sin Pagar Membresía</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Disfruta tus favoritos de Costco y Sam's sin gastar $500+ al año en renovaciones.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-3">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Stock Listo Hoy Mismo</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Botanas, lácteos, quesos y antojos listos para entrega inmediata en tu puerta.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-2xl bg-sky-50 text-costco-blue flex items-center justify-center text-xl mb-3">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Encargos a la Medida</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Pasteles, croquetas, limpieza o despensa grande: nos dices qué quieres y vamos por ti.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Trato Directo de Vecino</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Sin registros ni apps raras. Pides directo por WhatsApp y recibes rápido y seguro.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
          CÓMO FUNCIONA EN 3 PASOS
     =========================================== -->
     <section class="py-10 max-w-4xl mx-auto px-4 sm:px-6">
@@ -777,8 +767,8 @@
                     <div class="flex items-start gap-3.5">
                         <div class="w-9 h-9 rounded-xl bg-sams-green text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</div>
                         <div>
-                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Recibe en tu puerta en Col. Manantiales o alrededores</h4>
-                            <p class="text-xs sm:text-sm text-slate-600">Te confirmamos al instante desde nuestro número <strong>55 2677 9158</strong> y te lo llevamos.</p>
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Recibe en tu puerta en Manantiales y alrededores</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Envío gratis en Manantiales y alrededores (para otras zonas pregunta para cotizar). Te confirmamos directo en nuestro WhatsApp <strong>55 2677 9158</strong>.</p>
                         </div>
                     </div>
                 </div>
@@ -827,7 +817,7 @@
                 </svg>
                 <div>
                     <p class="text-xs text-slate-500 mt-1">
-                        Tus productos favoritos de Costco y Sam's sin membresía • Envío Gratis en Col. Manantiales.
+                        Tus productos favoritos de Costco y Sam's sin membresía • Envío Gratis en Manantiales y alrededores (otras zonas a cotizar).
                     </p>
                 </div>
             </div>
@@ -981,35 +971,28 @@
     <div id="zoneModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white max-w-md w-full rounded-3xl p-6 border border-slate-200 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-display font-extrabold text-xl text-slate-900">📍 Tarifas de Envío Costquito</h3>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">📍 Zonas de Envío Costquito</h3>
                 <button onclick="closeZoneModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <p class="text-xs sm:text-sm text-slate-600">
-                Consulta nuestra tarifa según tu ubicación de entrega:
+                Así funcionan nuestras entregas a domicilio:
             </p>
             <div class="space-y-2.5">
-                <button onclick="selectDeliveryZone('manantiales'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 hover:bg-emerald-100/70 transition flex items-center justify-between">
+                <button onclick="selectDeliveryZone('manantiales'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 hover:bg-emerald-100/70 transition flex items-center justify-between gap-2">
                     <div>
-                        <div class="font-extrabold text-slate-900 text-sm">🏡 Colonia Manantiales</div>
-                        <div class="text-xs text-emerald-700 font-semibold">Vecinos de la misma colonia</div>
+                        <div class="font-extrabold text-slate-900 text-sm">🏡 Manantiales y Alrededores</div>
+                        <div class="text-xs text-emerald-700 font-semibold">Colonia Manantiales y zonas cercanas</div>
                     </div>
-                    <span class="font-display font-extrabold text-emerald-600 text-lg">GRATIS</span>
+                    <span class="font-display font-extrabold text-emerald-600 text-lg shrink-0">GRATIS</span>
                 </button>
-                <button onclick="selectDeliveryZone('aledanas'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-costco-blue transition flex items-center justify-between">
+                <button onclick="selectDeliveryZone('otras'); closeZoneModal(); openWhatsAppWithText('Hola Costquito León 👋 Quisiera cotizar un envío a mi colonia.');" class="w-full text-left p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-amber-500 transition flex items-center justify-between gap-2">
                     <div>
-                        <div class="font-extrabold text-slate-900 text-sm">🛵 Colonias Aledañas / Vecinas</div>
-                        <div class="text-xs text-slate-500">Alrededores cercanos a Manantiales</div>
+                        <div class="font-extrabold text-slate-900 text-sm">📍 Otras Zonas / Más Lejos</div>
+                        <div class="text-xs text-slate-500">Toca aquí para preguntarnos y cotizar por WhatsApp</div>
                     </div>
-                    <span class="font-display font-extrabold text-costco-blue text-lg">$15 MXN</span>
-                </button>
-                <button onclick="selectDeliveryZone('lejos'); closeZoneModal();" class="w-full text-left p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-amber-500 transition flex items-center justify-between">
-                    <div>
-                        <div class="font-extrabold text-slate-900 text-sm">🚗 Más Lejos / Otras Zonas</div>
-                        <div class="text-xs text-slate-500">Se cotiza económico según distancia</div>
-                    </div>
-                    <span class="font-display font-extrabold text-amber-600 text-sm">Por Cotizar</span>
+                    <span class="font-display font-extrabold text-amber-600 text-sm shrink-0">Cotizar</span>
                 </button>
             </div>
         </div>
@@ -1030,1189 +1013,1190 @@
     =========================================== -->
     <script>
         /* =========================================================
-           ZONAS DE ENVÍO, DEPARTAMENTOS Y CATÁLOGO (43 PRODUCTOS REALES)
+           CONFIGURACIÓN PRINCIPAL Y ZONAS DE ENVÍO
         ========================================================= */
         const CONFIG_SITIO = {
             whatsappNumber: "525526779158",
             logoUrl: "Gemini_Generated_Image_tt5o5ftt5o5ftt5o.jpeg",
             videoUrl: "gemini_generated_video_b163ac3b.mp4",
-            introDurationMs: 5200
+            introDurationMs: 4200
         };
 
         const WHATSAPP_NUMBER = CONFIG_SITIO.whatsappNumber;
 
-        /* =========================================================
-           ZONAS DE ENVÍO, DEPARTAMENTOS Y CATÁLOGO (35 PRODUCTOS REALES)
-        ========================================================= */
         const ZONE_CONFIG = {
             manantiales: {
-                name: 'Colonia Manantiales',
+                name: 'Manantiales y alrededores',
                 cost: 0,
-                costLabel: 'Envío GRATIS ($0)',
-                headerText: 'Col. Manantiales (GRATIS)'
+                costLabel: 'Envío GRATIS',
+                headerText: 'Manantiales y alrededores (GRATIS)'
             },
-            aledanas: {
-                name: 'Colonias Aledañas',
-                cost: 15,
-                costLabel: 'Envío $15 MXN',
-                headerText: 'Col. Aledañas ($15)'
-            },
-            lejos: {
-                name: 'Zona más lejana',
+            otras: {
+                name: 'Otras zonas',
                 cost: null,
-                costLabel: 'Envío a cotizar',
-                headerText: 'Otra Zona (A cotizar)'
+                costLabel: 'Pregunta para cotizar',
+                headerText: 'Otras zonas (Cotizar)'
             }
         };
 
+        /* =========================================================
+           DEPARTAMENTOS DEL CATÁLOGO
+        ========================================================= */
         const DEPARTMENTS = [
-            { id: 'all', name: '🔥 Todo el Catálogo' },
-            { id: 'snacks', name: '🍿 Botanas, Papas y Cacahuates' },
-            { id: 'comida', name: '🥛 Lácteos, Quesos y Frescos' },
-            { id: 'congelados', name: '🍕 Congelados' },
+            { id: 'all', name: '🛍️ Todos' },
+            { id: 'botanas', name: '🍿 Botanas, Papas y Nueces' },
+            { id: 'lacteos', name: '🥛 Lácteos, Quesos y Frescos' },
             { id: 'panaderia', name: '🍰 Panadería, Pasteles y Helados' },
             { id: 'despensa', name: '☕ Bebidas, Café y Despensa' },
+            { id: 'congelados', name: '🍕 Congelados' },
             { id: 'hogar', name: '🧼 Hogar y Limpieza' },
             { id: 'mascotas', name: '🐾 Mascotas' }
         ];
 
+        /* =========================================================
+           CATÁLOGO OFICIAL DE PRODUCTOS REALES COSTQUITO (75 ARTÍCULOS)
+        ========================================================= */
         const PRODUCTS = [
+            // ==========================================
+            // ⚡ EN STOCK HOY (ENTREGA INMEDIATA)
+            // ==========================================
             {
-                id: 'prod-papas-kettle',
-                name: 'Papas Fritas Kettle Sal del Himalaya',
-                store: 'Costco',
+                id: 'paleta-magnum',
+                name: 'Paleta Helada Tipo Magnum',
                 brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 180,
-                unit: 'Bolsa gigante de 907 g',
-                stockStatus: 'stock',
-                badge: '🔥 Favoritas de Costco',
-                image: 'https://i.ibb.co/1JrDkL0b/Screenshot-2026-11-25-13-05-40.png',
-                emoji: '🥔',
-                description: 'Papas fritas estilo casero súper crujientes con un toque perfecto de sal rosa del Himalaya. ¡La bolsa enorme que a todos les encanta!',
-                keywords: ['papas', 'kettle', 'himalaya', 'sal rosa', 'botana', 'crujientes', 'sabritas', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-queso-cheddar',
-                name: 'Queso Cheddar Suave Kirkland',
                 store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 160,
-                unit: 'Bloque grande de 907 g',
-                stockStatus: 'stock',
-                badge: '🧀 Rendidor y Cremoso',
-                image: 'https://i.ibb.co/235SCBK1/Screenshot-2026-11-25-13-08-36.png',
-                emoji: '🧀',
-                description: 'Queso cheddar suave estilo americano que derrite increíble. Ideal para sándwiches, hamburguesas, nachos, pastas y desayunos.',
-                keywords: ['queso', 'cheddar', 'suave', 'lacteos', 'derretir', 'sandwich', 'hamburguesa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-cacahuate-kirkland',
-                name: 'Cacahuates Grandes Tostados y Salados',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 200,
-                unit: 'Lata gigante de 1.13 kg',
-                stockStatus: 'stock',
-                badge: '🥜 Calidad Extra Grande',
-                image: 'https://i.ibb.co/zhSG50z5/Screenshot-2026-11-25-13-12-49.png',
-                emoji: '🥜',
-                description: 'Clásica lata metálica con cacahuates Virginia súper grandes, crujientes y tostados al punto exacto de sal.',
-                keywords: ['cacahuate', 'cacahuates', 'lata', 'salados', 'tostados', 'botana', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-cacahuate-japones-mm',
-                name: 'Cacahuate Japonés Member\'s Mark',
-                store: 'Sams',
-                brand: 'Member\'s Mark',
-                department: 'snacks',
-                price: 140,
-                unit: 'Bolsa familiar rendidora',
-                stockStatus: 'stock',
-                badge: '⭐ Clásico de Sam\'s',
-                image: 'https://i.ibb.co/j9mjSNBP/Screenshot-2026-11-25-13-14-20.png',
-                emoji: '🥜',
-                description: 'Cacahuate japonés con cobertura crujiente y un ligero toque de salsa de soya. Perfecto para ver películas o compartir en familia.',
-                keywords: ['cacahuate', 'japones', 'members mark', 'sams', 'botana', 'crujiente']
-            },
-            {
-                id: 'prod-cacahuate-enchilado-mm',
-                name: 'Cacahuate Enchilado Member\'s Mark',
-                store: 'Sams',
-                brand: 'Member\'s Mark',
-                department: 'snacks',
-                price: 150,
-                unit: 'Bolsa familiar rendidora',
-                stockStatus: 'stock',
-                badge: '🌶️ Picosito Rico',
-                image: 'https://i.ibb.co/bgZx3NvZ/Screenshot-2026-11-25-13-16-47.png',
-                emoji: '🌶️',
-                description: 'Deliciosa botana enchilada con el toque justo de chile y limón. Ideal para reuniones, partidos y tardes de antojo.',
-                keywords: ['cacahuate', 'enchilado', 'picante', 'chile', 'botana', 'members mark', 'sams']
-            },
-            {
-                id: 'prod-cacahuate-mafer',
-                name: 'Cacahuate Japonés Mafer',
-                store: 'Sams',
-                brand: 'Mafer',
-                department: 'snacks',
-                price: 140,
-                unit: 'Presentación grande club',
-                stockStatus: 'stock',
-                badge: '🍿 Favorito de Todos',
-                image: 'https://i.ibb.co/d067KN9K/Screenshot-2026-11-25-13-18-55.png',
-                emoji: '🥜',
-                description: 'El auténtico cacahuate japonés Mafer en presentación grande de club para que nunca falte la botana en casa.',
-                keywords: ['cacahuate', 'mafer', 'japones', 'botana', 'sams']
-            },
-            {
-                id: 'prod-paleta-magnum',
-                name: 'Paleta Helada Tipo Magnum con Almendras',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
                 department: 'panaderia',
-                price: 25,
-                unit: 'Pieza individual',
                 stockStatus: 'stock',
-                badge: '🍦 Antojo Inmediato',
+                price: 25,
+                unit: '1 Pieza individual',
+                description: 'Deliciosa paleta de helado de vainilla cubierta con gruesa capa de chocolate con leche y trocitos de almendra.',
                 image: 'https://i.ibb.co/XrZ5fhR0/Screenshot-2026-11-25-13-34-51.png',
                 emoji: '🍦',
-                description: 'Cremoso helado de vainilla cubierto con chocolate con leche grueso y trocitos crujientes de almendra tostada.',
-                keywords: ['paleta', 'magnum', 'helado', 'nieve', 'chocolate', 'almendra', 'postre', 'kirkland', 'costco']
+                badge: '⚡ Antojo Hoy',
+                keywords: ['paleta', 'magnum', 'helado', 'chocolate', 'almendra', 'postre', 'nieve']
             },
             {
-                id: 'prod-leche-deslactosada-light',
+                id: 'leche-deslactosada-light',
                 name: 'Leche Deslactosada Light Kirkland',
-                store: 'Costco',
                 brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 30,
-                unit: 'Envase de 1 Litro',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'stock',
-                badge: '🥛 Baja en Grasa',
+                price: 30,
+                unit: '1 Litro',
+                description: 'Leche parcialmente descremada deslactosada ultrapasteurizada, adicionada con vitaminas A y D. Sin hormonas añadidas.',
                 image: 'https://i.ibb.co/NgNc81zB/Screenshot-2026-11-25-15-32-19.png',
                 emoji: '🥛',
-                description: 'Leche ultrapasteurizada parcialmente descremada, deslactosada, adicionada con vitaminas A y D. Sin hormonas añadidas.',
-                keywords: ['leche', 'deslactosada', 'light', 'baja en grasa', 'lacteos', 'kirkland', 'costco']
+                badge: '⚡ Stock Hoy',
+                keywords: ['leche', 'deslactosada', 'light', 'rosa', 'kirkland', 'litro']
             },
             {
-                id: 'prod-leche-entera',
+                id: 'leche-entera-kirkland',
                 name: 'Leche Entera Kirkland',
-                store: 'Costco',
                 brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 30,
-                unit: 'Envase de 1 Litro',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'stock',
-                badge: '🥛 Fresca y Cremosa',
+                price: 30,
+                unit: '1 Litro',
+                description: 'Leche entera ultrapasteurizada adicionada con vitaminas A y D, sin hormonas añadidas y certificación Kosher.',
                 image: 'https://i.ibb.co/GLqRmFB/Screenshot-2026-11-25-15-30-45.png',
                 emoji: '🥛',
-                description: 'Leche entera ultrapasteurizada adicionada con vitaminas A y D, Kosher y sin hormonas añadidas. Excelente sabor para café o cereal.',
-                keywords: ['leche', 'entera', 'lacteos', 'kirkland', 'costco']
+                badge: '⚡ Stock Hoy',
+                keywords: ['leche', 'entera', 'azul', 'kirkland', 'litro']
             },
             {
-                id: 'prod-leche-deslactosada',
+                id: 'leche-deslactosada-kirkland',
                 name: 'Leche Deslactosada Kirkland',
-                store: 'Costco',
                 brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 30,
-                unit: 'Envase de 1 Litro',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'stock',
-                badge: '🥛 Fácil Digestión',
+                price: 30,
+                unit: '1 Litro',
+                description: 'Leche semidescremada deslactosada ultrapasteurizada, adicionada con vitaminas A y D, reducida en grasa.',
                 image: 'https://i.ibb.co/Ld2rZFtx/Screenshot-2026-11-25-15-30-05.png',
                 emoji: '🥛',
-                description: 'Leche semidescremada deslactosada ultrapasteurizada, adicionada con vitaminas A y D. Ligera y suave para el estómago.',
-                keywords: ['leche', 'deslactosada', 'morada', 'lacteos', 'kirkland', 'costco']
+                badge: '⚡ Stock Hoy',
+                keywords: ['leche', 'deslactosada', 'morada', 'kirkland', 'litro']
             },
             {
-                id: 'prod-barra-mantequilla-113',
-                name: 'Barra de Mantequilla Sin Sal Kirkland',
-                store: 'Costco',
+                id: 'barra-mantequilla-113g',
+                name: 'Barra de Mantequilla Sin Sal',
                 brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 30,
-                unit: 'Barra individual de 113 g',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'stock',
-                badge: '🧈 Calidad Grado AA',
+                price: 30,
+                unit: '1 Barra • 113 g',
+                description: 'Mantequilla Grado AA sin sal, ideal para repostería, hot cakes y cocina diaria con auténtico sabor cremoso.',
                 image: 'https://i.ibb.co/8nCX89FC/Gemini-Generated-Image-31ctf931ctf931ct.jpg',
                 emoji: '🧈',
-                description: 'Mantequilla 100% pura de vaca sin sal, calidad Grade AA. Perfecta para repostería, hot cakes y cocina diaria sin comprar todo el paquete.',
-                keywords: ['mantequilla', 'barra', 'sin sal', '113', 'butter', 'lacteos', 'reposteria', 'kirkland', 'costco']
+                badge: '⚡ Stock Hoy',
+                keywords: ['mantequilla', 'barra', 'butter', '113', 'sin sal', 'reposteria']
             },
             {
-                id: 'prod-yoghurt-griego',
-                name: 'Yoghurt Estilo Griego Natural Kirkland',
-                store: 'Costco',
+                id: 'yoghurt-griego-natural',
+                name: 'Yoghurt Estilo Griego Natural Sin Grasa',
                 brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 100,
-                unit: 'Bote grande de 907 g',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'stock',
-                badge: '🥣 Sin Grasa • Alto en Proteína',
+                price: 100,
+                unit: 'Bote • 907 g',
+                description: 'Yoghurt griego natural sin grasa, fuente elevada de proteína y calcio, sin saborizantes ni conservadores artificiales.',
                 image: 'https://i.ibb.co/bMMkhJr5/Screenshot-2026-11-26-09-23-02.png',
                 emoji: '🥣',
-                description: 'Yoghurt griego natural sin grasa, alto en proteína y calcio, libre de gluten y sin saborizantes artificiales. Ideal con fruta o granola.',
-                keywords: ['yoghurt', 'yogurt', 'griego', 'natural', 'sin grasa', 'proteina', 'lacteos', 'kirkland', 'costco']
+                badge: '💪 Alta Proteína',
+                keywords: ['yoghurt', 'yogurt', 'griego', 'natural', 'sin grasa', 'proteina', 'desayuno']
             },
             {
-                id: 'prod-ferrero',
-                name: 'Chocolates Ferrero Rocher',
-                store: 'Costco',
-                brand: 'Ferrero Rocher',
-                department: 'panaderia',
-                price: 150,
-                unit: 'Estuche especial de regalo',
+                id: 'cacahuate-japones-mm',
+                name: "Cacahuate Japonés Member's Mark",
+                brand: "Member's Mark",
+                store: 'Sams',
+                department: 'botanas',
                 stockStatus: 'stock',
-                badge: '🍫 Listos para Regalo',
+                price: 140,
+                unit: 'Bolsa Grande',
+                description: 'Clásico cacahuate estilo japonés crujiente con cobertura sazonada, ideal para reuniones, oficina o botana diaria.',
+                image: 'https://i.ibb.co/j9mjSNBP/Screenshot-2026-11-25-13-14-20.png',
+                emoji: '🥜',
+                badge: '🔥 Favorito',
+                keywords: ['cacahuate', 'japones', 'members mark', 'sams', 'botana']
+            },
+            {
+                id: 'cacahuate-japones-mafer',
+                name: 'Cacahuate Japonés Mafer',
+                brand: 'Mafer',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'stock',
+                price: 140,
+                unit: 'Bolsa Tamaño Club',
+                description: 'El auténtico cacahuate japonés Mafer en presentación gigante, extra crujiente y perfecto para compartir.',
+                image: 'https://i.ibb.co/d067KN9K/Screenshot-2026-11-25-13-18-55.png',
+                emoji: '🥜',
+                badge: '⚡ Stock Hoy',
+                keywords: ['cacahuate', 'japones', 'mafer', 'botana']
+            },
+            {
+                id: 'cacahuate-enchilado-mm',
+                name: "Surtido Enchilado Member's Mark",
+                brand: "Member's Mark",
+                store: 'Sams',
+                department: 'botanas',
+                stockStatus: 'stock',
+                price: 150,
+                unit: 'Envase Grande',
+                description: 'Irresistible mezcla de cacahuates y botana enchilada con el toque picosito perfecto para el antojo.',
+                image: 'https://i.ibb.co/bgZx3NvZ/Screenshot-2026-11-25-13-16-47.png',
+                emoji: '🌶️',
+                badge: '🌶️ Picosito',
+                keywords: ['cacahuate', 'enchilado', 'surtido', 'picante', 'members mark', 'sams', 'botana']
+            },
+            {
+                id: 'ferrero-rocher-stock',
+                name: 'Chocolates Ferrero Rocher',
+                brand: 'Ferrero Rocher',
+                store: 'Costco',
+                department: 'panaderia',
+                stockStatus: 'stock',
+                price: 150,
+                unit: 'Caja de Regalo',
+                description: 'Exquisitos bombones de chocolate con leche, avellana entera y crujiente barquillo, listos para regalar o disfrutar hoy.',
                 image: 'https://i.ibb.co/7J8Rwj0d/Screenshot-2026-11-26-09-25-20.png',
                 emoji: '🍫',
-                description: 'Finos bombones de chocolate con leche, avellana entera tostada y barquillo crujiente. Perfectos para consentirte o regalar hoy mismo.',
-                keywords: ['ferrero', 'rocher', 'chocolate', 'chocolates', 'avellana', 'regalo', 'postre', 'dulce', 'costco']
+                badge: '🎁 Regalo Ideal',
+                keywords: ['ferrero', 'rocher', 'chocolates', 'avellana', 'regalo', 'dulce']
             },
             {
-                id: 'prod-galletas-chispas',
-                name: 'Galletas con Chispas de Chocolate (24 pzas)',
-                store: 'Costco',
+                id: 'queso-cheddar-suave',
+                name: 'Queso Cheddar Suave Kirkland',
                 brand: 'Kirkland Signature',
-                department: 'panaderia',
-                price: 220,
-                unit: 'Charola con 24 piezas (1 kg)',
-                stockStatus: 'encargo',
-                badge: '🍪 Recién Horneadas',
-                image: 'https://i.ibb.co/tMmFcq5s/Screenshot-2026-11-25-15-28-21.png',
-                emoji: '🍪',
-                description: 'Las famosas galletas suaves y cargadas de chispas de chocolate de la panadería de Costco. ¡Imposible comer solo una!',
-                keywords: ['galletas', 'chispas', 'chocolate', 'panaderia', 'postre', 'kirkland', 'costco']
+                store: 'Costco',
+                department: 'lacteos',
+                stockStatus: 'stock',
+                price: 160,
+                unit: 'Bloque Familiar',
+                description: 'Queso Cheddar suave de leche entera, cremoso y fácil de derretir. Ideal para sándwiches, pastas y botanas.',
+                image: 'https://i.ibb.co/235SCBK1/Screenshot-2026-11-25-13-08-36.png',
+                emoji: '🧀',
+                badge: '⭐ Top Ventas',
+                keywords: ['queso', 'cheddar', 'suave', 'bloque', 'barra', 'kirkland']
             },
             {
-                id: 'prod-mantequilla-ghee',
-                name: 'Mantequilla Clarificada Ghee Kirkland',
-                store: 'Costco',
+                id: 'papas-kettle',
+                name: 'Papas Fritas Kettle Sal del Himalaya',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 320,
-                unit: 'Frasco de vidrio de 765 g',
-                stockStatus: 'encargo',
-                badge: '✨ Cocina Saludable / Keto',
-                image: 'https://i.ibb.co/9HY1mJ5y/Screenshot-2026-11-25-15-26-55.png',
-                emoji: '🧈',
-                description: 'Mantequilla clarificada Ghee pura, ideal para cocinar a altas temperaturas, dietas keto y darle un sabor gourmet increíble a tus platillos.',
-                keywords: ['mantequilla', 'ghee', 'clarificada', 'keto', 'saludable', 'cocina', 'despensa', 'kirkland', 'costco']
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'stock',
+                price: 180,
+                unit: 'Bolsa Gigante • 907 g',
+                description: 'Las famosas papas crujientes estilo Kettle cocinadas con sal rosa del Himalaya. ¡Casi un kilo de pura botana!',
+                image: 'https://i.ibb.co/1JrDkL0b/Screenshot-2026-11-25-13-05-40.png',
+                emoji: '🥔',
+                badge: '🔥 Más Pedido',
+                keywords: ['papas', 'fritas', 'kettle', 'sal', 'himalaya', 'rosa', 'botana', 'bolsa gigante']
             },
             {
-                id: 'prod-aceite-coco',
-                name: 'Aceite de Coco Extra Virgen Orgánico',
-                store: 'Costco',
+                id: 'cacahuate-grande-kirkland',
+                name: 'Cacahuates Grandes Kirkland (Lata)',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 350,
-                unit: 'Bote rendidor de 2.48 L',
-                stockStatus: 'encargo',
-                badge: '🥥 Prensado en Frío • USDA Organic',
-                image: 'https://i.ibb.co/W4yjDDt4/Screenshot-2026-11-25-15-25-26.png',
-                emoji: '🥥',
-                description: 'Aceite puro de coco sin refinar, prensado en frío y certificado orgánico. Úsalo para cocinar, hornear o para cuidado personal.',
-                keywords: ['aceite', 'coco', 'organico', 'extra virgen', 'saludable', 'despensa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-cafe-tostado-medio',
-                name: 'Café en Grano Gourmet Tostado Medio (Azul)',
                 store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 370,
-                unit: 'Bolsa de 1 kg en grano',
-                stockStatus: 'encargo',
-                badge: '☕ Selección de la Casa',
-                image: 'https://i.ibb.co/S4pZyRr6/Screenshot-2026-11-25-15-24-51.png',
-                emoji: '☕',
-                description: 'Café puro en grano Selección de la Casa con tostado medio balanceado y aromático (bolsa azul). Rinde muchísimo para tus mañanas.',
-                keywords: ['cafe', 'grano', 'gourmet', 'tostado medio', 'azul', 'despensa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-cafe-tostado-frances',
-                name: 'Café en Grano Tostado Francés (Oscuro)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 380,
-                unit: 'Bolsa de 1 kg en grano',
-                stockStatus: 'encargo',
-                badge: '☕ Sabor Intenso',
-                image: 'https://i.ibb.co/KpSDchyC/Screenshot-2026-11-25-15-24-11.png',
-                emoji: '☕',
-                description: 'Café puro en grano con tostado oscuro francés (bolsa roja). Cuerpo robusto y notas intensas para los verdaderos amantes del café.',
-                keywords: ['cafe', 'grano', 'tostado frances', 'oscuro', 'rojo', 'intenso', 'despensa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-cheesecake-zarzamora',
-                name: 'Cheesecake de Zarzamora',
-                store: 'Costco',
-                brand: 'Panadería Costco',
-                department: 'panaderia',
-                price: 290,
-                unit: 'Pastel entero familiar',
-                stockStatus: 'encargo',
-                badge: '🫐 El Más Pedido',
-                image: 'https://i.ibb.co/CKMRjZWV/Screenshot-2026-11-25-15-22-30.png',
-                emoji: '🍰',
-                description: 'Cremoso pay de queso estilo Nueva York cubierto con deliciosa mermelada de zarzamora y borde de crema batida.',
-                keywords: ['cheesecake', 'pay de queso', 'zarzamora', 'pastel', 'postre', 'panaderia', 'costco']
-            },
-            {
-                id: 'prod-cheesecake-tortuga',
-                name: 'Cheesecake de Tortuga',
-                store: 'Costco',
-                brand: 'Panadería Costco',
-                department: 'panaderia',
-                price: 290,
-                unit: 'Pastel entero familiar',
-                stockStatus: 'encargo',
-                badge: '🍫 Caramelo, Chocolate y Nuez',
-                image: 'https://i.ibb.co/xtmf8jnp/Screenshot-2026-11-25-15-21-50.png',
-                emoji: '🍰',
-                description: 'Irresistible cheesecake cubierto con abundante nuez pecana, chocolate y líneas de caramelo suave. ¡Un éxito en cualquier reunión!',
-                keywords: ['cheesecake', 'tortuga', 'pay de queso', 'nuez', 'caramelo', 'chocolate', 'pastel', 'postre', 'panaderia', 'costco']
-            },
-            {
-                id: 'prod-galletas-danesas',
-                name: 'Galletas Danesas de Mantequilla (Individual)',
-                store: 'Costco',
-                brand: 'Panadería Costco',
-                department: 'panaderia',
-                price: 150,
-                unit: 'Lata individual',
-                stockStatus: 'encargo',
-                badge: '🧈 Clásicas de Mantequilla',
-                image: 'https://i.ibb.co/CpK9GXkK/Screenshot-2026-11-26-07-55-15.png',
-                emoji: '🍪',
-                description: 'Deliciosas galletas danesas tradicionales de mantequilla en su clásica lata individual. Ideales para acompañar el café o regalar.',
-                keywords: ['galletas', 'danesas', 'mantequilla', 'lata', 'individual', 'postre', 'panaderia', 'costco']
-            },
-            {
-                id: 'prod-snack-mix-hoodys',
-                name: 'Snack Mix Hoody\'s South of the Border',
-                store: 'Costco',
-                brand: 'Hoody\'s',
-                department: 'snacks',
-                price: 170,
-                unit: 'Bote grande de 737 g',
-                stockStatus: 'encargo',
-                badge: '🌶️ Mezcla Picante y Crujiente',
-                image: 'https://i.ibb.co/B2sNqL4C/Screenshot-2026-11-26-09-16-40.png',
-                emoji: '🥨',
-                description: 'Mezcla adictiva de cacahuates condimentados, maíz asado picante con limón, churritos estilo cajún y pepitas enteras de calabaza.',
-                keywords: ['snack', 'mix', 'hoodys', 'botana', 'picante', 'churritos', 'cacahuate', 'pepitas', 'costco']
-            },
-            {
-                id: 'prod-leche-evaporada-mm',
-                name: 'Leche Evaporada Member\'s Mark',
-                store: 'Sams',
-                brand: 'Member\'s Mark',
-                department: 'comida',
-                price: 60,
-                unit: 'Envase de 1 Litro',
-                stockStatus: 'encargo',
-                badge: '🍮 Ideal para Postres y Cocina',
-                image: 'https://i.ibb.co/spWGgT5C/Screenshot-2026-11-26-09-19-13.png',
-                emoji: '🥛',
-                description: 'Leche evaporada ultrapasteurizada en práctico envase de 1 litro con tapa rosca. Perfecta para cremas, flanes, pastas y café.',
-                keywords: ['leche', 'evaporada', 'members mark', 'sams', 'postres', 'cocina', 'lacteos']
-            },
-            {
-                id: 'prod-cacahuate-serrano',
-                name: 'Cacahuate Español con Chile Serrano Clap\'s',
-                store: 'Sams',
-                brand: 'Clap\'s / Member\'s Mark',
-                department: 'snacks',
-                price: 110,
-                unit: 'Bolsa con cierre resellable',
-                stockStatus: 'encargo',
-                badge: '🌶️ Con Chile Serrano Crujiente',
-                image: 'https://i.ibb.co/qMSV2HjB/Screenshot-2026-11-26-09-21-04.png',
+                department: 'botanas',
+                stockStatus: 'stock',
+                price: 200,
+                unit: 'Lata Gigante • 1.13 kg',
+                description: 'Cacahuates Virginia súper extra grandes tostados y salados en su clásica lata resellable Kirkland.',
+                image: 'https://i.ibb.co/zhSG50z5/Screenshot-2026-11-25-13-12-49.png',
                 emoji: '🥜',
-                description: 'Cacahuate español con sal de mar y rodajas de chile serrano crujiente. Botana gourmet con el nivel de picor perfecto.',
-                keywords: ['cacahuate', 'serrano', 'chile', 'claps', 'espanol', 'japones', 'members', 'botana', 'sams']
+                badge: '⭐ Clásico Club',
+                keywords: ['cacahuate', 'cacahuates', 'grandes', 'lata', 'virginia', 'kirkland', 'botana']
             },
+
+            // ==========================================
+            // 🛒 POR ENCARGO (PEDIDOS DIRECTOS A COSTCO / SAM'S)
+            // ==========================================
             {
-                id: 'prod-mantequilla-453',
-                name: 'Mantequilla Sin Sal Kirkland (453 g)',
-                store: 'Costco',
+                id: 'agua-gasificada-kirkland',
+                name: 'Agua Gasificada Kirkland (Limón, Limón Amarillo y Toronja)',
                 brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 100,
-                unit: 'Bloque de 453 g (1 lb)',
-                stockStatus: 'encargo',
-                badge: '🧈 100% Pura • Grado AA',
-                image: 'https://i.ibb.co/q3JfjswL/Gemini-Generated-Image-q30mpvq30mpvq30m.jpg',
-                emoji: '🧈',
-                description: 'Bloque grande de 453 g de mantequilla sin sal Kirkland Signature Grade AA. Excelente rendimiento para repostería y cocina.',
-                keywords: ['mantequilla', '453', 'sin sal', 'bloque', 'butter', 'lacteos', 'reposteria', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-pastel-matilda',
-                name: 'Pastel de Chocolate "Matilda"',
                 store: 'Costco',
-                brand: 'Panadería Costco',
-                department: 'panaderia',
-                price: 400,
-                unit: 'Pastel entero gigante',
-                stockStatus: 'encargo',
-                badge: '🍫 El Famoso Pastel Viral',
-                image: 'https://i.ibb.co/39KsKykr/Screenshot-2026-11-26-17-49-45.png',
-                emoji: '🎂',
-                description: 'El famosísimo pastel de chocolate súper húmedo con doble capa y betún cremoso intenso estilo Matilda. Ideal para cumpleaños y celebraciones.',
-                keywords: ['pastel', 'matilda', 'chocolate', 'torta', 'cumpleanos', 'postre', 'panaderia', 'costco']
-            },
-            {
-                id: 'prod-donitas-canela',
-                name: 'Donitas de Azúcar y Canela',
-                store: 'Costco',
-                brand: 'Panadería Costco',
-                department: 'panaderia',
-                price: 130,
-                unit: 'Caja familiar de panadería',
-                stockStatus: 'encargo',
-                badge: '🍩 Suavecitas para el Café',
-                image: 'https://i.ibb.co/Gf0gh6WT/Screenshot-2026-11-26-17-57-09.png',
-                emoji: '🍩',
-                description: 'Esponjosas mini donas espolvoreadas con azúcar y canela recién salidas de la panadería. Ideales para el desayuno, la merienda o compartir.',
-                keywords: ['donitas', 'donas', 'azucar', 'canela', 'pan', 'panaderia', 'postre', 'cafe', 'costco']
-            },
-            {
-                id: 'prod-agua-gasificada',
-                name: 'Agua Gasificada Kirkland (Limón / Toronja)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
                 department: 'despensa',
+                stockStatus: 'stock',
                 price: 20,
-                priceLabel: 'Individual (1 lata)',
+                priceLabel: '1 Lata individual',
                 boxOffer: { label: '📦 Caja con 35 latas', price: 450 },
-                unit: 'Lata 355 ml • Caja c/35 en $450',
-                stockStatus: 'encargo',
-                badge: '🫧 Sin Calorías • Sin Sodio',
+                unit: 'Lata 355 ml • Caja con 35',
+                description: 'Refrescante agua gasificada con esencias cítricas naturales, sin calorías, sin sodio y sin endulzantes.',
                 image: 'https://i.ibb.co/mr6XQLh6/Screenshot-2026-11-27-15-50-12.png',
                 emoji: '🫧',
-                description: 'Refrescante agua mineral gasificada sabores limón, limón amarillo y toronja. Sin calorías, sin sodio y sin endulzantes. Pídela suelta o por caja.',
-                keywords: ['agua', 'gasificada', 'mineral', 'limon', 'toronja', 'lata', 'caja', 'bebida', 'kirkland', 'costco']
+                badge: '🫧 Sin Calorías',
+                keywords: ['agua', 'gasificada', 'mineral', 'limon', 'toronja', 'latas', 'bebida', 'kirkland']
             },
             {
-                id: 'prod-cafe-cold-brew',
+                id: 'cafe-cold-brew-kirkland',
                 name: 'Café Cold Brew 100% Colombiano',
-                store: 'Costco',
                 brand: 'Kirkland Signature',
+                store: 'Costco',
                 department: 'despensa',
-                price: 40,
-                priceLabel: 'Individual (1 lata)',
-                boxOffer: { label: '📦 Caja con 12 latas', price: 450 },
-                unit: 'Lata 325 ml • Caja c/12 en $450',
                 stockStatus: 'encargo',
-                badge: '🧊 Listo para Tomar Frío',
+                price: 40,
+                priceLabel: '1 Lata individual',
+                boxOffer: { label: '📦 Caja con 12 latas', price: 450 },
+                unit: 'Lata 325 ml • Caja con 12',
+                description: 'Café frío listo para tomar, extraído en frío con grano 100% colombiano de sabor suave e intenso.',
                 image: 'https://i.ibb.co/gMQDvn7j/Screenshot-2026-11-27-15-53-40.png',
                 emoji: '☕',
-                description: 'Café frío Cold Brew 100% colombiano en lata listo para disfrutar bien helado. Suave, energizante y práctico. Pídelo por lata o caja de 12.',
-                keywords: ['cafe', 'cold brew', 'frio', 'colombiano', 'lata', 'caja', 'bebida', 'energia', 'kirkland', 'costco']
+                badge: '❄️ Listo para Tomar',
+                keywords: ['cafe', 'cold brew', 'colombiano', 'lata', 'frio', 'bebida', 'kirkland']
             },
             {
-                id: 'prod-ultrashine-lavavajillas',
-                name: 'UltraShine Detergente para Lavavajillas (115 Cápsulas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 350,
-                unit: 'Bote con 115 cápsulas (1.61 kg)',
+                id: 'leche-evaporada-mm',
+                name: "Leche Evaporada Member's Mark",
+                brand: "Member's Mark",
+                store: 'Sams',
+                department: 'lacteos',
                 stockStatus: 'encargo',
-                badge: '✨ 115 Pacs • Aroma Limón',
-                image: 'https://i.ibb.co/yms5dM1j/Screenshot-2026-11-27-16-02-27.png',
-                emoji: '🧼',
-                description: 'Detergente en cápsulas Platinum Performance para máquina lavavajillas con aroma cítrico a limón. No requiere prelavado y brinda 30% más poder de limpieza.',
-                keywords: ['ultrashine', 'lavavajillas', 'lava vajillas', 'trastes', 'detergente', 'capsulas', 'pacs', 'limpieza', 'hogar', 'cocina', 'kirkland', 'costco']
+                price: 60,
+                unit: 'Tetra Pak • 1 Litro',
+                description: 'Leche parcialmente descremada evaporada ultrapasteurizada con vitaminas A y D. Perfecta para postres, cremas y café.',
+                image: 'https://i.ibb.co/spWGgT5C/Screenshot-2026-11-26-09-19-13.png',
+                emoji: '🥛',
+                badge: '🍮 Para Postres',
+                keywords: ['leche', 'evaporada', 'members mark', 'sams', 'litro', 'postres']
             },
             {
-                id: 'prod-lavatrastes-liquido',
-                name: 'Lavatrastes Líquido Ultra Shine Antibacterial',
-                store: 'Costco',
+                id: 'crema-batida-espesa',
+                name: 'Auténtica Crema Batida Espesa',
                 brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 230,
-                unit: 'Garrafa de 2.66 L',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'encargo',
-                badge: '🍏 4X Poder Desengrasante',
-                image: 'https://i.ibb.co/d0Yrc6sc/Screenshot-2026-11-27-16-22-22.png',
-                emoji: '🧴',
-                description: 'Jabón líquido antibacterial para lavar trastes con aroma a manzana verde. Alto rendimiento con 4X poder desengrasante y amigable con la piel de las manos.',
-                keywords: ['lavatrastes', 'lava trastes', 'jabon', 'trastes', 'liquido', 'ultra shine', 'antibacterial', 'manzana', 'limpieza', 'hogar', 'cocina', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-croquetas-cachorro',
-                name: 'Alimento para Perro Cachorro Pollo y Arroz',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'mascotas',
-                price: 580,
-                unit: 'Costal de 9.07 kg',
-                stockStatus: 'encargo',
-                badge: '🐶 Súper Premium • 28% Proteína',
-                image: 'https://i.ibb.co/LdxgKnyS/Screenshot-2026-11-27-16-24-54.png',
-                emoji: '🐶',
-                description: 'Fórmula Súper Premium de pollo, arroz y vegetales para cachorros. Con pollo como ingrediente #1, DHA, probióticos y tamaño de croqueta optimizado para su crecimiento.',
-                keywords: ['alimento', 'croquetas', 'perro', 'cachorro', 'puppy', 'pollo', 'arroz', 'mascotas', 'perros', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-croquetas-adulto-cordero',
-                name: 'Alimento para Perro Adulto Cordero y Arroz',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'mascotas',
-                price: 1050,
-                unit: 'Costal grande de 18.1 kg',
-                stockStatus: 'encargo',
-                badge: '🐕 Súper Premium • Cordero',
-                image: 'https://i.ibb.co/pBWpMDrp/Screenshot-2026-11-27-16-27-56.png',
-                emoji: '🐕',
-                description: 'Alimento Súper Premium de cordero, arroz y vegetales para perros adultos. Con probióticos, ácidos grasos Omega, glucosamina y condroitina para sus articulaciones.',
-                keywords: ['alimento', 'croquetas', 'perro', 'adulto', 'cordero', 'arroz', 'lamb', 'mascotas', 'perros', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-croquetas-maduro-pollo',
-                name: 'Alimento para Perro Maduro Pollo y Arroz',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'mascotas',
-                price: 980,
-                unit: 'Costal grande de 18.1 kg',
-                stockStatus: 'encargo',
-                badge: '🐾 Perro Maduro • Pollo y Huevo',
-                image: 'https://i.ibb.co/mnXnt10/Screenshot-2026-11-27-16-30-22.png',
-                emoji: '🐾',
-                description: 'Fórmula Súper Premium de pollo, arroz y huevo para perros maduros. Enriquecida con probióticos, Omega, glucosamina y condroitina para salud digestiva y articular.',
-                keywords: ['alimento', 'croquetas', 'perro', 'maduro', 'mature', 'senior', 'pollo', 'arroz', 'huevo', 'mascotas', 'perros', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-natures-domain-pavo',
-                name: 'Nature\'s Domain Alimento para Perro Pavo y Camote',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'mascotas',
-                price: 1050,
-                unit: 'Costal de 15.8 kg',
-                stockStatus: 'encargo',
-                badge: '🍠 Sin Granos • Todas las Edades',
-                image: 'https://i.ibb.co/1Yxb0jdK/Screenshot-2026-11-27-16-32-57.png',
-                emoji: '🐕',
-                description: 'Alimento libre de granos (Sin Granos) elaborado con pavo y camote, ideal para perros de todas las edades y estómagos sensibles. Costal rendidor de 15.8 kg.',
-                keywords: ['natures domain', 'nature', 'alimento', 'croquetas', 'perro', 'pavo', 'camote', 'sin granos', 'grain free', 'mascotas', 'perros', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-bolsas-basura-208l',
-                name: 'Bolsas para Basura Extra Grandes 208.2 L (50 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 500,
-                unit: 'Caja con 50 bolsas de 208.2 L (55 gal)',
-                stockStatus: 'encargo',
-                badge: '🗑️ Extra Grandes • Cierre Smart-Tie',
-                image: 'https://i.ibb.co/QFMr3JwF/Screenshot-2026-11-27-16-38-09.png',
-                emoji: '🗑️',
-                description: 'Bolsas negras extra grandes y súper resistentes con práctico cierre Smart-Tie. Ideales para botes grandes, jardín, eventos o uso rudo.',
-                keywords: ['bolsas', 'basura', 'extra grandes', '208', '50', 'negras', 'limpieza', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-bolsas-basura-49l',
-                name: 'Bolsas para Basura de Cocina Flex-Tech 49.2 L (200 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 550,
-                unit: 'Caja con 200 bolsas de 49.2 L (13 gal)',
-                stockStatus: 'encargo',
-                badge: '✨ Flex-Tech • Con Cinta',
-                image: 'https://i.ibb.co/DHvhzXRw/Screenshot-2026-11-27-16-40-26.png',
-                emoji: '🗑️',
-                description: 'Las famosas bolsas blancas de cocina con cinta para sujetar, resistencia flexible, doble grosor superior y sellado antiderrames. ¡Te duran meses!',
-                keywords: ['bolsas', 'basura', 'cocina', '49', '200', 'flex tech', 'cinta', 'blancas', 'limpieza', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-bolsas-basura-37l',
-                name: 'Bolsas Transparentes para Basura 37.8 L (500 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 350,
-                unit: 'Caja con 500 bolsas de 37.8 L (10 gal)',
-                stockStatus: 'encargo',
-                badge: '🏠 500 Bolsas • Hogar y Oficina',
-                image: 'https://i.ibb.co/yc5Ktp3J/Screenshot-2026-11-27-16-41-58.png',
-                emoji: '🗑️',
-                description: 'Caja súper rendidora con 500 bolsas transparentes para botes medianos de baño, recámara, oficina o cocina.',
-                keywords: ['bolsas', 'basura', 'transparentes', '37', '500', 'oficina', 'limpieza', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-bolsas-basura-147l',
-                name: 'Bolsas para Basura 147.6 L (90 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 450,
-                unit: 'Caja con 90 bolsas de 147.6 L (39 gal)',
-                stockStatus: 'encargo',
-                badge: '💪 Uso Rudo • Cierre Smart-Tie',
-                image: 'https://i.ibb.co/C3KxrCQY/Screenshot-2026-11-27-16-44-11.png',
-                emoji: '🗑️',
-                description: 'Bolsas negras grandes de alta resistencia con cierre Smart-Tie, perfectas para patio, hojas, limpieza pesada o negocio.',
-                keywords: ['bolsas', 'basura', '147', '90', 'negras', 'jardin', 'patio', 'limpieza', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-bolsas-congelar',
-                name: 'Bolsas para Congelar Alimentos 4.5 L (192 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 400,
-                unit: 'Caja con 192 bolsas de 4.5 L',
-                stockStatus: 'encargo',
-                badge: '❄️ Doble Cierre • Sin BPA',
-                image: 'https://i.ibb.co/F4Rp1qCD/Screenshot-2026-11-27-16-45-56.png',
-                emoji: '❄️',
-                description: 'Bolsas resellables con doble cierre hermético, fáciles de abrir y llenar, libres de BPA. Ideales para congelar carnes, frutas y organizar tu refri.',
-                keywords: ['bolsas', 'congelar', 'ziploc', 'resellables', 'alimentos', '4.5', '192', 'cocina', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-cubiertos-plastico',
-                name: 'Cubiertos de Plástico Crystal Clear (360 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 400,
-                unit: 'Caja con 360 pzas (180 tenedores, 120 cucharas, 60 cuchillos)',
-                stockStatus: 'encargo',
-                badge: '🍽️ Resistentes • Tamaño Completo',
-                image: 'https://i.ibb.co/WvcnzSpm/Screenshot-2026-11-27-16-48-13.png',
-                emoji: '🍴',
-                description: 'Elegantes cubiertos desechables transparentes de alta resistencia y tamaño completo. Indispensables para fiestas, reuniones y eventos.',
-                keywords: ['cubiertos', 'plastico', 'tenedores', 'cucharas', 'cuchillos', 'desechables', '360', 'fiesta', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-papel-aluminio',
-                name: 'Papel de Aluminio Kirkland Signature (304.8 m)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'hogar',
-                price: 1150,
-                unit: 'Rollo gigante de 30.5 cm x 304.8 m',
-                stockStatus: 'encargo',
-                badge: '✨ Rollo Gigante • Súper Rendidor',
-                image: 'https://i.ibb.co/TxNyGXmc/Screenshot-2026-11-27-16-51-01.png',
-                emoji: '🥈',
-                description: 'El legendario rollo gigante de papel aluminio de 304.8 metros. Súper resistente para hornear, asar, envolver alimentos o uso en cocina y negocio.',
-                keywords: ['papel', 'aluminio', 'rollo', '304', 'cocina', 'hornear', 'hogar', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-quinoa-organica',
-                name: 'Quinoa Orgánica Kirkland Signature',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 250,
-                unit: 'Bolsa resellable de 2.04 kg',
-                stockStatus: 'encargo',
-                badge: '🌾 USDA Organic • 2.04 kg',
-                image: 'https://i.ibb.co/j9nWQX65/Screenshot-2026-11-27-16-53-41.png',
-                emoji: '🌾',
-                description: 'Quinoa orgánica certificada de agricultores andinos, rica en proteína vegetal y fibra. Presentación rendidora de 2.04 kg para ensaladas y guarniciones.',
-                keywords: ['quinoa', 'organica', 'grano', 'saludable', 'proteina', 'despensa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-queso-americano-amarillo',
-                name: 'Queso Amarillo Americano en Rebanadas (72 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 220,
-                unit: 'Paquete con 72 rebanadas (1.36 kg)',
-                stockStatus: 'encargo',
-                badge: '🧀 72 Rebanadas • 1.36 kg',
-                image: 'https://i.ibb.co/5hxwXC9Q/Screenshot-2026-11-27-16-56-39.png',
-                emoji: '🧀',
-                description: 'Queso procesado americano pasteurizado de leche entera de vaca en 72 rebanadas. Funde espectacular en hamburguesas, sándwiches y sincronizadas.',
-                keywords: ['queso', 'amarillo', 'americano', 'rebanadas', '72', 'hamburguesa', 'sandwich', 'lacteos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-queso-suizo-americano',
-                name: 'Queso Tipo Suizo Americano en Rebanadas (72 pzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 220,
-                unit: 'Paquete con 72 rebanadas (1.36 kg)',
-                stockStatus: 'encargo',
-                badge: '🧀 Suizo-Americano • 72 pzas',
-                image: 'https://i.ibb.co/0yzyZ1q8/Screenshot-2026-11-27-16-58-33.png',
-                emoji: '🧀',
-                description: 'Delicioso queso blanco procesado tipo suizo-americano de sabor suave y cremoso. Presentación de 72 rebanadas (1.36 kg) ideal para toda la semana.',
-                keywords: ['queso', 'suizo', 'americano', 'blanco', 'rebanadas', '72', 'sandwich', 'lacteos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-queso-monterey-jack',
-                name: 'Barra de Queso Monterey Jack Kirkland',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 320,
-                unit: 'Barra gigante de 2.27 kg',
-                stockStatus: 'encargo',
-                badge: '🧀 Barra 2.27 kg • Natural',
-                image: 'https://i.ibb.co/MDqpsTY5/Screenshot-2026-11-27-17-00-15.png',
-                emoji: '🧀',
-                description: 'Barra grande de queso Monterey Jack elaborado con leche entera de vaca e ingredientes naturales. Súper rendidor y perfecto para quesadillas, gratinar o rebanar.',
-                keywords: ['queso', 'monterey', 'jack', 'barra', 'bloque', 'gratinar', 'quesadillas', 'lacteos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-queso-mozzarella-rallado',
-                name: 'Queso Mozzarella Rallado Kirkland',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
-                price: 380,
-                unit: 'Bolsa gigante de 2.26 kg',
-                stockStatus: 'encargo',
-                badge: '🧀 Rallado • Listo para Gratinar',
-                image: 'https://i.ibb.co/TM0SJYVs/Screenshot-2026-11-27-17-02-19.png',
-                emoji: '🧀',
-                description: 'Bolsa rendidora de 2.26 kg de queso mozzarella rallado de excelente fundido. Ideal para pizzas caseras, pastas, lasaña, chilaquiles y molletes.',
-                keywords: ['queso', 'mozzarella', 'mozarella', 'rallado', 'pizza', 'gratinar', 'lacteos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-crema-batida-espesa',
-                name: 'Crema Batida Espesa Kirkland Signature',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
                 price: 80,
-                priceLabel: 'Individual (1 lata)',
-                boxOffer: { label: '📦 Paquete de 3 latas', price: 225 },
-                unit: 'Lata 425 g • Paquete c/3 en $225',
-                stockStatus: 'encargo',
-                badge: '🍓 Auténtica • Grado A',
+                priceLabel: '1 Lata (425 g)',
+                boxOffer: { label: '📦 Paquete de 3', price: 225 },
+                unit: 'Lata 425 g • Pack de 3 (1.275 kg)',
+                description: 'Auténtica crema batida espesa endulzada y pasteurizada, ideal para fresas, malteadas, hot cakes y postres.',
                 image: 'https://i.ibb.co/CKtTqVKM/Screenshot-2026-11-27-17-04-17.png',
-                emoji: '🍦',
-                description: 'Auténtica crema batida espesa endulzada y pasteurizada de crema real. El toque perfecto para fresas, hot cakes, waffles, frappés y postres.',
-                keywords: ['crema', 'batida', 'espesa', 'chantilly', 'postres', 'fresas', 'waffles', 'lacteos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-pizza-coliflor-suprema',
-                name: 'Pizza Suprema con Masa de Coliflor (2 Pizzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'congelados',
-                price: 320,
-                unit: 'Paquete con 2 pizzas (1.10 kg total)',
-                stockStatus: 'encargo',
-                badge: '🍕 Sin Gluten • 2 Pizzas',
-                image: 'https://i.ibb.co/LDBDJ6cd/Screenshot-2026-11-27-17-07-49.png',
-                emoji: '🍕',
-                description: 'Deliciosa pizza receta suprema con pepperoni, salchicha, vegetales asados y 3 quesos sobre base crujiente de coliflor certificada sin gluten.',
-                keywords: ['pizza', 'suprema', 'coliflor', 'sin gluten', 'gluten free', 'congelados', 'cena', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-pizza-pepperoni-4pack',
-                name: 'Pizza de Pepperoni Masa Delgada (4 Pizzas)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'congelados',
-                price: 400,
-                unit: 'Paquete con 4 pizzas (2.16 kg total)',
-                stockStatus: 'encargo',
-                badge: '🍕 4 Pack • 100% Queso Real',
-                image: 'https://i.ibb.co/R4yXMZDf/Screenshot-2026-11-27-17-10-11.png',
-                emoji: '🍕',
-                description: 'Paquete familiar con 4 pizzas congeladas de pepperoni con masa delgada y crujiente, elaboradas con 100% queso real. Listas al horno en minutos.',
-                keywords: ['pizza', 'pepperoni', 'masa delgada', 'thin crust', '4 pack', 'congelados', 'cena', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-fresas-grado-a',
-                name: 'Fresas Enteras Congeladas Grado "A"',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'congelados',
-                price: 280,
-                unit: 'Bolsa grande de 2.72 kg (6 lb)',
-                stockStatus: 'encargo',
-                badge: '🍓 Grado A Fancy • Sin Conservadores',
-                image: 'https://i.ibb.co/h1fVPFny/Screenshot-2026-11-27-17-15-59.png',
                 emoji: '🍓',
-                description: 'Fresas seleccionadas Grado A congeladas individualmente sin conservadores. Ideales para licuados, smoothies, postres y repostería.',
-                keywords: ['fresas', 'grado a', 'congeladas', 'fruta', 'smoothie', 'licuado', 'congelados', 'kirkland', 'costco']
+                badge: '🍓 Súper Cremosa',
+                keywords: ['crema', 'batida', 'espesa', 'spray', 'postres', 'fresas', 'kirkland']
             },
             {
-                id: 'prod-mezcla-tres-moras',
-                name: 'Mezcla de Tres Moras (Frambuesa, Mora Azul y Zarzamora)',
-                store: 'Costco',
+                id: 'mantequilla-453g',
+                name: 'Mantequilla Sin Sal 453 g',
                 brand: 'Kirkland Signature',
-                department: 'congelados',
-                price: 300,
-                unit: 'Bolsa familiar congelada',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'encargo',
-                badge: '🫐 Fuente de Vitamina C y Fibra',
-                image: 'https://i.ibb.co/5hW9zLLS/Screenshot-2026-11-27-17-17-42.png',
-                emoji: '🫐',
-                description: 'Deliciosa mezcla congelada de frambuesas, moras azules y zarzamoras listas para tus licuados, bowls de yoghurt, avena o repostería.',
-                keywords: ['mezcla', 'tres moras', 'frambuesa', 'mora', 'zarzamora', 'frutos rojos', 'berries', 'congelados', 'kirkland', 'costco']
+                price: 100,
+                unit: 'Bloque • 453 g (1 lb)',
+                description: 'Mantequilla pura Grado AA sin sal en presentación grande de 453 g, favorita de reposteros y amantes de la cocina.',
+                image: 'https://i.ibb.co/q3JfjswL/Gemini-Generated-Image-q30mpvq30mpvq30m.jpg',
+                emoji: '🧈',
+                badge: '🍰 Repostería',
+                keywords: ['mantequilla', 'butter', '453', 'grande', 'sin sal', 'reposteria']
             },
             {
-                id: 'prod-moras-azules-organicas',
-                name: 'Moras Azules Orgánicas Congeladas',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'congelados',
-                price: 250,
-                unit: 'Bolsa de 1.36 kg',
+                id: 'cacahuate-serrano-claps',
+                name: "Cacahuate Español con Chile Serrano Clap's",
+                brand: "Clap's / Member's Mark",
+                store: 'Sams',
+                department: 'botanas',
                 stockStatus: 'encargo',
-                badge: '🫐 USDA Organic • Grado A',
-                image: 'https://i.ibb.co/RG3ZBvyq/Screenshot-2026-11-27-17-19-35.png',
-                emoji: '🫐',
-                description: 'Moras azules (blueberries) orgánicas grado A sin conservadores, congeladas rápidamente para conservar todo su sabor y antioxidantes.',
-                keywords: ['moras azules', 'blueberries', 'organicas', 'congeladas', 'fruta', 'antioxidantes', 'congelados', 'kirkland', 'costco']
+                price: 110,
+                unit: 'Bolsa Resellable',
+                description: 'Cacahuate español tostado con sal de mar y crujientes rodajas de chile serrano. Vegano y súper adictivo.',
+                image: 'https://i.ibb.co/qMSV2HjB/Screenshot-2026-11-26-09-21-04.png',
+                emoji: '🌶️',
+                badge: '🌶️ Chile Serrano',
+                keywords: ['cacahuate', 'serrano', 'chile', 'claps', 'espanol', 'sams', 'members', 'botana']
             },
             {
-                id: 'prod-helado-vainilla-189l',
-                name: 'Helado de Crema Sabor Vainilla Kirkland',
+                id: 'donitas-azucar-canela',
+                name: 'Donitas de Azúcar y Canela',
+                brand: 'Panadería Costco',
                 store: 'Costco',
-                brand: 'Kirkland Signature',
                 department: 'panaderia',
-                price: 200,
-                unit: 'Bote grande de 1.89 L (1.7 kg)',
                 stockStatus: 'encargo',
-                badge: '🍨 Súper Cremoso • Extracto de Vainilla',
+                price: 130,
+                unit: 'Charola Familiar',
+                description: 'Suaves y esponjosas mini donitas recién horneadas espolvoreadas con azúcar y canela. ¡Perfectas con café!',
+                image: 'https://i.ibb.co/Gf0gh6WT/Screenshot-2026-11-26-17-57-09.png',
+                emoji: '🍩',
+                badge: '🍩 Panadería Club',
+                keywords: ['donitas', 'donas', 'azucar', 'canela', 'pan', 'panaderia', 'costco']
+            },
+            {
+                id: 'galletas-danesas-individual',
+                name: 'Galletas Danesas de Mantequilla',
+                brand: 'Kirkland / Importadas',
+                store: 'Costco',
+                department: 'panaderia',
+                stockStatus: 'stock',
+                price: 150,
+                unit: 'Presentación Individual',
+                description: 'Clásicas galletas danesas horneadas con auténtica mantequilla, textura crujiente y sabor inigualable.',
+                image: 'https://i.ibb.co/CpK9GXkK/Screenshot-2026-11-26-07-55-15.png',
+                emoji: '🍪',
+                badge: '🧈 Mantequilla',
+                keywords: ['galletas', 'danesas', 'mantequilla', 'individual', 'postre']
+            },
+            {
+                id: 'snack-mix-hoodys',
+                name: "Snack Mix Hoody's South of the Border",
+                brand: "Hoody's",
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 170,
+                unit: 'Bote Gigante • 737 g',
+                description: 'Cacahuates condimentados, maíz asado picante con limón, churritos estilo cajún, ajonjolí y pepitas enteras de calabaza.',
+                image: 'https://i.ibb.co/B2sNqL4C/Screenshot-2026-11-26-09-16-40.png',
+                emoji: '🥨',
+                badge: '🔥 Mezcla Picante',
+                keywords: ['snack', 'mix', 'hoodys', 'botana', 'churritos', 'pepitas', 'picante']
+            },
+            {
+                id: 'helado-vainilla-kirkland',
+                name: 'Helado de Crema Sabor Vainilla',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'panaderia',
+                stockStatus: 'encargo',
+                price: 200,
+                unit: 'Bote • 1.89 L (1.7 kg)',
+                description: 'Famoso helado súper cremoso elaborado con extracto de vainilla natural. Rinde muchísimo y sabe espectacular.',
                 image: 'https://i.ibb.co/b9rVGnz/Screenshot-2026-11-27-17-36-50.png',
                 emoji: '🍨',
-                description: 'El famoso helado súper cremoso de vainilla Kirkland elaborado con extracto natural de vainilla. Ideal solo, con fruta o acompañando un pastel.',
-                keywords: ['helado', 'nieve', 'vainilla', 'bote', '1.89', 'postre', 'congelados', 'kirkland', 'costco']
+                badge: '🍨 Súper Cremoso',
+                keywords: ['helado', 'vainilla', 'nieve', 'bote', 'postre', 'kirkland']
             },
             {
-                id: 'prod-almendras-rebanadas',
-                name: 'Almendras Rebanadas de California',
-                store: 'Costco',
-                brand: 'California\'s Natural Delight',
-                department: 'despensa',
-                price: 270,
-                unit: 'Bolsa resellable de 907 g',
-                stockStatus: 'encargo',
-                badge: '🌰 Cultivadas en California',
-                image: 'https://i.ibb.co/cXcbqxyK/Screenshot-2026-11-27-17-21-42.png',
-                emoji: '🌰',
-                description: 'Almendras finamente rebanadas cultivadas en California en práctico empaque resellable. Perfectas para ensaladas, avena, yoghurt y repostería.',
-                keywords: ['almendras', 'rebanadas', 'fileteadas', 'frutos secos', 'ensalada', 'reposteria', 'despensa', 'costco']
-            },
-            {
-                id: 'prod-pinones-organicos',
-                name: 'Piñones Orgánicos Kirkland Signature',
-                store: 'Costco',
+                id: 'galletas-chispas-chocolate',
+                name: 'Galletas con Chispas de Chocolate',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 660,
-                unit: 'Bolsa resellable de 680 g (1.5 lb)',
+                store: 'Costco',
+                department: 'panaderia',
                 stockStatus: 'encargo',
-                badge: '🌲 USDA Organic • Calidad Gourmet',
-                image: 'https://i.ibb.co/Kz5HFHxB/Screenshot-2026-11-27-17-23-29.png',
-                emoji: '🌰',
-                description: 'Piñones blancos orgánicos certificados de calidad gourmet. Ideales para preparar pesto casero, pastas, ensaladas y platillos especiales.',
-                keywords: ['pinones', 'piñones', 'pine nuts', 'organicos', 'pesto', 'pasta', 'ensalada', 'frutos secos', 'despensa', 'kirkland', 'costco']
+                price: 220,
+                unit: 'Charola con 24 pzas • 1 kg',
+                description: 'Las icónicas galletas suaves de panadería Costco cargadas de chispas de chocolate semiamargo.',
+                image: 'https://i.ibb.co/tMmFcq5s/Screenshot-2026-11-25-15-28-21.png',
+                emoji: '🍪',
+                badge: '🍪 24 Piezas',
+                keywords: ['galletas', 'galleta', 'chispas', 'chocolate', 'panaderia', 'costco']
             },
             {
-                id: 'prod-harina-hotcakes-krusteaz',
-                name: 'Harina Preparada para Hot Cakes Krusteaz',
+                id: 'queso-amarillo-americano',
+                name: 'Queso Amarillo Americano en Rebanadas',
+                brand: 'Kirkland Signature',
                 store: 'Costco',
-                brand: 'Krusteaz',
-                department: 'despensa',
-                price: 220,
-                unit: 'Bolsa gigante de 4.5 kg',
+                department: 'lacteos',
                 stockStatus: 'encargo',
-                badge: '🥞 Solo Añade Agua • Esponjosos',
+                price: 220,
+                unit: '72 Rebanadas • 1.36 kg',
+                description: 'Queso americano pasteurizado de leche entera de vaca en 72 prácticas rebanadas para hamburguesas y sándwiches.',
+                image: 'https://i.ibb.co/5hxwXC9Q/Screenshot-2026-11-27-16-56-39.png',
+                emoji: '🧀',
+                badge: '🍔 72 Rebanadas',
+                keywords: ['queso', 'amarillo', 'americano', 'rebanadas', 'hamburguesa', 'sandwich']
+            },
+            {
+                id: 'queso-suizo-americano',
+                name: 'Queso Tipo Suizo Americano en Rebanadas',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'lacteos',
+                stockStatus: 'encargo',
+                price: 220,
+                unit: '72 Rebanadas • 1.36 kg',
+                description: 'Queso blanco tipo suizo americano pasteurizado en 72 rebanadas de sabor suave y gran derretido.',
+                image: 'https://i.ibb.co/0yzyZ1q8/Screenshot-2026-11-27-16-58-33.png',
+                emoji: '🧀',
+                badge: '🥪 72 Rebanadas',
+                keywords: ['queso', 'suizo', 'americano', 'blanco', 'rebanadas', 'sandwich']
+            },
+            {
+                id: 'harina-hot-cakes-krusteaz',
+                name: 'Harina para Hot Cakes Krusteaz',
+                brand: 'Krusteaz',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 220,
+                unit: 'Bolsa Gigante • 4.5 kg',
+                description: 'Harina preparada con suero de mantequilla para hot cakes ligeros y esponjosos: ¡solo agrega agua!',
                 image: 'https://i.ibb.co/PZ9r5PwQ/Screenshot-2026-11-27-17-39-09.png',
                 emoji: '🥞',
-                description: 'La famosa harina Krusteaz hecha con suero de mantequilla para unos hot cakes ligeros y súper esponjosos. Solo agrega agua y ¡listo!',
-                keywords: ['harina', 'hot cakes', 'hotcakes', 'pancakes', 'krusteaz', 'desayuno', 'despensa', 'costco']
+                badge: '🥞 Solo Agrega Agua',
+                keywords: ['harina', 'hot cakes', 'hotcakes', 'pancakes', 'krusteaz', 'desayuno']
             },
             {
-                id: 'prod-harina-almendra',
-                name: 'Harina de Almendra Blanqueada Molido Fino',
-                store: 'Costco',
+                id: 'lavatrastes-liquido-kirkland',
+                name: 'Lavatrastes Líquido Ultra Shine Antibacterial',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 400,
-                unit: 'Bolsa resellable de 1.36 kg',
+                store: 'Costco',
+                department: 'hogar',
                 stockStatus: 'encargo',
-                badge: '🌾 Sin Gluten • Keto • Molido Fino',
-                image: 'https://i.ibb.co/WN9zBCWJ/Screenshot-2026-11-27-17-40-49.png',
+                price: 230,
+                unit: 'Garrafa • 2.66 L',
+                description: 'Jabón líquido para trastes con 4X poder desengrasante, aroma manzana verde y fórmula amigable con la piel de tus manos.',
+                image: 'https://i.ibb.co/d0Yrc6sc/Screenshot-2026-11-27-16-22-22.png',
+                emoji: '🍏',
+                badge: '✨ 4X Desengrasante',
+                keywords: ['lavatrastes', 'jabon', 'trastes', 'liquido', 'manzana', 'limpieza', 'hogar']
+            },
+            {
+                id: 'quinoa-organica-kirkland',
+                name: 'Quinoa Orgánica Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 250,
+                unit: 'Bolsa Resellable • 2.04 kg',
+                description: 'Quinoa orgánica certificada USDA de agricultores andinos, prelavada y lista para cocinar ensaladas y guarniciones.',
+                image: 'https://i.ibb.co/j9nWQX65/Screenshot-2026-11-27-16-53-41.png',
                 emoji: '🌾',
-                description: 'Harina de almendra blanqueada de California con molido extra fino, certificada libre de gluten y rica en proteína y fibra. Ideal para repostería saludable y keto.',
-                keywords: ['harina', 'almendra', 'blanqueada', 'keto', 'sin gluten', 'gluten free', 'reposteria', 'saludable', 'despensa', 'kirkland', 'costco']
+                badge: '🌿 USDA Orgánica',
+                keywords: ['quinoa', 'organica', 'grano', 'saludable', 'despensa', 'costco']
             },
             {
-                id: 'prod-nuez-pecana-mitades',
-                name: 'Nuez Pecana en Mitades Kirkland',
-                store: 'Costco',
+                id: 'moras-azules-organicas',
+                name: 'Moras Azules Orgánicas Congeladas',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 350,
-                unit: 'Bolsa de 908 g',
+                store: 'Costco',
+                department: 'congelados',
                 stockStatus: 'encargo',
-                badge: '🌰 Mitades Enteras • Frescas',
-                image: 'https://i.ibb.co/hFC2mnvW/Screenshot-2026-11-27-17-42-13.png',
+                price: 250,
+                unit: 'Bolsa • 1.36 kg',
+                description: 'Blueberries orgánicas Grado A congeladas individualmente sin conservadores. Ideales para smoothies, avena y repostería.',
+                image: 'https://i.ibb.co/RG3ZBvyq/Screenshot-2026-11-27-17-19-35.png',
+                emoji: '🫐',
+                badge: '🫐 Orgánicas',
+                keywords: ['moras', 'azules', 'blueberries', 'organicas', 'fruta', 'congelada', 'licuados']
+            },
+            {
+                id: 'enjambre-nueces-almendras-pepitas',
+                name: 'Enjambres de Nueces de la India, Almendras y Pepitas',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 250,
+                unit: 'Bolsa • 567 g',
+                description: 'Crujientes enjambres elaborados con 50% nuez de la india, almendras y pepitas de calabaza ligeramente endulzados.',
+                image: 'https://i.ibb.co/D6wSZhS/Screenshot-2026-11-27-19-04-53.png',
+                emoji: '🥜',
+                badge: '✨ Snack Crujiente',
+                keywords: ['enjambre', 'enjambres', 'nueces', 'almendras', 'pepitas', 'calabaza', 'india', 'botana']
+            },
+            {
+                id: 'almendras-rebanadas-907g',
+                name: "Almendras Rebanadas California's Natural Delight",
+                brand: "California's Natural Delight",
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 270,
+                unit: 'Bolsa Resellable • 907 g',
+                description: 'Almendras finamente fileteadas cultivadas en California, perfectas para ensaladas, postres, panadería y desayunos.',
+                image: 'https://i.ibb.co/cXcbqxyK/Screenshot-2026-11-27-17-21-42.png',
                 emoji: '🌰',
-                description: 'Nuez pecana seleccionada en mitades enteras de gran sabor y frescura. Perfecta para ensaladas, pays, galletas, brownies o como snack saludable.',
-                keywords: ['nuez', 'pecana', 'mitades', 'frutos secos', 'reposteria', 'ensalada', 'botana', 'despensa', 'kirkland', 'costco']
+                badge: '🥗 Fileteadas',
+                keywords: ['almendras', 'rebanadas', 'fileteadas', 'california', 'despensa', 'reposteria']
             },
             {
-                id: 'prod-nuez-castilla',
-                name: 'Nuez de Castilla Kirkland Signature',
-                store: 'Costco',
+                id: 'fresas-grado-a',
+                name: 'Fresas Congeladas Grado "A" Fancy',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 280,
-                unit: 'Bolsa grande de 1.36 kg',
+                store: 'Costco',
+                department: 'congelados',
                 stockStatus: 'encargo',
-                badge: '🌰 1.36 kg • Rica en Omega-3',
+                price: 280,
+                unit: 'Bolsa Gigante • 2.72 kg',
+                description: 'Fresas enteras seleccionadas Grado A sin conservadores, congeladas rápidamente para conservar su sabor natural.',
+                image: 'https://i.ibb.co/h1fVPFny/Screenshot-2026-11-27-17-15-59.png',
+                emoji: '🍓',
+                badge: '🍓 2.72 kg',
+                keywords: ['fresas', 'grado a', 'congeladas', 'fruta', 'smoothies', 'licuados']
+            },
+            {
+                id: 'nuez-de-castilla',
+                name: 'Nuez de Castilla Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 280,
+                unit: 'Bolsa • 1.36 kg',
+                description: 'Nuez de Castilla seleccionada de alta frescura, ideal para chiles en nogada, ensaladas, panqués y snacks saludables.',
                 image: 'https://i.ibb.co/XrvC6Qw8/Screenshot-2026-11-27-17-43-52.png',
                 emoji: '🌰',
-                description: 'Bolsa rendidora de 1.36 kg de nuez de Castilla fresca y crujiente. Ideal para cocina tradicional, panadería, ensaladas y snacks diarios.',
-                keywords: ['nuez', 'castilla', 'walnuts', 'frutos secos', 'omega', 'reposteria', 'ensalada', 'despensa', 'kirkland', 'costco']
+                badge: '🌿 1.36 kg',
+                keywords: ['nuez', 'castilla', 'nueces', 'nogada', 'despensa', 'kirkland']
             },
             {
-                id: 'prod-aceite-oliva-espanol-2l',
-                name: 'Aceite de Oliva Extra Virgen Orgánico Español (2 L)',
-                store: 'Costco',
+                id: 'guacamole-organico-kirkland',
+                name: 'Guacamole Orgánico en Vasitos',
                 brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 350,
-                unit: 'Botella grande de 2 Litros',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'encargo',
-                badge: '🫒 Extraído en Frío • Orgánico',
-                image: 'https://i.ibb.co/tPKLw8Sw/Screenshot-2026-11-27-17-46-31.png',
-                emoji: '🫒',
-                description: 'Aceite comestible puro de oliva extra virgen orgánico de origen español, extraído en frío. Gran rendimiento de 2 litros para cocinar y aderezar.',
-                keywords: ['aceite', 'oliva', 'extra virgen', 'organico', 'espanol', '2l', 'cocina', 'saludable', 'despensa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-aceite-oliva-terra-di-bari',
-                name: 'Aceite de Oliva Extra Virgen Terra di Bari Bitonto D.O.P.',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'despensa',
-                price: 300,
-                unit: 'Botella de vidrio de 1 Litro',
-                stockStatus: 'encargo',
-                badge: '🇮🇹 Producto de Italia • D.O.P.',
-                image: 'https://i.ibb.co/RGtt8MV3/Screenshot-2026-11-27-17-48-09.png',
-                emoji: '🫒',
-                description: 'Aceite de oliva extra virgen orgánico italiano con Denominación de Origen Protegida (Terra di Bari Bitonto) y acidez máxima de 0.5%. Ideal para ensaladas y platillos gourmet.',
-                keywords: ['aceite', 'oliva', 'extra virgen', 'organico', 'italiano', 'italia', 'terra di bari', 'bitonto', 'dop', '1l', 'despensa', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-guacamole-organico',
-                name: 'Guacamole Orgánico Kirkland (16 Vasitos)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'comida',
                 price: 280,
-                unit: 'Caja con 16 vasitos de 71 g c/u (1.13 kg)',
-                stockStatus: 'encargo',
-                badge: '🥑 USDA Organic • Aguacate Hass',
+                unit: '16 Vasitos de 71 g • 1.13 kg',
+                description: 'Guacamole chunky elaborado con aguacates Hass orgánicos en 16 porciones individuales siempre frescas y sin oxidarse.',
                 image: 'https://i.ibb.co/LwDD6fJ/Screenshot-2026-11-27-18-44-22.png',
                 emoji: '🥑',
-                description: 'Guacamole estilo casero elaborado con aguacates Hass orgánicos, sin colorantes ni saborizantes artificiales y libre de gluten. Prácticas porciones individuales siempre frescas.',
-                keywords: ['guacamole', 'organico', 'aguacate', 'hass', 'vasitos', 'dip', 'botana', 'frescos', 'kirkland', 'costco']
+                badge: '🥑 16 Porciones',
+                keywords: ['guacamole', 'aguacate', 'organico', 'vasitos', 'porciones', 'fresco']
             },
             {
-                id: 'prod-chocolates-belgas-finos',
-                name: 'Chocolates Belgas Finos Surtidos (570 g)',
+                id: 'cheesecake-zarzamora',
+                name: 'Cheesecake de Zarzamora',
+                brand: 'Panadería Costco',
                 store: 'Costco',
-                brand: 'Selección Costco',
                 department: 'panaderia',
-                price: 500,
-                unit: '1 paquete de regalo de 570 g',
                 stockStatus: 'encargo',
-                badge: '🎁 Presentación de Regalo',
-                image: 'https://i.ibb.co/Kj4fKw13/Screenshot-2026-11-27-18-47-49.png',
-                emoji: '🍫',
-                description: 'Elegante surtido de finos chocolates rellenos belgas (chocolate con leche, amargo y blanco) en bolsa de regalo con moño dorado. Ideal para obsequiar o compartir.',
-                keywords: ['chocolates', 'belgas', 'finos', 'regalo', 'surtido', 'dulces', 'postre', '570', 'costco']
-            },
-            {
-                id: 'prod-pasas-chocolate',
-                name: 'Pasas Cubiertas de Chocolate con Leche (1.53 kg)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 450,
-                unit: 'Bote gigante de 1.53 kg',
-                stockStatus: 'encargo',
-                badge: '🍇 Chocolate con Leche • 1.53 kg',
-                image: 'https://i.ibb.co/6cmBT98x/Screenshot-2026-11-27-18-50-26.png',
-                emoji: '🍫',
-                description: 'Clásico bote rendidor de jugosas pasas cubiertas con cremoso chocolate con leche. El snack dulce perfecto para tener en casa o la oficina.',
-                keywords: ['pasas', 'pasitas', 'chocolate', 'cubiertas', 'dulce', 'botana', 'snack', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-enjambres-smores',
-                name: 'Enjambres de S\'mores con Caramelo',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
                 price: 300,
-                unit: 'Bolsa resellable de 748 g',
+                unit: 'Pastel Completo Familiar',
+                description: 'El famoso cheesecake cremoso estilo Nueva York cubierto con deliciosa mermelada de zarzamora y crema batida.',
+                image: 'https://i.ibb.co/CKMRjZWV/Screenshot-2026-11-25-15-22-30.png',
+                emoji: '🍰',
+                badge: '⭐ Clásico Costco',
+                keywords: ['cheesecake', 'cheescake', 'zarzamora', 'pastel', 'pay', 'postre', 'costco']
+            },
+            {
+                id: 'cheesecake-tortuga',
+                name: 'Cheesecake de Tortuga',
+                brand: 'Panadería Costco',
+                store: 'Costco',
+                department: 'panaderia',
                 stockStatus: 'encargo',
-                badge: '🔥 Galleta, Malvavisco y Caramelo',
+                price: 300,
+                unit: 'Pastel Completo Familiar',
+                description: 'Cremoso cheesecake cubierto de chocolate, caramelo y abundante nuez picada. ¡Un éxito seguro en cualquier reunión!',
+                image: 'https://i.ibb.co/xtmf8jnp/Screenshot-2026-11-25-15-21-50.png',
+                emoji: '🍰',
+                badge: '🔥 Favorito',
+                keywords: ['cheesecake', 'cheescake', 'tortuga', 'caramelo', 'nuez', 'chocolate', 'pastel', 'postre']
+            },
+            {
+                id: 'mezcla-tres-moras',
+                name: 'Mezcla de Tres Moras Congeladas',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'congelados',
+                stockStatus: 'encargo',
+                price: 300,
+                unit: 'Bolsa Familiar',
+                description: 'Combinación de frambuesas, moras azules y zarzamoras congeladas. Fuente natural de vitamina C y fibra para licuados.',
+                image: 'https://i.ibb.co/5hW9zLLS/Screenshot-2026-11-27-17-17-42.png',
+                emoji: '🫐',
+                badge: '🥤 Para Licuados',
+                keywords: ['mezcla', 'moras', 'frambuesa', 'zarzamora', 'frutos rojos', 'congelados', 'berries']
+            },
+            {
+                id: 'aceite-oliva-italiano-dop',
+                name: 'Aceite de Oliva Extra Virgen Orgánico Terra di Bari D.O.P.',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 300,
+                unit: 'Botella de Vidrio • 1 Litro',
+                description: 'Aceite de oliva extra virgen orgánico producto de Italia con Denominación de Origen Protegida y acidez máxima de 0.5%.',
+                image: 'https://i.ibb.co/RGtt8MV3/Screenshot-2026-11-27-17-48-09.png',
+                emoji: '🫒',
+                badge: '🇮🇹 Origen Italia',
+                keywords: ['aceite', 'oliva', 'extra virgen', 'italiano', 'terra di bari', 'bitonto', 'dop', 'organico']
+            },
+            {
+                id: 'enjambres-smores-caramelo',
+                name: "Enjambres de S'mores con Caramelo",
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 300,
+                unit: 'Bolsa • 748 g',
+                description: 'Irresistible mezcla de chocolate con leche, caramelo cocinado en caldero, galleta graham y suave malvavisco.',
                 image: 'https://i.ibb.co/6crSfvGY/Screenshot-2026-11-27-18-52-20.png',
                 emoji: '🍫',
-                description: 'Irresistibles enjambres de galleta graham crujiente, malvavisco suave y caramelo cocinado en caldero cubiertos de delicioso chocolate con leche.',
-                keywords: ['enjambres', 'smores', 's\'mores', 'caramelo', 'malvavisco', 'chocolate', 'galleta', 'botana', 'dulce', 'kirkland', 'costco']
+                badge: '🔥 Súper Adictivos',
+                keywords: ['enjambres', 'smores', 'caramelo', 'chocolate', 'malvavisco', 'galleta', 'dulce']
             },
             {
-                id: 'prod-enjambres-macadamia',
-                name: 'Enjambres de Macadamia y Chocolate con Leche (907 g)',
-                store: 'Costco',
+                id: 'mantequilla-ghee-kirkland',
+                name: 'Mantequilla Ghee Clarificada',
                 brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 380,
-                unit: 'Bote grande de 907 g',
+                store: 'Costco',
+                department: 'despensa',
                 stockStatus: 'encargo',
-                badge: '🥜 Macadamia, Caramelo y Chocolate',
-                image: 'https://i.ibb.co/60FK1rW1/Screenshot-2026-11-27-18-53-54.png',
-                emoji: '🍫',
-                description: 'Crujientes nueces de macadamia envueltas en suave caramelo y cubiertas con rico chocolate con leche Kirkland Signature. ¡Súper adictivos!',
-                keywords: ['enjambre', 'enjambres', 'macadamia', 'chocolate', 'caramelo', 'nuez', 'dulce', 'botana', 'kirkland', 'costco']
+                price: 320,
+                unit: 'Frasco de Vidrio • 765 g',
+                description: 'Mantequilla clarificada Ghee 100% pura ideal para cocinar a altas temperaturas, keto y dar sabor gourmet.',
+                image: 'https://i.ibb.co/9HY1mJ5y/Screenshot-2026-11-25-15-26-55.png',
+                emoji: '🧈',
+                badge: '🥑 Keto Friendly',
+                keywords: ['ghee', 'mantequilla', 'clarificada', 'keto', 'cocina', 'kirkland']
             },
             {
-                id: 'prod-nueces-surtidas-saladas',
-                name: 'Nueces Surtidas Saladas Extra Fancy (1.13 kg)',
-                store: 'Costco',
+                id: 'queso-monterey-jack',
+                name: 'Barra de Queso Monterey Jack',
                 brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 480,
-                unit: 'Bolsa resellable de 1.13 kg',
+                store: 'Costco',
+                department: 'lacteos',
                 stockStatus: 'encargo',
-                badge: '🥜 Extra Fancy • Tostadas y Saladas',
-                image: 'https://i.ibb.co/QjCFpvbx/Screenshot-2026-11-27-18-56-58.png',
-                emoji: '🥜',
-                description: 'Mezcla premium Extra Fancy de nueces de la India, almendras, pistaches, macadamia y nuez de Brasil tostadas al punto exacto de sal.',
-                keywords: ['nueces', 'surtidas', 'mixtas', 'saladas', 'mixed nuts', 'almendras', 'india', 'pistaches', 'botana', 'kirkland', 'costco']
+                price: 320,
+                unit: 'Barra Gigante • 2.27 kg',
+                description: 'Queso Monterey Jack natural de leche entera, elaborado sin hormonas artificiales. Excelente para gratinar y quesadillas.',
+                image: 'https://i.ibb.co/MDqpsTY5/Screenshot-2026-11-27-17-00-15.png',
+                emoji: '🧀',
+                badge: '🧀 2.27 kg',
+                keywords: ['queso', 'monterey', 'jack', 'barra', 'bloque', 'gratinar', 'kirkland']
             },
             {
-                id: 'prod-pistaches-tostados-salados',
-                name: 'Pistaches Tostados y Salados (1.36 kg)',
-                store: 'Costco',
+                id: 'pizza-masa-coliflor',
+                name: 'Pizza Suprema con Masa de Coliflor',
                 brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 550,
-                unit: 'Bolsa grande de 1.36 kg',
+                store: 'Costco',
+                department: 'congelados',
                 stockStatus: 'encargo',
-                badge: '💚 Abiertos Naturalmente • 1.36 kg',
-                image: 'https://i.ibb.co/Kx5ZKkJ7/Screenshot-2026-11-27-18-58-58.png',
-                emoji: '🥜',
-                description: 'Pistaches californianos abiertos naturalmente, tostados y ligeramente salados en bolsa familiar de 1.36 kg. Frescos y súper crujientes.',
-                keywords: ['pistaches', 'pistachos', 'tostados', 'salados', 'botana', 'frutos secos', 'kirkland', 'costco']
+                price: 320,
+                unit: 'Caja con 2 Pizzas • 1.10 kg',
+                description: 'Receta suprema sin gluten con pepperoni, salchicha, vegetales asados y 3 quesos sobre crujiente base de coliflor.',
+                image: 'https://i.ibb.co/LDBDJ6cd/Screenshot-2026-11-27-17-07-49.png',
+                emoji: '🍕',
+                badge: '🌿 Sin Gluten',
+                keywords: ['pizza', 'coliflor', 'suprema', 'sin gluten', 'congelada', 'kirkland']
             },
             {
-                id: 'prod-pistaches-sin-cascara',
-                name: 'Pistaches Sin Cáscara Tostados y Salados (680 g)',
-                store: 'Costco',
+                id: 'botana-surtida-kirkland',
+                name: "Botana Surtida Kirkland con M&M's",
                 brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 520,
-                unit: 'Bolsa resellable de 680 g',
+                store: 'Costco',
+                department: 'botanas',
                 stockStatus: 'encargo',
-                badge: '✨ Listos para Comer • Sin Cáscara',
-                image: 'https://i.ibb.co/XrhgfMJr/Screenshot-2026-11-27-19-00-54.png',
-                emoji: '🥜',
-                description: 'Deliciosos pistaches ya pelados, tostados y salados en bolsa con cierre hermético. Comodísimos para botana, ensaladas o repostería.',
-                keywords: ['pistaches', 'pistachos', 'sin cascara', 'pelados', 'tostados', 'salados', 'botana', 'frutos secos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-nueces-mixtas-sin-sal',
-                name: 'Nueces Mixtas Gourmet Sin Sal (1.13 kg)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 480,
-                unit: 'Bolsa resellable de 1.13 kg',
-                stockStatus: 'encargo',
-                badge: '🧡 Gourmet • Sin Sal Añadida',
-                image: 'https://i.ibb.co/qLxfFSW7/Screenshot-2026-11-27-19-02-42.png',
-                emoji: '🥜',
-                description: 'Selección gourmet sin sal de nueces de la India, almendras, pistaches y nueces pecanas. Opción natural y saludable para tus colaciones diarias.',
-                keywords: ['nueces', 'mixtas', 'sin sal', 'gourmet', 'saludable', 'almendras', 'india', 'pistaches', 'pecanas', 'botana', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-enjambre-nueces-pepitas',
-                name: 'Enjambres de Nueces de la India con Almendras y Pepitas (567 g)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 250,
-                unit: 'Bolsa resellable de 567 g',
-                stockStatus: 'encargo',
-                badge: '🌰 50% Nuez de la India • Crujientes',
-                image: 'https://i.ibb.co/D6wSZhS/Screenshot-2026-11-27-19-04-53.png',
-                emoji: '🌰',
-                description: 'Crujientes bocaditos elaborados con 50% de nueces de la India, almendras y pepitas de calabaza con un ligero toque dulce caramelizado.',
-                keywords: ['enjambre', 'enjambres', 'nueces', 'india', 'almendras', 'pepitas', 'calabaza', 'snack', 'botana', 'saludable', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-nueces-india-organicas',
-                name: 'Nueces de la India Enteras Orgánicas (1.13 kg)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 450,
-                unit: 'Bolsa resellable de 1.13 kg',
-                stockStatus: 'encargo',
-                badge: '🌱 USDA Organic • Sin Tostar y Sin Sal',
-                image: 'https://i.ibb.co/FLFjVBwq/Screenshot-2026-11-27-19-06-30.png',
-                emoji: '🥜',
-                description: 'Nueces de la India enteras certificadas orgánicas, sin tostar y sin sal en bolsa resellable con 85% menos plástico. Ideales para recetas, leches vegetales o snack natural.',
-                keywords: ['nueces', 'india', 'organicas', 'enteras', 'sin tostar', 'sin sal', 'saludable', 'botana', 'frutos secos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-nueces-india-sin-sal',
-                name: 'Nueces de la India Gourmet Sin Sal (1.13 kg)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
-                price: 350,
-                unit: 'Bolsa resellable de 1.13 kg',
-                stockStatus: 'encargo',
-                badge: '💙 Gourmet • Sin Sal Añadida',
-                image: 'https://i.ibb.co/LD4FKGkF/Screenshot-2026-11-27-19-08-07.png',
-                emoji: '🥜',
-                description: 'Deliciosas nueces de la India enteras calidad gourmet sin sal añadida. Crujientes, rendidoras y perfectas para disfrutar a cualquier hora del día.',
-                keywords: ['nueces', 'india', 'gourmet', 'sin sal', 'azul', 'saludable', 'botana', 'frutos secos', 'kirkland', 'costco']
-            },
-            {
-                id: 'prod-botana-surtida-trail-mix',
-                name: 'Botana Surtida Kirkland con M&M\'s (1.81 kg)',
-                store: 'Costco',
-                brand: 'Kirkland Signature',
-                department: 'snacks',
                 price: 340,
-                unit: 'Bolsa gigante resellable de 1.81 kg',
-                stockStatus: 'encargo',
-                badge: '🍫 Con M&M\'s, Cacahuates y Almendras',
+                unit: 'Bolsa Gigante • 1.81 kg',
+                description: "Trail Mix clásico con cacahuates, chocolates M&M's, pasas, almendras y nueces de la india. ¡Casi 2 kilos!",
                 image: 'https://i.ibb.co/YT2nmVnH/Screenshot-2026-11-27-19-09-51.png',
                 emoji: '🥜',
-                description: 'La clásica botana surtida (Trail Mix) de Costco con cacahuates, chocolates M&M\'s, pasas, almendras y nueces de la India. ¡Perfecta para toda la familia!',
-                keywords: ['botana', 'surtida', 'trail mix', 'mms', 'm&m', 'cacahuates', 'pasas', 'almendras', 'nueces', 'india', 'snack', 'kirkland', 'costco']
+                badge: '🍫 Con M&Ms',
+                keywords: ['botana', 'surtida', 'trail mix', 'mms', 'pasas', 'almendras', 'cacahuates']
+            },
+            {
+                id: 'aceite-coco-organico',
+                name: 'Aceite de Coco Extra Virgen Orgánico',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 350,
+                unit: 'Bote Gigante • 2.48 L',
+                description: 'Aceite comestible puro de coco orgánico prensado en frío y sin refinar. Perfecto para cocina, repostería y cuidado personal.',
+                image: 'https://i.ibb.co/W4yjDDt4/Screenshot-2026-11-25-15-25-26.png',
+                emoji: '🥥',
+                badge: '🌿 Prensado en Frío',
+                keywords: ['aceite', 'coco', 'organico', 'extra virgen', 'prensado', 'kirkland']
+            },
+            {
+                id: 'ultrashine-lavavajillas',
+                name: 'UltraShine Detergente para Lavavajillas',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 350,
+                unit: 'Caja con 115 Cápsulas • 1.61 kg',
+                description: 'Cápsulas Platinum Performance para máquina lavavajillas con aroma cítrico limón y alto poder limpiador sin prelavado.',
+                image: 'https://i.ibb.co/yms5dM1j/Screenshot-2026-11-27-16-02-27.png',
+                emoji: '🧼',
+                badge: '✨ 115 Cápsulas',
+                keywords: ['ultrashine', 'lavavajillas', 'capsulas', 'detergente', 'jabon', 'limpieza', 'hogar']
+            },
+            {
+                id: 'bolsas-basura-37l',
+                name: 'Bolsas Transparentes para Basura 37.8 L',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 350,
+                unit: 'Caja con 500 Bolsas • 37.8 L',
+                description: 'Bolsas transparentes súper rendidoras para botes de baño, recámara y oficina. ¡Te duran todo el año!',
+                image: 'https://i.ibb.co/yc5Ktp3J/Screenshot-2026-11-27-16-41-58.png',
+                emoji: '🗑️',
+                badge: '📦 500 Bolsas',
+                keywords: ['bolsas', 'basura', 'transparentes', '37.8', '500', 'oficina', 'hogar']
+            },
+            {
+                id: 'nuez-pecana-mitades',
+                name: 'Nuez Pecana en Mitades Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 350,
+                unit: 'Bolsa • 908 g',
+                description: 'Nueces pecanas enteras en mitades de calidad premium, ideales para pay de nuez, ensaladas y botana gourmet.',
+                image: 'https://i.ibb.co/hFC2mnvW/Screenshot-2026-11-27-17-42-13.png',
+                emoji: '🌰',
+                badge: '🥧 Calidad Premium',
+                keywords: ['nuez', 'pecana', 'mitades', 'reposteria', 'ensaladas', 'kirkland']
+            },
+            {
+                id: 'aceite-oliva-espanol-2l',
+                name: 'Aceite de Oliva Extra Virgen Orgánico Español',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 350,
+                unit: 'Botella Grande • 2 Litros',
+                description: 'Aceite puro de oliva extra virgen orgánico de España extraído en frío. Gran rendimiento de 2 litros para tu cocina.',
+                image: 'https://i.ibb.co/tPKLw8Sw/Screenshot-2026-11-27-17-46-31.png',
+                emoji: '🫒',
+                badge: '🇪🇸 2 Litros',
+                keywords: ['aceite', 'oliva', 'espanol', 'extra virgen', 'organico', '2l', 'cocina']
+            },
+            {
+                id: 'nueces-india-sin-sal',
+                name: 'Nueces de la India Gourmet Sin Sal',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 350,
+                unit: 'Bolsa Azul • 1.13 kg',
+                description: 'Nueces de la India gourmet sin sal añadida en bolsa resellable de 1.13 kg, suaves, cremosas y nutritivas.',
+                image: 'https://i.ibb.co/LD4FKGkF/Screenshot-2026-11-27-19-08-07.png',
+                emoji: '🥜',
+                badge: '💙 Sin Sal',
+                keywords: ['nueces', 'nuez', 'india', 'sin sal', 'gourmet', 'cashews', 'botana']
+            },
+            {
+                id: 'cafe-tostado-medio-azul',
+                name: 'Café de Grano Gourmet Tostado Medio (Azul)',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 370,
+                unit: 'Bolsa Azul • 1 kg',
+                description: 'Selección de la Casa: café puro en grano de tostado medio, balanceado y aromático para cafetera o prensa francesa.',
+                image: 'https://i.ibb.co/S4pZyRr6/Screenshot-2026-11-25-15-24-51.png',
+                emoji: '☕',
+                badge: '☕ Tostado Medio',
+                keywords: ['cafe', 'grano', 'gourmet', 'tostado', 'medio', 'azul', 'casa', 'kirkland']
+            },
+            {
+                id: 'cafe-tostado-frances',
+                name: 'Café en Grano Gourmet Tostado Francés',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 380,
+                unit: 'Bolsa Roja • 1 kg',
+                description: 'Café puro en grano de tostado oscuro estilo francés con notas intensas y cuerpo robusto para amantes del café fuerte.',
+                image: 'https://i.ibb.co/KpSDchyC/Screenshot-2026-11-25-15-24-11.png',
+                emoji: '☕',
+                badge: '🔥 Tostado Oscuro',
+                keywords: ['cafe', 'grano', 'frances', 'tostado', 'oscuro', 'rojo', 'kirkland']
+            },
+            {
+                id: 'queso-mozzarella-rallado',
+                name: 'Queso Mozzarella Rallado Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'lacteos',
+                stockStatus: 'encargo',
+                price: 380,
+                unit: 'Bolsa Gigante • 2.26 kg',
+                description: 'Queso mozzarella rallado de leche de vaca, listo para pizzas, lasañas, chilaquiles, pastas y platillos gratinados.',
+                image: 'https://i.ibb.co/TM0SJYVs/Screenshot-2026-11-27-17-02-19.png',
+                emoji: '🧀',
+                badge: '🍕 Listo para Gratinar',
+                keywords: ['queso', 'mozzarella', 'mozarella', 'rallado', 'pizza', 'gratinar']
+            },
+            {
+                id: 'enjambre-macadamia-chocolate',
+                name: 'Enjambres de Macadamia y Chocolate con Leche',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 380,
+                unit: 'Bote Morado • 907 g',
+                description: 'Deliciosos enjambres de nuez de macadamia tostada con caramelo suave bañados en cremoso chocolate con leche.',
+                image: 'https://i.ibb.co/60FK1rW1/Screenshot-2026-11-27-18-53-54.png',
+                emoji: '🍫',
+                badge: '💜 Favorito Club',
+                keywords: ['enjambre', 'enjambres', 'macadamia', 'chocolate', 'caramelo', 'dulce']
+            },
+            {
+                id: 'pastel-matilda',
+                name: 'Pastel de Chocolate "Matilda"',
+                brand: 'Panadería Costco',
+                store: 'Costco',
+                department: 'panaderia',
+                stockStatus: 'encargo',
+                price: 400,
+                unit: 'Pastel Completo Gigante',
+                description: 'El viral y ultra chocolatoso pastel estilo Matilda de panadería Costco: pan húmedo de chocolate con betún cremoso.',
+                image: 'https://i.ibb.co/39KsKykr/Screenshot-2026-11-26-17-49-45.png',
+                emoji: '🎂',
+                badge: '🔥 Viral Costco',
+                keywords: ['pastel', 'matilda', 'chocolate', 'cumpleanos', 'postre', 'panaderia']
+            },
+            {
+                id: 'bolsas-congelar-kirkland',
+                name: 'Bolsas para Congelar Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 400,
+                unit: '4.5 L • 192 Piezas',
+                description: 'Bolsas resellables con doble cierre hermético libres de BPA para conservar alimentos frescos en el congelador.',
+                image: 'https://i.ibb.co/F4Rp1qCD/Screenshot-2026-11-27-16-45-56.png',
+                emoji: '❄️',
+                badge: '🔒 Doble Cierre',
+                keywords: ['bolsas', 'congelar', 'ziploc', 'alimentos', 'cocina', 'hogar']
+            },
+            {
+                id: 'cubiertos-plastico-360',
+                name: 'Cubiertos de Plástico Crystal Clear',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 400,
+                unit: 'Caja con 360 Piezas',
+                description: 'Cubiertos transparentes resistentes tamaño completo: incluye 180 tenedores, 120 cucharas y 60 cuchillos para eventos.',
+                image: 'https://i.ibb.co/WvcnzSpm/Screenshot-2026-11-27-16-48-13.png',
+                emoji: '🍴',
+                badge: '🎉 360 Piezas',
+                keywords: ['cubiertos', 'plastico', 'tenedores', 'cucharas', 'cuchillos', 'fiesta', 'eventos']
+            },
+            {
+                id: 'pizza-pepperoni-4pack',
+                name: 'Pizza de Pepperoni Masa Delgada',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'congelados',
+                stockStatus: 'encargo',
+                price: 400,
+                unit: 'Paquete con 4 Pizzas • 2.16 kg',
+                description: '4 pizzas congeladas de masa delgada y crujiente con 100% queso real y abundante pepperoni. Listas en minutos al horno.',
+                image: 'https://i.ibb.co/R4yXMZDf/Screenshot-2026-11-27-17-10-11.png',
+                emoji: '🍕',
+                badge: '🍕 4 Pizzas',
+                keywords: ['pizza', 'pepperoni', 'peperoni', 'masa delgada', 'congelada', '4 pack']
+            },
+            {
+                id: 'harina-almendra-13kg',
+                name: 'Harina de Almendra Blanqueada Molido Fino',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 400,
+                unit: 'Bolsa Resellable • 1.36 kg',
+                description: 'Harina 100% de almendra de California blanqueada y molida fina, libre de gluten, baja en carbohidratos y rica en proteína.',
+                image: 'https://i.ibb.co/WN9zBCWJ/Screenshot-2026-11-27-17-40-49.png',
+                emoji: '🧁',
+                badge: '🥑 Gluten Free',
+                keywords: ['harina', 'almendra', 'blanqueada', 'keto', 'sin gluten', 'reposteria']
+            },
+            {
+                id: 'bolsas-basura-147l',
+                name: 'Bolsas para Basura Uso Rudo 147.6 L',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 450,
+                unit: 'Caja con 90 Bolsas • 147.6 L',
+                description: 'Bolsas negras resistentes con cierre Smart-Tie ideales para jardín, cochera y tambos grandes.',
+                image: 'https://i.ibb.co/C3KxrCQY/Screenshot-2026-11-27-16-44-11.png',
+                emoji: '🗑️',
+                badge: '💪 90 Bolsas',
+                keywords: ['bolsas', 'basura', '147', 'negras', 'jardin', 'hogar']
+            },
+            {
+                id: 'pasas-chocolate-153kg',
+                name: 'Pasas Cubiertas de Chocolate con Leche',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 450,
+                unit: 'Bote Gigante • 1.53 kg',
+                description: 'Jugosas uvas pasas cubiertas con suave chocolate con leche en frasco gigante resellable.',
+                image: 'https://i.ibb.co/6cmBT98x/Screenshot-2026-11-27-18-50-26.png',
+                emoji: '🍫',
+                badge: '🍫 1.53 kg',
+                keywords: ['pasas', 'chocolate', 'dulce', 'botana', 'bote', 'kirkland']
+            },
+            {
+                id: 'nueces-india-organicas',
+                name: 'Nueces de la India Enteras Orgánicas',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 450,
+                unit: 'Bolsa Verde • 1.13 kg',
+                description: 'Nueces de la India enteras certificadas USDA Orgánicas, sin tostar y sin sal. Ideales para cocina saludable y snacks.',
+                image: 'https://i.ibb.co/FLFjVBwq/Screenshot-2026-11-27-19-06-30.png',
+                emoji: '🌿',
+                badge: '🌿 Orgánicas',
+                keywords: ['nueces', 'nuez', 'india', 'organicas', 'sin sal', 'sin tostar', 'verde']
+            },
+            {
+                id: 'nueces-surtidas-saladas',
+                name: 'Nueces Surtidas Saladas Extra Fancy',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 480,
+                unit: 'Bolsa Azul • 1.13 kg',
+                description: 'Selección premium sin cacahuate: nueces de la india, almendras, pistaches, nueces pecanas y nueces de Brasil saladas.',
+                image: 'https://i.ibb.co/QjCFpvbx/Screenshot-2026-11-27-18-56-58.png',
+                emoji: '🥜',
+                badge: '⭐ Extra Fancy',
+                keywords: ['nueces', 'surtidas', 'mixtas', 'saladas', 'almendras', 'pistaches', 'botana']
+            },
+            {
+                id: 'nueces-mixtas-sin-sal',
+                name: 'Nueces Mixtas Gourmet Sin Sal',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 480,
+                unit: 'Bolsa Naranja • 1.13 kg',
+                description: 'Mezcla gourmet sin sal añadida de nueces de la india, almendras, pistaches y nueces pecanas tostadas.',
+                image: 'https://i.ibb.co/qLxfFSW7/Screenshot-2026-11-27-19-02-42.png',
+                emoji: '🥜',
+                badge: '🧡 Sin Sal',
+                keywords: ['nueces', 'mixtas', 'sin sal', 'gourmet', 'almendras', 'pistaches', 'botana']
+            },
+            {
+                id: 'bolsas-basura-208l',
+                name: 'Bolsas Extra Grandes para Basura 208.2 L',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 500,
+                unit: 'Caja con 50 Bolsas • 208.2 L',
+                description: 'Bolsas extra grandes súper resistentes calibre grueso con cierre Smart-Tie para contenedores de 55 galones.',
+                image: 'https://i.ibb.co/QFMr3JwF/Screenshot-2026-11-27-16-38-09.png',
+                emoji: '🗑️',
+                badge: '💪 Extra Grandes',
+                keywords: ['bolsas', 'basura', 'extra grandes', '208', '50', 'hogar']
+            },
+            {
+                id: 'chocolates-belgas-finos',
+                name: 'Chocolates Belgas Finos Surtidos',
+                brand: 'Surtido Belga Costco',
+                store: 'Costco',
+                department: 'panaderia',
+                stockStatus: 'encargo',
+                price: 500,
+                unit: '1 Paquete de Regalo • 570 g',
+                description: 'Elegante caja con moño con surtido de chocolates finos belgas rellenos en chocolate con leche, amargo y blanco.',
+                image: 'https://i.ibb.co/Kj4fKw13/Screenshot-2026-11-27-18-47-49.png',
+                emoji: '🎀',
+                badge: '🎁 Regalo Premium',
+                keywords: ['chocolates', 'belgas', 'finos', 'regalo', 'caja', 'dulces']
+            },
+            {
+                id: 'pistaches-sin-cascara',
+                name: 'Pistaches Sin Cáscara Tostados y Salados',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 520,
+                unit: 'Bolsa Resellable • 680 g',
+                description: 'Pistaches ya pelados, tostados y ligeramente salados, listos para disfrutar directo de la bolsa o en recetas.',
+                image: 'https://i.ibb.co/XrhgfMJr/Screenshot-2026-11-27-19-00-54.png',
+                emoji: '🟢',
+                badge: '✨ Listos Sin Cáscara',
+                keywords: ['pistaches', 'sin cascara', 'pelados', 'tostados', 'salados', 'botana']
+            },
+            {
+                id: 'bolsas-basura-cocina-49l',
+                name: 'Bolsas de Cocina Flex-Tech 49.2 L',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 550,
+                unit: 'Caja con 200 Bolsas • 49.2 L',
+                description: 'Las mejores bolsas de cocina con cinta para sujetar, resistencia flexible anti-rasgaduras y protección antiderrames.',
+                image: 'https://i.ibb.co/DHvhzXRw/Screenshot-2026-11-27-16-40-26.png',
+                emoji: '🗑️',
+                badge: '⭐ Flex-Tech 200',
+                keywords: ['bolsas', 'basura', 'cocina', 'flex tech', 'cinta', '49.2', '200', 'hogar']
+            },
+            {
+                id: 'pistaches-tostados-salados',
+                name: 'Pistaches Tostados y Salados Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'botanas',
+                stockStatus: 'encargo',
+                price: 550,
+                unit: 'Bolsa Gigante • 1.36 kg',
+                description: 'Pistaches abiertos naturalmente, tostados a la perfección con un toque justo de sal en presentación familiar.',
+                image: 'https://i.ibb.co/Kx5ZKkJ7/Screenshot-2026-11-27-18-58-58.png',
+                emoji: '🥜',
+                badge: '🔥 1.36 kg',
+                keywords: ['pistaches', 'tostados', 'salados', 'botana', 'kirkland']
+            },
+            {
+                id: 'alimento-cachorro-kirkland',
+                name: 'Alimento para Perro Cachorro Pollo y Arroz',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'mascotas',
+                stockStatus: 'encargo',
+                price: 580,
+                unit: 'Costal Amarillo • 9.07 kg',
+                description: 'Croqueta Super Premium con pollo como ingrediente #1, DHA, probióticos y tamaño optimizado para cachorros (28% proteína).',
+                image: 'https://i.ibb.co/LdxgKnyS/Screenshot-2026-11-27-16-24-54.png',
+                emoji: '🐶',
+                badge: '🐶 Cachorro',
+                keywords: ['alimento', 'croquetas', 'perro', 'cachorro', 'puppy', 'pollo', 'arroz', 'mascotas']
+            },
+            {
+                id: 'pinones-organicos-680g',
+                name: 'Piñones Orgánicos Kirkland',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'despensa',
+                stockStatus: 'encargo',
+                price: 660,
+                unit: 'Bolsa Resellable • 680 g',
+                description: 'Piñones blancos orgánicos certificados USDA, ideales para pesto casero, pastas, ensaladas y cocina gourmet.',
+                image: 'https://i.ibb.co/Kz5HFHxB/Screenshot-2026-11-27-17-23-29.png',
+                emoji: '🌿',
+                badge: '✨ Gourmet Orgánico',
+                keywords: ['pinones', 'piñones', 'organicos', 'pine nuts', 'pesto', 'pasta', 'despensa']
+            },
+            {
+                id: 'alimento-perro-maduro',
+                name: 'Alimento para Perro Maduro Pollo y Arroz',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'mascotas',
+                stockStatus: 'encargo',
+                price: 980,
+                unit: 'Costal Azul • 18.1 kg',
+                description: 'Fórmula Super Premium de pollo, arroz y huevo con glucosamina, condroitina, omega y probióticos para perros maduros.',
+                image: 'https://i.ibb.co/mnXnt10/Screenshot-2026-11-27-16-30-22.png',
+                emoji: '🐕',
+                badge: '🐾 18.1 kg',
+                keywords: ['alimento', 'croquetas', 'perro', 'maduro', 'senior', 'azul', 'pollo', 'mascotas']
+            },
+            {
+                id: 'alimento-perro-adulto-cordero',
+                name: 'Alimento para Perro Adulto Cordero y Arroz',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'mascotas',
+                stockStatus: 'encargo',
+                price: 1050,
+                unit: 'Costal Verde • 18.1 kg',
+                description: 'Fórmula Super Premium de cordero, arroz y vegetales con probióticos, omega y soporte articular para perros adultos.',
+                image: 'https://i.ibb.co/pBWpMDrp/Screenshot-2026-11-27-16-27-56.png',
+                emoji: '🐕',
+                badge: '⭐ Top Mascotas',
+                keywords: ['alimento', 'croquetas', 'perro', 'adulto', 'cordero', 'verde', 'arroz', 'mascotas']
+            },
+            {
+                id: 'natures-domain-pavo-camote',
+                name: "Nature's Domain Pavo y Camote Sin Granos",
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'mascotas',
+                stockStatus: 'encargo',
+                price: 1050,
+                unit: 'Costal Rojo • 15.8 kg',
+                description: 'Alimento libre de granos elaborado con harina de pavo y camote para perros de todas las edades y estómagos sensibles.',
+                image: 'https://i.ibb.co/1Yxb0jdK/Screenshot-2026-11-27-16-32-57.png',
+                emoji: '🐾',
+                badge: '🌾 Sin Granos',
+                keywords: ['natures domain', 'pavo', 'camote', 'croquetas', 'perro', 'rojo', 'sin granos', 'mascotas']
+            },
+            {
+                id: 'papel-aluminio-kirkland',
+                name: 'Papel Aluminio Kirkland Signature',
+                brand: 'Kirkland Signature',
+                store: 'Costco',
+                department: 'hogar',
+                stockStatus: 'encargo',
+                price: 1150,
+                unit: '1 Rollo Gigante • 30.5 cm x 304.8 m',
+                description: 'Rollo industrial de papel aluminio extra resistente con despachador cortador integrado. ¡Más de 300 metros!',
+                image: 'https://i.ibb.co/TxNyGXmc/Screenshot-2026-11-27-16-51-01.png',
+                emoji: '✨',
+                badge: '📏 304.8 Metros',
+                keywords: ['papel', 'aluminio', 'rollo', '304', 'cocina', 'asado', 'hogar']
             }
         ];
 
-        /* =========================================================
-           ESTADO GLOBAL DE LA APLICACIÓN
-        ========================================================= */
         let activeDepartment = 'all';
         let activeStockFilter = 'all';
         let activeStoreFilter = 'all';
@@ -2220,34 +2204,60 @@
         let activeSearchQuery = '';
         let selectedZone = 'manantiales';
         let introTimer = null;
+        let introHardFailsafeTimer = null;
         let introAnimFrame = null;
         let toastTimeout = null;
 
         /* =========================================================
-           INICIALIZACIÓN DE MEDIOS Y ANIMACIÓN DE ENTRADA
+           INICIALIZACIÓN DE MEDIOS Y ANIMACIÓN DE ENTRADA (POR TIEMPO FIJO)
         ========================================================= */
+        function armIntroExitTimer(durationMs) {
+            const ms = durationMs || CONFIG_SITIO.introDurationMs || 4200;
+            clearTimeout(introTimer);
+            clearTimeout(introHardFailsafeTimer);
+            // Temporizador estricto: ocurra o no ocurra la animación o el video, entra a la página al cumplirse el tiempo
+            introTimer = setTimeout(closeIntroSplash, ms);
+            introHardFailsafeTimer = setTimeout(() => {
+                const modal = document.getElementById('introSplashModal');
+                if (modal) {
+                    modal.classList.add('opacity-0', 'pointer-events-none', 'hidden');
+                    modal.style.display = 'none';
+                }
+            }, ms + 750);
+        }
+
         function initOwnerMediaConfig() {
-            const videoEl = document.getElementById('introSplashVideo');
-            if (videoEl) {
-                videoEl.addEventListener('canplaythrough', () => {
-                    videoEl.classList.remove('hidden');
-                    const canvas = document.getElementById('intro3DCanvas');
-                    if (canvas) canvas.classList.add('hidden');
-                }, { once: true });
-                videoEl.addEventListener('ended', closeIntroSplash, { once: true });
+            const duration = CONFIG_SITIO.introDurationMs || 4200;
+            // Primero aseguramos el temporizador de salida antes de intentar video o canvas
+            armIntroExitTimer(duration);
+
+            try {
+                const videoEl = document.getElementById('introSplashVideo');
+                if (videoEl) {
+                    videoEl.addEventListener('canplaythrough', () => {
+                        videoEl.classList.remove('hidden');
+                        const canvas = document.getElementById('intro3DCanvas');
+                        if (canvas) canvas.classList.add('hidden');
+                    }, { once: true });
+                    videoEl.addEventListener('ended', closeIntroSplash, { once: true });
+                }
+                startIntro3DAnimation();
+            } catch (err) {
+                console.warn('Intro animation fallback triggered:', err);
             }
-            startIntro3DAnimation();
         }
 
         function startIntro3DAnimation() {
+            const duration = CONFIG_SITIO.introDurationMs || 4200;
+            armIntroExitTimer(duration);
+
             const canvas = document.getElementById('intro3DCanvas');
             const progressBar = document.getElementById('introProgressBar');
-            if (!canvas) {
-                closeIntroSplash();
-                return;
-            }
+            if (!canvas) return;
 
             const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
             function resizeCanvas() {
@@ -2259,7 +2269,6 @@
 
             const w = () => window.innerWidth;
             const h = () => window.innerHeight;
-            const duration = CONFIG_SITIO.introDurationMs || 5200;
             const startTime = performance.now();
 
             // Partículas / fragmentos con colores Costco y Sam's
@@ -2278,7 +2287,6 @@
             });
 
             cancelAnimationFrame(introAnimFrame);
-            clearTimeout(introTimer);
 
             function drawFrame(now) {
                 const elapsed = now - startTime;
@@ -2322,12 +2330,11 @@
                     ctx.restore();
                 });
 
-                // Fase 2: Destello dorado y aparición del logo COSTQUITO (0.35 -> 1)
+                // Fase 2: Destello dorado y aparición del logo COSTQUITO (0.32 -> 1)
                 if (t > 0.32) {
                     const logoP = Math.min((t - 0.32) / 0.3, 1);
                     const scale = 0.7 + 0.3 * (1 - Math.pow(1 - logoP, 3));
 
-                    // Resplandor central suave
                     const glowRadius = Math.min(cw, ch) * 0.38 * logoP;
                     const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(20, glowRadius));
                     grad.addColorStop(0, 'rgba(250, 204, 21, 0.25)');
@@ -2355,13 +2362,11 @@
                     ctx.fillStyle = '#E31837';
                     ctx.fillText('COSTQUITO', 0, -8);
 
-                    // Barras azules + Member's Mark
                     const subSize = Math.max(12, fontSize * 0.26);
                     ctx.font = `italic 800 ${subSize}px 'Plus Jakarta Sans', sans-serif`;
                     ctx.fillStyle = '#005DAA';
                     ctx.fillText("COSTCO + SAM'S • SIN MEMBRESÍA", 0, fontSize * 0.62);
 
-                    // Destello pasante
                     if (t > 0.55 && t < 0.88) {
                         const shineP = (t - 0.55) / 0.33;
                         const shineX = -cw * 0.35 + cw * 0.7 * shineP;
@@ -2384,17 +2389,24 @@
             }
 
             introAnimFrame = requestAnimationFrame(drawFrame);
-            introTimer = setTimeout(closeIntroSplash, duration + 300);
         }
 
         function closeIntroSplash() {
             cancelAnimationFrame(introAnimFrame);
             clearTimeout(introTimer);
+            clearTimeout(introHardFailsafeTimer);
+
+            const videoEl = document.getElementById('introSplashVideo');
+            if (videoEl && typeof videoEl.pause === 'function') {
+                try { videoEl.pause(); } catch (e) {}
+            }
+
             const modal = document.getElementById('introSplashModal');
             if (!modal || modal.classList.contains('hidden')) return;
             modal.classList.add('opacity-0', 'pointer-events-none');
             setTimeout(() => {
                 modal.classList.add('hidden');
+                modal.style.display = 'none';
             }, 650);
         }
 
@@ -2404,6 +2416,7 @@
             const progressBar = document.getElementById('introProgressBar');
             if (!modal) return;
             if (progressBar) progressBar.style.width = '0%';
+            modal.style.display = '';
             modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
             startIntro3DAnimation();
         }
@@ -2709,19 +2722,6 @@
             const headerLabel = document.getElementById('headerZoneLabel');
             if (headerLabel) headerLabel.textContent = ZONE_CONFIG[zoneKey].headerText;
 
-            ['manantiales', 'aledanas', 'lejos'].forEach(k => {
-                const card = document.getElementById(`heroZone-${k}`);
-                if (!card) return;
-                if (k === zoneKey) {
-                    const border = k === 'manantiales' ? 'border-emerald-500' : (k === 'aledanas' ? 'border-costco-blue' : 'border-amber-500');
-                    card.classList.remove('border-slate-200', 'border-emerald-500', 'border-costco-blue', 'border-amber-500');
-                    card.classList.add(border, 'shadow-md');
-                } else {
-                    card.classList.remove('border-emerald-500', 'border-costco-blue', 'border-amber-500', 'shadow-md');
-                    card.classList.add('border-slate-200', 'shadow-sm');
-                }
-            });
-
             showToast(`Zona seleccionada: ${ZONE_CONFIG[zoneKey].name} (${ZONE_CONFIG[zoneKey].costLabel})`);
         }
 
@@ -2903,7 +2903,7 @@
 
             if (q.includes('envio') || q.includes('manantiales') || q.includes('cuanto cuesta llevar') || q.includes('entrega')) {
                 return {
-                    text: '¡Claro vecino! 🏡 En la <strong>Colonia Manantiales el envío es 100% GRATIS ($0)</strong>. En <strong>colonias aledañas son solo $15 pesos</strong>, y si estás un poco más lejos te cotizamos económico por WhatsApp al <strong>55 2677 9158</strong>.',
+                    text: '¡Claro vecino! 🏡 En <strong>Manantiales y sus alrededores el envío es 100% GRATIS</strong>. Para otras zonas un poco más lejos, pregúntanos por WhatsApp al <strong>55 2677 9158</strong> y te cotizamos tu envío al instante.',
                     products: [],
                     showWhatsAppFallback: true
                 };
@@ -2969,10 +2969,20 @@
         }
 
         function bootCostquitoApp() {
-            renderDepartments();
-            renderProducts();
-            initOwnerMediaConfig();
+            // Seguro de tiempo absoluto desde el primer milisegundo
+            armIntroExitTimer(CONFIG_SITIO.introDurationMs);
+            try {
+                renderDepartments();
+                renderProducts();
+                initOwnerMediaConfig();
+            } catch (e) {
+                console.error('Error al iniciar Costquito:', e);
+                closeIntroSplash();
+            }
         }
+
+        // Respaldo independiente adicional para garantizar que jamás se quede atascada la intro
+        setTimeout(closeIntroSplash, (CONFIG_SITIO.introDurationMs || 4200) + 400);
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', bootCostquitoApp);
